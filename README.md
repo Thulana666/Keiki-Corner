@@ -115,7 +115,7 @@ The site uses three kinds of picture, and keeps them apart so no one mistakes a 
 | Home, Our Story, Custom Cakes, 404 | Baking and celebration photos: piping, mixing, flour, confetti. Never a finished cake | Free photos from [Unsplash](https://unsplash.com/license), listed in `scripts/prepare-stock-photos.mjs` with their photographers |
 | Shop and cake-type pages, "What we bake" | A drawing of each cake type | `src/components/CakeArt/CakeArt.jsx`, named in each shop item's `art` |
 
-The footer says the baking photos are from Unsplash and points to the gallery for the real cakes. The Custom Cakes photo, which sits next to a list of past orders, has its own note saying it is not one of our cakes.
+The Custom Cakes photo, which sits next to a list of past orders, has a note saying it is not one of our cakes.
 
 To change a baking photo: download a free photo from Unsplash (not an Unsplash+ one), save it as `<id>.jpg` in a folder, add it to `STOCK` in `scripts/prepare-stock-photos.mjs` with alt text and credit, and run `node scripts/prepare-stock-photos.mjs <folder>`. It writes `public/images/stock/*.webp` and `src/data/stock-photos.js`. Use it with `<Photo id="your-id" sizes="…" />` (`src/components/Photo/Photo.jsx`).
 

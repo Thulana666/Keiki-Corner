@@ -33,7 +33,6 @@ export default function BrandIntro() {
           </p>
           <blockquote className={`${styles.quote} reveal`}>
             <p>&ldquo;{copy.intro.quote}&rdquo;</p>
-            <footer>From the Keiki Corner Facebook page</footer>
           </blockquote>
           <Link href="/our-story" className="link reveal">
             Read our story

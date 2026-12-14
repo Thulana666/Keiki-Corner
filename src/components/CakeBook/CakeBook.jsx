@@ -39,7 +39,6 @@ function IntroPage() {
       <p className={styles.small}>In our own words</p>
       <blockquote className={styles.quote}>
         <p>&ldquo;{copy.intro.quote}&rdquo;</p>
-        <footer>From the Keiki Corner Facebook page</footer>
       </blockquote>
       <p className={styles.note}>Turn the page for every cake we make to order.</p>
     </div>

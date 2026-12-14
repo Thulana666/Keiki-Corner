@@ -71,7 +71,6 @@ export default function OurStoryPage() {
             <MaskText as="h2" id="words-title" className="h2" text="In our own words" />
             <blockquote className={`${styles.quote} reveal`}>
               <p>“{copy.intro.quote}”</p>
-              <footer>From the Keiki Corner Facebook page</footer>
             </blockquote>
             <p className={`${styles.body} reveal`}>
               <em>{business.tagline}</em> is the line on every one of our Instagram posts. Orders come in by WhatsApp, a phone

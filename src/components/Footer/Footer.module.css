@@ -119,20 +119,6 @@
   color: var(--text-on-dark-muted);
 }
 
-.photoNote {
-  flex-basis: 100%;
-}
-
-.photoNote a {
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.photoNote a:hover {
-  color: var(--text-on-dark);
-}
-
 @media (min-width: 700px) {
   .top {
     grid-template-columns: 1fr 1fr;

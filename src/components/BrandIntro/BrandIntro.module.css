@@ -89,12 +89,6 @@
   color: var(--cocoa-800);
 }
 
-.quote footer {
-  margin-top: var(--space-3);
-  font-size: 0.82rem;
-  color: var(--text-muted);
-}
-
 @media (min-width: 900px) {
   .grid {
     grid-template-columns: 1fr 1fr;

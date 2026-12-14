@@ -244,13 +244,6 @@
   color: var(--choc-600);
 }
 
-.quote footer {
-  margin-top: 3cqi;
-  font-family: var(--font-body);
-  font-size: max(0.72rem, 2.5cqi);
-  color: var(--text-muted);
-}
-
 .note {
   margin-top: auto;
   font-style: italic;
