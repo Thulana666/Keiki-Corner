@@ -28,7 +28,7 @@ NEXT_PUBLIC_SITE_URL=https://your-domain.lk
 | Path | What it is |
 |---|---|
 | `/` | Home: hero, introduction, a scroll interlude, the cake types on a turning stand, why Keiki Corner, a link to past orders, order steps |
-| `/shop` | The eight cake types in three groups: cakes, wedding, small cakes and treats |
+| `/shop` | The eight cake types in three groups: cakes, wedding, small cakes and treats, plus the Christmas cake in December and the Avurudu cake in April |
 | `/shop/[slug]` | One cake type: drawing, description, details, a link to its past orders in the gallery, WhatsApp order form |
 | `/custom-cakes` | What customers have had made their way, a custom-cake request form, FAQ |
 | `/gallery` | Photos of past orders, filterable by cake type (e.g. `/gallery?type=ribbon-cake`), with a full-screen viewer |
@@ -70,6 +70,8 @@ A small round button at the bottom left stops the snow or petals (the choice is 
 
 During Christmas the Christmas advert (`public/images/seasonal/christmas-ad.webp`) also opens as a pop-up a moment after the first page loads, once per visit, until 31 December. Its "Order your Christmas cake" button, and the red ribbon on the picture, open WhatsApp with a Christmas cake message ready. Closing it with the cross, Escape or a tap outside breaks the picture into snow that drifts away; with reduced motion it simply closes. To change the picture, replace that file and update `popup` in `seasons.js` (its size, description, and where the ribbon sits). Any season can have a `popup`.
 
+Two cakes are seasonal. The **Christmas cake** is listed from 1 to 31 December and the **Avurudu cake** from 1 to 30 April, every year. While they are listed, each one comes first in the shop's Cakes group with a "December only" or "April only" label, at the front of the "What we bake" stand on the home page, and first in the footer's list of cakes. The rest of the year they are left out of all three. Their pages stay up all year for anyone with a link, but out of season the order form is replaced by a note saying when the cake is back. To make another cake seasonal, give it a `season` in `products.js`.
+
 Dates, greetings and button words are in `src/data/seasons.js`. To see a season on any day, add `?season=christmas`, `?season=new-year` or `?season=sinhala-tamil-new-year` to a page address (for example `http://localhost:3000/?season=new-year`), or `?season=off` for none. The pages themselves stay the same all year: the season is worked out in the visitor's browser, so nothing needs rebuilding when it changes.
 
 ## Where to change things
@@ -79,7 +81,7 @@ Everything the business might want to edit is in `src/data/`. Each file has comm
 | File | Holds |
 |---|---|
 | `business.js` | Name, tagline, year, phone numbers, WhatsApp number, email, social links, address and map, opening hours, pickup and delivery, cake flavours offered in the order forms, advance-notice days, announcement bar messages |
-| `products.js` | The cake types in the shop. `price`, `availableSizes` and `availableFlavours` are `null` until confirmed, and the site shows "Price on request" and free-text fields |
+| `products.js` | The cake types in the shop. `price`, `availableSizes` and `availableFlavours` are `null` until confirmed, and the site shows "Price on request" and free-text fields. A `season` (a season's id from `seasons.js`) lists a cake only during that season |
 | `categories.js` | The groups the shop page is split into |
 | `gallery.js` | The past orders shown in the gallery, each with its cake types and Instagram post |
 | `testimonials.js` | Customer reviews. Empty, so the section is hidden. Add only real reviews with the customer's permission |

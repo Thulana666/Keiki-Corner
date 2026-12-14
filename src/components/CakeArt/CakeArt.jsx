@@ -26,6 +26,7 @@ const C = {
   oliveSoft: '#A7AE6C',
   butter: '#EFD3A0',
   butterDeep: '#E2BD7E',
+  red: '#B23A3A', // Christmas ribbon and berries, erabadu flowers
   shadow: 'rgba(72, 36, 22, 0.09)',
 };
 
@@ -569,7 +570,124 @@ function Cupcakes() {
   );
 }
 
+/* ---------- Seasonal cakes ---------- */
+
+function HollyLeaf({ x, y, rot = 0, size = 1 }) {
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${size})`}>
+      <path
+        d="M0 0 L4 -5.5 L7 -3.2 L10.5 -7 L13.5 -3.6 L17.5 -6.6 L19.5 -2.6 L24 0 L19.5 2.6 L17.5 6.6 L13.5 3.6 L10.5 7 L7 3.2 L4 5.5 Z"
+        fill={C.olive}
+        {...line}
+        strokeWidth={1.5}
+      />
+      <path d="M3 0 H20" fill="none" stroke={C.ink} strokeWidth={1.1} strokeLinecap="round" />
+    </g>
+  );
+}
+
+function ChristmasCake() {
+  const cx = 120;
+  const top = 106;
+  const rx = 70;
+  const ry = 16;
+  const h = 74;
+  const drips = [
+    { x: 58, len: 16 },
+    { x: 74, len: 28 },
+    { x: 92, len: 14 },
+    { x: 110, len: 24 },
+    { x: 130, len: 31, w: 10 },
+    { x: 150, len: 16 },
+    { x: 166, len: 26 },
+    { x: 180, len: 12, w: 8 },
+  ];
+  const bow = 180; // the bow's centre on the ribbon
+  return (
+    <g>
+      <Plate cy={top + h + 2} />
+      <path d={tierSide(cx, top, rx, ry, h)} fill={C.choc} {...line} />
+      {/* ribbon round the cake, tied in a bow at the front */}
+      <path d={tierBand(cx, top, rx, ry, h - 22, h - 10)} fill={C.red} {...line} strokeWidth={1.8} />
+      <path d={`M${cx} ${bow} l-6 16 l5 -3 l3 5 z`} fill={C.red} {...line} strokeWidth={1.5} />
+      <path d={`M${cx} ${bow} l7 15 l-5 -2 l-3 5 z`} fill={C.red} {...line} strokeWidth={1.5} />
+      <path d={`M${cx} ${bow} c-6 -9 -19 -8 -17 0 c2 7 12 4 17 0 z`} fill={C.red} {...line} strokeWidth={1.6} />
+      <path d={`M${cx} ${bow} c6 -9 19 -8 17 0 c-2 7 -12 4 -17 0 z`} fill={C.red} {...line} strokeWidth={1.6} />
+      <circle cx={cx} cy={bow} r={3.6} fill={C.red} {...line} strokeWidth={1.6} />
+      {/* white icing poured over the top */}
+      <path d={dripPath(cx, top, rx, ry, 8, drips)} fill={C.cream} {...line} />
+      <ellipse cx={cx} cy={top} rx={rx} ry={ry} fill={C.cream} {...line} />
+      {/* holly */}
+      <HollyLeaf x={117} y={106} rot={196} size={1.2} />
+      <HollyLeaf x={123} y={106} rot={-16} size={1.2} />
+      <HollyLeaf x={121} y={103} rot={-112} size={0.85} />
+      <circle cx={115} cy={102} r={4.6} fill={C.red} {...line} strokeWidth={1.6} />
+      <circle cx={124} cy={100} r={4.6} fill={C.red} {...line} strokeWidth={1.6} />
+      <circle cx={121} cy={108} r={4.6} fill={C.red} {...line} strokeWidth={1.6} />
+      <circle cx={113.6} cy={100.6} r={1.3} fill={C.cream} />
+      <circle cx={122.6} cy={98.6} r={1.3} fill={C.cream} />
+      <circle cx={119.6} cy={106.6} r={1.3} fill={C.cream} />
+    </g>
+  );
+}
+
+/** Kokis, the lattice New Year sweet, standing up in the icing. */
+function Kokis({ x, y, r = 14 }) {
+  const loops = [0, 60, 120, 180, 240, 300].map((deg) => onEllipse(x, y, r * 0.62, r * 0.62, deg - 90));
+  return (
+    <g>
+      {loops.map(([px, py]) => (
+        <circle key={`${f(px)}-${f(py)}`} cx={f(px)} cy={f(py)} r={f(r * 0.4)} fill={C.butterDeep} {...line} strokeWidth={1.6} />
+      ))}
+      <circle cx={x} cy={y} r={f(r * 0.34)} fill={C.butterDeep} {...line} strokeWidth={1.6} />
+      {loops.map(([px, py]) => (
+        <circle key={`h${f(px)}-${f(py)}`} cx={f(px)} cy={f(py)} r={f(r * 0.15)} fill={C.cream} {...line} strokeWidth={1.2} />
+      ))}
+      <circle cx={x} cy={y} r={f(r * 0.13)} fill={C.cream} {...line} strokeWidth={1.2} />
+    </g>
+  );
+}
+
+/** A spray of erabadu (coral tree) flowers, the scarlet flower of April. */
+function Erabadu({ x, y, size = 1 }) {
+  const petal = 'M0 0 C3.5 -6 4.5 -14 1.5 -21 C-1.5 -15 -2.5 -7 0 0 Z';
+  return (
+    <g transform={`translate(${x} ${y}) scale(${size})`}>
+      {[-58, -34, -12, 10, 32, 56].map((deg) => (
+        <path key={deg} d={petal} transform={`rotate(${deg})`} fill={C.red} {...line} strokeWidth={1.5} />
+      ))}
+      <ellipse cx={0} cy={1} rx={5} ry={3.4} fill={C.choc} {...line} strokeWidth={1.4} />
+    </g>
+  );
+}
+
+function AvuruduCake() {
+  const cx = 120;
+  const top = 112;
+  const rx = 72;
+  const ry = 17;
+  const h = 66;
+  return (
+    <g>
+      <Plate cy={top + h + 4} rx={94} />
+      <path d={tierSide(cx, top, rx, ry, h)} fill={C.butter} {...line} />
+      <path d={tierBand(cx, top, rx, ry, h - 26, h - 12)} fill={C.red} {...line} strokeWidth={1.8} />
+      <Pearls cx={cx} cy={top + h - 19} rx={rx} ry={ry} from={12} to={168} step={13} r={2.4} />
+      <ellipse cx={cx} cy={top} rx={rx} ry={ry} fill={C.cream} {...line} />
+      <Pearls cx={cx} cy={top} rx={rx - 5} ry={ry - 3} from={20} to={160} step={20} r={2.3} fill={C.red} />
+      <Kokis x={82} y={96} r={15} />
+      <Kokis x={158} y={96} r={15} />
+      <Leaf x={118} y={114} rot={160} size={1.1} />
+      <Leaf x={122} y={114} rot={20} size={1.1} />
+      <Leaf x={120} y={114} rot={92} size={0.9} />
+      <Erabadu x={120} y={110} size={1.15} />
+    </g>
+  );
+}
+
 const ART = {
+  'christmas-cake': ChristmasCake,
+  'avurudu-cake': AvuruduCake,
   'chocolate-cake': ChocolateCake,
   'butter-cake': ButterCake,
   'ribbon-cake': RibbonCake,

@@ -4,7 +4,8 @@ import ProductCard from '@/components/ProductCard/ProductCard';
 import PageHeader from '@/components/PageHeader/PageHeader';
 import AlsoMadeToOrder from '@/components/AlsoMadeToOrder/AlsoMadeToOrder';
 import JsonLd from '@/components/JsonLd/JsonLd';
-import products, { productsInGroup } from '@/data/products';
+import InSeason from '@/components/Seasonal/InSeason';
+import { productsInGroup, yearRoundProducts } from '@/data/products';
 import categories from '@/data/categories';
 import { pageMetadata, breadcrumbJsonLd, absoluteUrl } from '@/lib/seo';
 import styles from './shop.module.css';
@@ -24,7 +25,7 @@ const crumbs = [
 const itemListJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
-  itemListElement: products.map((p, i) => ({
+  itemListElement: yearRoundProducts.map((p, i) => ({
     '@type': 'ListItem',
     position: i + 1,
     url: absoluteUrl(`/shop/${p.slug}`),
@@ -61,11 +62,21 @@ export default function ShopPage() {
                   <p className={styles.groupBlurb}>{group.blurb}</p>
                 </header>
                 <ul role="list" className={styles.grid}>
-                  {items.map((product) => (
-                    <li key={product.slug}>
-                      <ProductCard product={product} headingLevel={3} />
-                    </li>
-                  ))}
+                  {items.map((product) => {
+                    const card = (
+                      <li key={product.slug}>
+                        <ProductCard product={product} headingLevel={3} />
+                      </li>
+                    );
+                    // A seasonal cake is listed only while its season runs
+                    return product.season ? (
+                      <InSeason key={product.slug} season={product.season}>
+                        {card}
+                      </InSeason>
+                    ) : (
+                      card
+                    );
+                  })}
                 </ul>
               </section>
             );

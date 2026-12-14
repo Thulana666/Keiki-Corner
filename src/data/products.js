@@ -18,9 +18,52 @@
  *   availableFlavours array of strings or null → cakes otherwise offer the bakery's cake types
  *   customisable     true / false / null (unknown)
  *   availability     'made-to-order' | 'available' | 'unavailable'
+ *   season           optional id from src/data/seasons.js: the cake is listed
+ *                    only while that season runs, every year
+ *   nameInText       optional: the name as written mid-sentence, when it
+ *                    keeps its capital ("Christmas cake"); otherwise lower case
  */
 
 const products = [
+  // Seasonal cakes come first, so they lead the lists while they are shown.
+  {
+    id: 'kc-christmas',
+    slug: 'christmas-cake',
+    name: 'Christmas cake',
+    nameInText: 'Christmas cake',
+    season: 'christmas',
+    group: 'cakes',
+    kind: 'cake',
+    art: 'christmas-cake',
+    shortDescription: 'A freshly baked cake for Christmas parties, family gatherings and festive events.',
+    description:
+      'Make your Christmas celebrations sweeter with a freshly baked cake from Keiki Corner, for Christmas parties, family gatherings and festive events. Tell us the size, flavour and design you would like, and we will confirm the price on WhatsApp.',
+    details: [],
+    price: null,
+    availableSizes: null,
+    availableFlavours: null,
+    customisable: true,
+    availability: 'made-to-order',
+  },
+  {
+    id: 'kc-avurudu',
+    slug: 'avurudu-cake',
+    name: 'Avurudu cake',
+    nameInText: 'Avurudu cake',
+    season: 'sinhala-tamil-new-year',
+    group: 'cakes',
+    kind: 'cake',
+    art: 'avurudu-cake',
+    shortDescription: 'A cake for the Sinhala and Tamil New Year, made to order.',
+    description:
+      'Celebrate the Sinhala and Tamil New Year with a cake from Keiki Corner, for your family and your Avurudu visits. Tell us the size, flavour and design you would like, and we will confirm the price on WhatsApp.',
+    details: [],
+    price: null,
+    availableSizes: null,
+    availableFlavours: null,
+    customisable: true,
+    availability: 'made-to-order',
+  },
   {
     id: 'kc-chocolate',
     slug: 'chocolate-cake',
@@ -182,10 +225,19 @@ const products = [
 
 export const getProduct = (slug) => products.find((p) => p.slug === slug) || null;
 export const productsInGroup = (id) => products.filter((p) => p.group === id);
-/** Other types from the same group first, then the rest. */
+/** The cakes listed all year (not the seasonal ones). */
+export const yearRoundProducts = products.filter((p) => !p.season);
+/** Other year-round types from the same group first, then the rest. */
 export const relatedProducts = (product, count = 3) =>
-  [...products.filter((p) => p.group === product.group), ...products.filter((p) => p.group !== product.group)]
+  [
+    ...yearRoundProducts.filter((p) => p.group === product.group),
+    ...yearRoundProducts.filter((p) => p.group !== product.group),
+  ]
     .filter((p) => p.slug !== product.slug)
     .slice(0, count);
+/** The cake's name mid-sentence: "ribbon cake", but "Christmas cake". */
+export const nameInText = (product) => product.nameInText ?? product.name.toLowerCase();
+/** "a ribbon cake", "an Avurudu cake". */
+export const withArticle = (text) => `${/^[aeiou]/i.test(text) ? 'an' : 'a'} ${text}`;
 
 export default products;

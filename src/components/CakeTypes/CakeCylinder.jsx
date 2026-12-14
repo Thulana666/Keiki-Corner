@@ -1,12 +1,13 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, animate, motion, useMotionValue, useMotionValueEvent, useReducedMotion, useTransform } from 'framer-motion';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import CakeArt from '@/components/CakeArt/CakeArt';
 import { WhatsAppIcon } from '@/components/icons/BrandIcons';
 import { whatsappLink, quickEnquiry } from '@/lib/whatsapp';
+import { useSeason } from '@/lib/season';
 import styles from './CakeTypes.module.css';
 
 const mod = (n, m) => ((n % m) + m) % m;
@@ -57,7 +58,10 @@ function Face({ product, index, count, step, rot, active, onPick }) {
  * front opens its page when clicked, and a cake at the side turns to the
  * front first.
  */
-export default function CakeCylinder({ products }) {
+export default function CakeCylinder({ products: all }) {
+  // A seasonal cake joins the stand, at the front, while its season runs
+  const season = useSeason();
+  const products = useMemo(() => all.filter((p) => !p.season || p.season === season?.id), [all, season]);
   const count = products.length;
   const step = 360 / count;
   const reduce = useReducedMotion();

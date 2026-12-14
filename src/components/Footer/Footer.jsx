@@ -4,6 +4,7 @@ import Logo from '@/components/Logo/Logo';
 import { WhatsAppIcon, InstagramIcon, FacebookIcon } from '@/components/icons/BrandIcons';
 import NAV_LINKS from '@/data/navigation';
 import business from '@/data/business';
+import InSeason from '@/components/Seasonal/InSeason';
 import products from '@/data/products';
 import { whatsappLink, generalEnquiry } from '@/lib/whatsapp';
 import styles from './Footer.module.css';
@@ -39,11 +40,20 @@ export default function Footer() {
         <div className={styles.col}>
           <h2 className={styles.heading}>Cakes</h2>
           <ul role="list">
-            {products.map((p) => (
-              <li key={p.slug}>
-                <Link href={`/shop/${p.slug}`}>{p.name}</Link>
-              </li>
-            ))}
+            {products.map((p) => {
+              const item = (
+                <li key={p.slug}>
+                  <Link href={`/shop/${p.slug}`}>{p.name}</Link>
+                </li>
+              );
+              return p.season ? (
+                <InSeason key={p.slug} season={p.season}>
+                  {item}
+                </InSeason>
+              ) : (
+                item
+              );
+            })}
           </ul>
         </div>
 

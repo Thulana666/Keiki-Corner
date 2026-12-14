@@ -71,6 +71,14 @@ export function useSeason() {
   return useSyncExternalStore(noSubscribe, currentSeason, () => null);
 }
 
+/**
+ * Like useSeason, but undefined until the page is running in the browser, so
+ * "not known yet" can be told apart from "no season today".
+ */
+export function useSeasonSettled() {
+  return useSyncExternalStore(noSubscribe, currentSeason, () => undefined);
+}
+
 /** A greeting's text with {year} filled in. */
 export function greetingText(text, season) {
   return text.includes('{year}') ? text.replace('{year}', seasonYear(season, colomboToday())) : text;

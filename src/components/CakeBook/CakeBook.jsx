@@ -8,7 +8,7 @@ import Logo from '@/components/Logo/Logo';
 import { WhatsAppIcon } from '@/components/icons/BrandIcons';
 import business from '@/data/business';
 import { getCategory } from '@/data/categories';
-import products from '@/data/products';
+import { yearRoundProducts } from '@/data/products';
 import copy from '@/data/site-copy';
 import { useMedia } from '@/lib/use-media';
 import { whatsappLink, generalEnquiry } from '@/lib/whatsapp';
@@ -112,7 +112,7 @@ function OrderPage() {
 const PAGES = [
   { key: 'title', render: () => <TitlePage /> },
   { key: 'intro', render: () => <IntroPage /> },
-  ...products.map((p, i) => ({ key: p.slug, render: () => <CakePage product={p} number={i + 1} /> })),
+  ...yearRoundProducts.map((p, i) => ({ key: p.slug, render: () => <CakePage product={p} number={i + 1} /> })),
   { key: 'process', render: () => <ProcessPage /> },
   { key: 'order', render: () => <OrderPage /> },
 ];

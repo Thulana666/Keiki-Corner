@@ -7,11 +7,13 @@ import OrderForm from '@/components/OrderForm/OrderForm';
 import ProductCard from '@/components/ProductCard/ProductCard';
 import MobileOrderBar from '@/components/MobileOrderBar/MobileOrderBar';
 import JsonLd from '@/components/JsonLd/JsonLd';
-import products, { getProduct, relatedProducts } from '@/data/products';
+import InSeason from '@/components/Seasonal/InSeason';
+import products, { getProduct, nameInText, relatedProducts, withArticle } from '@/data/products';
 import { getCategory } from '@/data/categories';
 import { galleryCount } from '@/data/gallery';
 import { formatPrice, availabilityLabel } from '@/lib/format';
 import { pageMetadata, productJsonLd, breadcrumbJsonLd } from '@/lib/seo';
+import { seasonById, seasonDates, seasonMonths } from '@/lib/season-dates';
 import styles from './product.module.css';
 
 // Only the cake types in src/data/products.js have pages; anything else is a 404.
@@ -38,12 +40,37 @@ const ORDER_HEADING = {
   'treat-box': 'Order a brownie box',
 };
 
+/** Shown instead of the order form when a seasonal cake is out of season. */
+function OffSeason({ product, season }) {
+  return (
+    <section id="order" className={styles.order} aria-labelledby="order-title">
+      <h2 id="order-title" className={styles.orderTitle}>
+        Back in {seasonMonths(season)}
+      </h2>
+      <p className={styles.offSeason}>
+        Our {nameInText(product)} is in the shop each year from {seasonDates(season)}. Until then, choose from our other
+        cakes or plan a custom cake with us.
+      </p>
+      <div className={styles.offSeasonLinks}>
+        <Link href="/shop" className="btn">
+          Shop all cakes
+        </Link>
+        <Link href="/custom-cakes" className="link">
+          Plan a custom cake
+          <ArrowRight aria-hidden="true" />
+        </Link>
+      </div>
+    </section>
+  );
+}
+
 export default async function ProductPage({ params }) {
   const { slug } = await params;
   const product = getProduct(slug);
   if (!product) notFound();
 
   const group = getCategory(product.group);
+  const season = product.season ? seasonById(product.season) : null;
   const related = relatedProducts(product, 3);
   const photos = galleryCount(product.slug);
   const crumbs = [
@@ -51,6 +78,18 @@ export default async function ProductPage({ params }) {
     { name: 'Shop cakes', path: '/shop' },
     { name: product.name, path: `/shop/${product.slug}` },
   ];
+
+  const orderSection = (
+    <section id="order" className={styles.order} aria-labelledby="order-title">
+      <h2 id="order-title" className={styles.orderTitle}>
+        {ORDER_HEADING[product.kind] ?? ORDER_HEADING.cake}
+      </h2>
+      <p className={styles.orderLead}>
+        Fill in what you know. We’ll reply on WhatsApp with availability and price.
+      </p>
+      <OrderForm product={product} />
+    </section>
+  );
 
   return (
     <>
@@ -62,7 +101,7 @@ export default async function ProductPage({ params }) {
         <div className={styles.layout}>
           <div className={styles.media}>
             <figure className={styles.artFrame} data-tone={product.group}>
-              <CakeArt type={product.art} title={`Drawing of a ${product.name.toLowerCase()}`} className={styles.art} />
+              <CakeArt type={product.art} title={`Drawing of ${withArticle(nameInText(product))}`} className={styles.art} />
               <figcaption className={styles.artNote}>A drawing, not a photo. Every cake is made to your design.</figcaption>
             </figure>
             {photos > 0 ? (
@@ -70,14 +109,14 @@ export default async function ProductPage({ params }) {
                 <span>
                   <span className={styles.pastLabel}>Past orders</span>
                   <span className={styles.pastText}>
-                    See {photos} {photos === 1 ? 'photo' : 'photos'} of {product.name.toLowerCase()} we have made
+                    See {photos} {photos === 1 ? 'photo' : 'photos'} of {nameInText(product)} we have made
                   </span>
                 </span>
                 <ArrowRight aria-hidden="true" />
               </Link>
             ) : (
               <p className={styles.pastNone}>
-                There are no photos of past {product.name.toLowerCase()}s on the site yet. Tell us your idea and we will
+                There are no photos of past {nameInText(product)}s on the site yet. Tell us your idea and we will
                 plan it with you.
               </p>
             )}
@@ -87,6 +126,7 @@ export default async function ProductPage({ params }) {
             <p className={styles.meta}>
               {group && <Link href={`/shop#${group.id}`}>{group.name}</Link>}
               <span className={styles.availability}>{availabilityLabel(product.availability)}</span>
+              {season && <span className={styles.season}>{seasonDates(season)}</span>}
             </p>
             <h1 className={`h1 ${styles.title}`}>{product.name}</h1>
 
@@ -117,15 +157,13 @@ export default async function ProductPage({ params }) {
               </p>
             )}
 
-            <section id="order" className={styles.order} aria-labelledby="order-title">
-              <h2 id="order-title" className={styles.orderTitle}>
-                {ORDER_HEADING[product.kind] ?? ORDER_HEADING.cake}
-              </h2>
-              <p className={styles.orderLead}>
-                Fill in what you know. We’ll reply on WhatsApp with availability and price.
-              </p>
-              <OrderForm product={product} />
-            </section>
+            {season ? (
+              <InSeason season={season.id} assume fallback={<OffSeason product={product} season={season} />}>
+                {orderSection}
+              </InSeason>
+            ) : (
+              orderSection
+            )}
           </div>
         </div>
       </div>
@@ -153,7 +191,13 @@ export default async function ProductPage({ params }) {
       )}
 
       <div className={styles.barSpacer} aria-hidden="true" />
-      <MobileOrderBar name={product.name} price={formatPrice(product.price)} />
+      {season ? (
+        <InSeason season={season.id} assume>
+          <MobileOrderBar name={product.name} price={formatPrice(product.price)} />
+        </InSeason>
+      ) : (
+        <MobileOrderBar name={product.name} price={formatPrice(product.price)} />
+      )}
 
       <JsonLd data={productJsonLd(product)} />
       <JsonLd data={breadcrumbJsonLd(crumbs)} />

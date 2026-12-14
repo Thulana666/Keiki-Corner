@@ -39,6 +39,11 @@
   background: var(--olive-500);
 }
 
+/* "1 to 31 December" on a seasonal cake */
+.season {
+  color: var(--berry-600);
+}
+
 .title {
   margin-top: var(--space-3);
   font-size: clamp(2.5rem, 1.9rem + 2.6vw, 4.2rem);
@@ -219,6 +224,20 @@
   margin-top: var(--space-2);
   margin-bottom: var(--space-6);
   color: var(--text-muted);
+}
+
+.offSeason {
+  margin-top: var(--space-2);
+  max-width: 46ch;
+  color: var(--text-muted);
+}
+
+.offSeasonLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-6);
+  margin-top: var(--space-5);
 }
 
 .related {

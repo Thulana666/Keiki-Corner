@@ -57,6 +57,24 @@
   outline-offset: 3px;
 }
 
+/* "December only" on a seasonal cake, over the drawing's top left corner */
+.season {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.38rem 0.8rem 0.38rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: var(--choc-600);
+  color: var(--cream-100);
+  font-size: 0.78rem;
+  font-weight: 500;
+  pointer-events: none; /* a click still turns the card over */
+}
+
 /* "Quick look" label on the drawing: on hover with a mouse, always on touch */
 .peek {
   position: absolute;

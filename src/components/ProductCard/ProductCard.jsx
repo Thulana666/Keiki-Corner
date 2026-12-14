@@ -3,16 +3,19 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import Link from 'next/link';
 import { motion, useReducedMotion, useSpring } from 'framer-motion';
-import { ArrowRight, RotateCcw, ScanEye } from 'lucide-react';
+import { ArrowRight, Flower2, RotateCcw, ScanEye, Snowflake, Sparkles } from 'lucide-react';
 import CakeArt from '@/components/CakeArt/CakeArt';
 import { WhatsAppIcon } from '@/components/icons/BrandIcons';
 import { getCategory } from '@/data/categories';
+import { nameInText } from '@/data/products';
+import { seasonById, seasonMonths } from '@/lib/season-dates';
 import { whatsappLink, quickEnquiry } from '@/lib/whatsapp';
 import { formatPrice, availabilityLabel } from '@/lib/format';
 import { useFinePointer } from '@/lib/use-media';
 import styles from './ProductCard.module.css';
 
 const tiltSpring = { stiffness: 220, damping: 20, mass: 0.6 };
+const SEASON_ICON = { snow: Snowflake, petals: Flower2, fireworks: Sparkles };
 
 /**
  * Cake type tile: drawing first, then name, a one-line description, price
@@ -26,6 +29,8 @@ const tiltSpring = { stiffness: 220, damping: 20, mass: 0.6 };
  */
 export default function ProductCard({ product, headingLevel = 3 }) {
   const group = getCategory(product.group);
+  const season = product.season ? seasonById(product.season) : null;
+  const SeasonIcon = season ? SEASON_ICON[season.effect] : null;
   const Heading = `h${headingLevel}`;
   const href = `/shop/${product.slug}`;
   const backId = useId();
@@ -80,7 +85,7 @@ export default function ProductCard({ product, headingLevel = 3 }) {
               onClick={() => flip(true)}
               aria-expanded={flipped}
               aria-controls={backId}
-              aria-label={`Quick look at ${product.name.toLowerCase()}`}
+              aria-label={`Quick look at ${nameInText(product)}`}
             >
               <CakeArt type={product.art} className={styles.art} />
               <span className={`liquid-glass ${styles.peek}`} aria-hidden="true">
@@ -88,6 +93,12 @@ export default function ProductCard({ product, headingLevel = 3 }) {
                 Quick look
               </span>
             </button>
+            {season && (
+              <p className={styles.season}>
+                {SeasonIcon && <SeasonIcon size={14} strokeWidth={1.8} aria-hidden="true" />}
+                {seasonMonths(season)} only
+              </p>
+            )}
 
             <div className={styles.body}>
               <p className={styles.meta}>
@@ -110,7 +121,7 @@ export default function ProductCard({ product, headingLevel = 3 }) {
                   className={styles.order}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`Ask about ${product.name.toLowerCase()} on WhatsApp`}
+                  aria-label={`Ask about ${nameInText(product)} on WhatsApp`}
                 >
                   <WhatsAppIcon size={16} />
                   Ask
