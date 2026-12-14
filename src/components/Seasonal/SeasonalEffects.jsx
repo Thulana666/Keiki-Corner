@@ -5,41 +5,29 @@ import { Flower2, Snowflake, Sparkles } from 'lucide-react';
 import { useSeason } from '@/lib/season';
 import { useMedia } from '@/lib/use-media';
 import SeasonCanvas from './SeasonCanvas';
+import SeasonPopup from './SeasonPopup';
+import { saved, visit } from './storage';
 import styles from './Seasonal.module.css';
 
 const ICONS = { snow: Snowflake, petals: Flower2, fireworks: Sparkles };
 
-// Storage can be blocked (private browsing); choices then last for this page only.
-const storage = (kind) => ({
-  get(key) {
-    try {
-      return window[kind].getItem(key);
-    } catch {
-      return null;
-    }
-  },
-  set(key, value) {
-    try {
-      window[kind].setItem(key, value);
-    } catch {
-      // ignore
-    }
-  },
-});
-const saved = storage('localStorage');
-const visit = storage('sessionStorage');
-
 /**
- * The season's moving effect and the small button that stops it (snow,
- * petals) or sets off more (fireworks). Seasons and dates are in
- * src/data/seasons.js; the greeting is shown by the announcement bar.
- * Nothing moves for visitors who ask for reduced motion.
+ * The season's moving effect, the small button that stops it (snow,
+ * petals) or sets off more (fireworks), and the season's pop-up if it has
+ * one. Seasons and dates are in src/data/seasons.js; the greeting is shown
+ * by the announcement bar. Nothing moves for visitors who ask for reduced
+ * motion, but they still see the pop-up.
  */
 export default function SeasonalEffects() {
   const season = useSeason();
   const reduce = useMedia('(prefers-reduced-motion: reduce)');
-  if (!season || reduce) return null;
-  return <SeasonLayer key={season.id} season={season} />;
+  if (!season) return null;
+  return (
+    <>
+      {!reduce && <SeasonLayer key={season.id} season={season} />}
+      {season.popup && <SeasonPopup key={`popup-${season.id}`} season={season} />}
+    </>
+  );
 }
 
 function SeasonLayer({ season }) {

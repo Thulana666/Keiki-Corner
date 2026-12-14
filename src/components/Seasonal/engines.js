@@ -111,7 +111,7 @@ function sprite(paint) {
   return c;
 }
 
-function snowSprites() {
+export function snowSprites() {
   const mid = SPRITE / 2;
   const disc = sprite((g) => {
     const shadow = g.createRadialGradient(mid, mid + 4, 0, mid, mid + 4, 20);
@@ -167,7 +167,8 @@ function snowSprites() {
     arms(g);
   });
 
-  return { disc, crystal };
+  // In the sprites, a disc's radius is 12 px and a crystal's arms 24 px of SPRITE
+  return { disc, crystal, size: SPRITE };
 }
 
 export function createSnow() {

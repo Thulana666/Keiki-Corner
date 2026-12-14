@@ -54,7 +54,7 @@ Each effect has one job, works with mouse, touch and keyboard, and is switched o
 | Sugar glass that cracks and falls; tap to set a new pane and break it again | 404 page | `src/components/SugarGlass/` |
 | Warm-air ripple on the photo under the mouse | Gallery | `src/components/GalleryGrid/useRipple.js` |
 | Headings that rise into place word by word, photos that unveil, gentle photo parallax | Section headings and photos across the site | `src/components/motion/MaskText.jsx`, `.img-reveal`, `ParallaxPhoto.jsx` |
-| Seasonal snow, fireworks and erabadu petals (see below) | Every page, in season | `src/components/Seasonal/` |
+| Seasonal snow, fireworks and erabadu petals, and the Christmas pop-up that breaks into snow (see below) | Every page, in season | `src/components/Seasonal/` |
 
 ### Seasons
 
@@ -67,6 +67,8 @@ The site greets each season by itself, every year, using the date in Sri Lanka:
 | 1–30 April | සුභ අලුත් අවුරුද්දක් වේවා! · இனிய புத்தாண்டு நல்வாழ்த்துக்கள்! and Happy Sinhala and Tamil New Year from Keiki Corner | Scarlet erabadu petals drifting down |
 
 A small round button at the bottom left stops the snow or petals (the choice is remembered) or sets off more fireworks. Visitors who ask their device for reduced motion get the greeting without the movement.
+
+During Christmas the Christmas advert (`public/images/seasonal/christmas-ad.webp`) also opens as a pop-up a moment after the first page loads, once per visit, until 31 December. Its "Order your Christmas cake" button, and the red ribbon on the picture, open WhatsApp with a Christmas cake message ready. Closing it with the cross, Escape or a tap outside breaks the picture into snow that drifts away; with reduced motion it simply closes. To change the picture, replace that file and update `popup` in `seasons.js` (its size, description, and where the ribbon sits). Any season can have a `popup`.
 
 Dates, greetings and button words are in `src/data/seasons.js`. To see a season on any day, add `?season=christmas`, `?season=new-year` or `?season=sinhala-tamil-new-year` to a page address (for example `http://localhost:3000/?season=new-year`), or `?season=off` for none. The pages themselves stay the same all year: the season is worked out in the visitor's browser, so nothing needs rebuilding when it changes.
 
@@ -83,7 +85,7 @@ Everything the business might want to edit is in `src/data/`. Each file has comm
 | `testimonials.js` | Customer reviews. Empty, so the section is hidden. Add only real reviews with the customer's permission |
 | `site-copy.js` | Headlines and text: hero, introduction, reasons, order steps, Our Story, custom-cake examples and FAQ |
 | `navigation.js` | Menu links |
-| `seasons.js` | Christmas, New Year and Sinhala and Tamil New Year: dates, greetings and effects |
+| `seasons.js` | Christmas, New Year and Sinhala and Tamil New Year: dates, greetings, effects and the Christmas pop-up |
 
 Fields set to `null` are hidden on the site. For example, setting `ordering.noticeDays` or `hours.days` in `business.js` makes them appear; adding paragraphs to `story.founder` in `site-copy.js` adds a founder section to Our Story.
 
