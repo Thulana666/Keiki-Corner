@@ -14,9 +14,15 @@ const business = {
   established: 1996,
   baker: 'Dulhari Weerasinghe',
 
-  // Public site URL, used for canonical links, the sitemap and structured data.
-  // No domain exists yet: set NEXT_PUBLIC_SITE_URL in .env.production when it does.
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000',
+  // Public site URL, used for link previews (the logo picture WhatsApp and
+  // Facebook show), canonical links, the sitemap and structured data. On Vercel
+  // it is the project's production address (keiki-corner.vercel.app, or your own
+  // domain once one is added there). NEXT_PUBLIC_SITE_URL overrides it.
+  siteUrl:
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : 'http://localhost:3000'),
 
   logo: {
     // The official logo, prepared by scripts/brand-assets.mjs from

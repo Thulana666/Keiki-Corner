@@ -16,10 +16,12 @@ npm run start    # serve the production build
 npm run lint
 ```
 
-Before going live, set the public address of the site so canonical links, the sitemap and social previews use it:
+The site is live at https://keiki-corner.vercel.app. Vercel builds it from the `main` branch on GitHub, so every push updates the live site.
+
+The site's public address is used for link previews (the logo picture WhatsApp and Facebook show when the link is shared), canonical links, the sitemap and structured data. On Vercel it is picked up automatically from the project's production address, including your own domain once one is added in Vercel. To use a different address, set it yourself:
 
 ```bash
-# .env.production
+# .env.production, or the project's environment variables in Vercel
 NEXT_PUBLIC_SITE_URL=https://your-domain.lk
 ```
 
