@@ -22,12 +22,6 @@
   color: var(--choc-600);
 }
 
-.portraitArt,
-.stepArt {
-  width: 100%;
-  height: auto;
-}
-
 /* ---------- In our own words ---------- */
 .wordsGrid {
   display: grid;

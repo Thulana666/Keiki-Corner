@@ -14,7 +14,7 @@ import styles from './gallery.module.css';
 export const metadata = pageMetadata({
   title: 'Gallery',
   description:
-    'Photos of past orders from Keiki Corner in Kelaniya: chocolate, butter and ribbon cakes, cupcakes and brownie boxes, from our Instagram.',
+    'Photos of past orders from Keiki Corner in Kelaniya: chocolate, butter and ribbon cakes, cupcakes and brownie boxes.',
   path: '/gallery',
 });
 
@@ -54,7 +54,7 @@ export default function GalleryPage() {
       <PageHeader
         kicker="Past orders"
         title="Gallery"
-        lead="Cakes, cupcakes and brownie boxes we have made for customers, from our Instagram. Choose a cake type to see only those, or tap a photo to see it larger."
+        lead="Cakes, cupcakes and brownie boxes we have made for customers. Choose a cake type to see only those, or tap a photo to see it larger."
         breadcrumbs={crumbs}
       >
         <a href={business.social.instagram} className="btn btn-outline" target="_blank" rel="noopener noreferrer">

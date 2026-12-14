@@ -46,11 +46,6 @@
   box-shadow: var(--shadow-md);
 }
 
-.art {
-  width: 100%;
-  height: auto;
-}
-
 .small {
   position: absolute;
   right: 0;
@@ -61,13 +56,9 @@
   aspect-ratio: 1;
   border: 7px solid var(--bg-alt);
   border-radius: 50%;
+  overflow: hidden;
   background: #f9e7e3;
   box-shadow: var(--shadow-md);
-}
-
-.smallArt {
-  width: 84%;
-  height: auto;
 }
 
 .copy {

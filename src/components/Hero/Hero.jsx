@@ -6,10 +6,9 @@ import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { WhatsAppIcon } from '@/components/icons/BrandIcons';
 import SinceStamp from '@/components/SinceStamp/SinceStamp';
-import CakeArt from '@/components/CakeArt/CakeArt';
+import Photo from '@/components/Photo/Photo';
 import business from '@/data/business';
 import copy from '@/data/site-copy';
-import { getProduct } from '@/data/products';
 import { whatsappLink, generalEnquiry } from '@/lib/whatsapp';
 import styles from './Hero.module.css';
 
@@ -20,9 +19,6 @@ export default function Hero() {
   const stampRotate = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 140]);
   const smallY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : -90]);
   const archY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 40]);
-
-  const featured = getProduct(copy.hero.productSlug);
-  const side = getProduct(copy.hero.sideSlug);
 
   return (
     <section ref={ref} className={styles.hero} aria-labelledby="hero-title">
@@ -78,11 +74,11 @@ export default function Hero() {
           <motion.div className={styles.archWrap} style={{ y: archY }}>
             <span className={styles.archOutline} aria-hidden="true" />
             <div className={styles.arch}>
-              <CakeArt type={featured.art} className={styles.archArt} />
+              <Photo id="piping-border" sizes="(min-width: 1000px) 420px, (min-width: 600px) 60vw, 85vw" position="50% 35%" priority />
             </div>
-            <Link href={`/shop/${featured.slug}`} className={styles.chip}>
-              <span className={styles.chipLabel}>Order</span>
-              <span className={styles.chipName}>{featured.name}</span>
+            <Link href="/shop" className={styles.chip}>
+              <span className={styles.chipLabel}>Shop</span>
+              <span className={styles.chipName}>Our cakes</span>
               <ArrowUpRight size={18} aria-hidden="true" />
             </Link>
           </motion.div>
@@ -92,7 +88,7 @@ export default function Hero() {
           </motion.div>
 
           <motion.div className={styles.side} style={{ y: smallY }} aria-hidden="true">
-            <CakeArt type={side.art} className={styles.sideArt} />
+            <Photo id="flour-eggs" sizes="200px" position="50% 62%" />
           </motion.div>
         </div>
       </div>

@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import CakeArt from '@/components/CakeArt/CakeArt';
+import Photo from '@/components/Photo/Photo';
 import styles from './status-page.module.css';
 
 export const metadata = {
@@ -27,7 +27,7 @@ export default function NotFound() {
           </div>
         </div>
         <div className={styles.frame} aria-hidden="true">
-          <CakeArt type="butter-cake" className={styles.art} />
+          <Photo id="baking-tools" sizes="(min-width: 800px) 352px, 90vw" position="40% 50%" priority />
         </div>
       </div>
     </section>

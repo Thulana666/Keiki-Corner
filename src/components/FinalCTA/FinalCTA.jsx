@@ -1,5 +1,5 @@
 import { Phone } from 'lucide-react';
-import CakeArt from '@/components/CakeArt/CakeArt';
+import Photo from '@/components/Photo/Photo';
 import { WhatsAppIcon } from '@/components/icons/BrandIcons';
 import business from '@/data/business';
 import copy from '@/data/site-copy';
@@ -54,7 +54,7 @@ export default function FinalCTA() {
         </div>
 
         <div className={`${styles.visual} reveal`} aria-hidden="true">
-          <CakeArt type="brownies" className={styles.art} />
+          <Photo id="confetti" sizes="(min-width: 1000px) 480px, 90vw" position="45% 50%" />
         </div>
       </div>
     </section>

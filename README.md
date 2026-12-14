@@ -65,9 +65,21 @@ The script only trims the empty margin and makes the plain background around the
 
 To use a different logo file, run `node scripts/brand-assets.mjs path/to/logo.png`, then set `logo.width` and `logo.height` in `src/data/business.js` to the size it prints. The logo is made for light backgrounds; in the dark footer it sits on a cream card.
 
-## Pictures: drawings everywhere, photos only in the gallery
+## Pictures
 
-Real photos of past orders appear **only on the Gallery page**. Every other picture on the site is a drawing in the brand colours, from `src/components/CakeArt/CakeArt.jsx` (one per cake type: `<CakeArt type="ribbon-cake" />`). Each shop item names its drawing in `art`.
+The site uses three kinds of picture, and keeps them apart so no one mistakes a stock photo for a Keiki Corner cake:
+
+| Where | What | From |
+|---|---|---|
+| Gallery page only | Photos of real past orders | The Keiki Corner Instagram, cleaned (see below) |
+| Home, Our Story, Custom Cakes, 404 | Baking and celebration photos: piping, mixing, flour, confetti. Never a finished cake | Free photos from [Unsplash](https://unsplash.com/license), listed in `scripts/prepare-stock-photos.mjs` with their photographers |
+| Shop and cake-type pages, "What we bake" | A drawing of each cake type | `src/components/CakeArt/CakeArt.jsx`, named in each shop item's `art` |
+
+The footer says the baking photos are from Unsplash and points to the gallery for the real cakes. The Custom Cakes photo, which sits next to a list of past orders, has its own note saying it is not one of our cakes.
+
+To change a baking photo: download a free photo from Unsplash (not an Unsplash+ one), save it as `<id>.jpg` in a folder, add it to `STOCK` in `scripts/prepare-stock-photos.mjs` with alt text and credit, and run `node scripts/prepare-stock-photos.mjs <folder>`. It writes `public/images/stock/*.webp` and `src/data/stock-photos.js`. Use it with `<Photo id="your-id" sizes="…" />` (`src/components/Photo/Photo.jsx`).
+
+### Gallery photos
 
 The gallery photos came from the Keiki Corner Instagram. They carried a "Keiki Corner" script watermark and the old logo badge, which were removed before use; photos that could not be cleaned well were left out (see `docs/RESEARCH.md`). New photos should be clean originals, without a watermark or the old logo.
 
@@ -92,7 +104,7 @@ src/
   data/           all business content
   lib/            WhatsApp message builders, formatting, SEO helpers
   styles/         design tokens and global styles
-public/images/    logo, gallery photos, social-share image
-scripts/          logo, icon and gallery photo preparation
+public/images/    logo, gallery photos, baking photos (stock/), social-share image
+scripts/          logo, icon, gallery and baking photo preparation
 docs/             research notes
 ```

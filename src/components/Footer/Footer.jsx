@@ -106,6 +106,10 @@ export default function Footer() {
         <p>
           Pickup from {location.area} · Delivery to nearby places on request
         </p>
+        <p className={styles.photoNote}>
+          Baking photos around the site are from <a href="https://unsplash.com" target="_blank" rel="noopener noreferrer">Unsplash</a>.
+          Our own cakes are in the <Link href="/gallery">gallery</Link>.
+        </p>
       </div>
     </footer>
   );

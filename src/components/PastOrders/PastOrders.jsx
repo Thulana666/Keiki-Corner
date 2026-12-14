@@ -22,7 +22,7 @@ export default function PastOrders() {
             See cakes we have made for real celebrations
           </h2>
           <p className={`${styles.text} reveal`}>
-            Our gallery has {gallery.length} photos of past orders from our Instagram: birthday and anniversary cakes,
+            Our gallery has {gallery.length} photos of past orders: birthday and anniversary cakes,
             cupcakes and brownie boxes. Show us one you like when you order.
           </p>
           <div className={`${styles.actions} reveal`}>

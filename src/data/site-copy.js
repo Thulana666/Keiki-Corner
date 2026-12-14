@@ -12,9 +12,6 @@ const copy = {
     titleLines: ['Every celebration', 'deserves', 'something sweet.'],
     // PROPOSED
     lead: 'Thoughtfully crafted cakes, made to make your special moments even sweeter.',
-    // Cake types drawn in the hero arch and the small circle beside it.
-    productSlug: 'chocolate-cake',
-    sideSlug: 'cupcakes',
   },
 
   intro: {
@@ -51,22 +48,22 @@ const copy = {
     // The "In Dulhari's words" section on /our-story stays hidden while this is null.
     founder: null,
     // How a cake is made, taken from the wording of the Instagram captions.
-    // `art` is a drawing from src/components/CakeArt.
+    // `photo` is a baking photo from src/data/stock-photos.js (not a Keiki Corner cake).
     process: [
       {
         title: 'Baked fresh',
         text: 'Ribbon cake, butter cake or chocolate cake, freshly baked for the order.',
-        art: 'butter-cake',
+        photo: 'pouring-batter',
       },
       {
         title: 'Filled and covered',
         text: 'Sandwiched with butter or chocolate icing, then covered in butter icing or smooth fondant.',
-        art: 'ribbon-cake',
+        photo: 'spreading-icing',
       },
       {
         title: 'Decorated by hand',
         text: 'Teddies, rainbows, handbags and flowers are shaped by hand, then finished with sugar pearls, drips or fresh flowers.',
-        art: 'cupcakes',
+        photo: 'piping-cupcake',
       },
     ],
   },

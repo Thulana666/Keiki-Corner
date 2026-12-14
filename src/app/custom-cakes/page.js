@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { ArrowDown, ArrowRight } from 'lucide-react';
 import PageHeader from '@/components/PageHeader/PageHeader';
 import CustomOrderForm from '@/components/OrderForm/CustomOrderForm';
-import CakeArt from '@/components/CakeArt/CakeArt';
+import Photo from '@/components/Photo/Photo';
 import AlsoMadeToOrder from '@/components/AlsoMadeToOrder/AlsoMadeToOrder';
 import JsonLd from '@/components/JsonLd/JsonLd';
 import { WhatsAppIcon, InstagramIcon } from '@/components/icons/BrandIcons';
@@ -57,9 +57,14 @@ export default function CustomCakesPage() {
       <section className="section" aria-labelledby="examples-title">
         <div className="container">
           <div className={styles.examplesGrid}>
-            <div className={styles.examplesArt} aria-hidden="true">
-              <CakeArt type="ribbon-cake" className={styles.art} />
-            </div>
+            <figure className={styles.examplesFigure}>
+              <div className={styles.examplesArt} aria-hidden="true">
+                <Photo id="pink-frosting" sizes="(min-width: 900px) 416px, 90vw" />
+              </div>
+              <figcaption className={styles.photoNote}>
+                Photo from Unsplash, not one of our cakes. <Link href="/gallery">See our cakes in the gallery</Link>
+              </figcaption>
+            </figure>
             <div>
               <h2 id="examples-title" className="h2">
                 What customers have had made their way

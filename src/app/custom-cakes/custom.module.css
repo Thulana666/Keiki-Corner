@@ -21,7 +21,26 @@
   align-items: start;
 }
 
+.examplesFigure {
+  width: min(100%, 26rem);
+  margin: 0;
+}
+
+.photoNote {
+  margin-top: var(--space-3);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.photoNote a {
+  color: var(--choc-600);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .examplesArt {
+  position: relative;
+  overflow: hidden;
   display: grid;
   place-items: end center;
   aspect-ratio: 4 / 5;
@@ -31,11 +50,6 @@
   background:
     radial-gradient(70% 45% at 50% 40%, var(--cream-50), transparent 75%),
     var(--beige-300);
-}
-
-.art {
-  width: 100%;
-  height: auto;
 }
 
 .examplesLead {
@@ -216,7 +230,7 @@
     gap: clamp(3rem, 1rem + 5vw, 7rem);
   }
 
-  .examplesArt {
+  .examplesFigure {
     position: sticky;
     top: calc(var(--nav-height) + 2rem);
   }

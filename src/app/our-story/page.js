@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import PageHeader from '@/components/PageHeader/PageHeader';
 import SinceStamp from '@/components/SinceStamp/SinceStamp';
-import CakeArt from '@/components/CakeArt/CakeArt';
+import Photo from '@/components/Photo/Photo';
 import AlsoMadeToOrder from '@/components/AlsoMadeToOrder/AlsoMadeToOrder';
 import FinalCTA from '@/components/FinalCTA/FinalCTA';
 import JsonLd from '@/components/JsonLd/JsonLd';
@@ -60,7 +60,7 @@ export default function OurStoryPage() {
         <div className={`container ${styles.wordsGrid}`}>
           <figure className={`${styles.portrait} reveal`}>
             <div className={styles.portraitFrame} aria-hidden="true">
-              <CakeArt type="chocolate-cake" className={styles.portraitArt} />
+              <Photo id="batter-bowl" sizes="(min-width: 900px) 480px, 90vw" position="50% 40%" />
             </div>
             <div className={styles.stamp}>
               <SinceStamp tone="cream" />
@@ -109,7 +109,7 @@ export default function OurStoryPage() {
             {process.map((step, i) => (
               <li key={step.title} className={`${styles.step} reveal`} style={{ '--reveal-delay': `${i * 110}ms` }}>
                 <div className={styles.stepFrame} aria-hidden="true">
-                  <CakeArt type={step.art} className={styles.stepArt} />
+                  <Photo id={step.photo} sizes="(min-width: 700px) 30vw, 90vw" />
                 </div>
                 <p className={styles.stepNo}>{String(i + 1).padStart(2, '0')}</p>
                 <h3 className={styles.stepTitle}>{step.title}</h3>

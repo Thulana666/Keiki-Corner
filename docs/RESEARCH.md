@@ -55,11 +55,13 @@ Everything on the website comes either from the **Verified** list below or from 
 
 ### Photos: gallery only, cleaned (December 2026)
 
-The owner asked that photos from Instagram and Facebook are used **only in the Gallery**, to show past orders, and that the watermark and old logo on them are removed. Every other page uses drawings made for the site (`src/components/CakeArt`), which show a type of cake, not a real order.
+The owner asked that photos from Instagram and Facebook are used **only in the Gallery**, to show past orders, and that the watermark and old logo on them are removed. The shop pages use drawings made for the site (`src/components/CakeArt`), which show a type of cake, not a real order. The other pages use free baking photos (next section).
 
 The Instagram photos carried two marks: a "Keiki Corner" script watermark across the cake and, on most, the old round logo badge in a corner (with the old phone number). Both were removed by retouching: the script was found by matching its shape and painted out from the surrounding pixels, and the badge area was filled from nearby background. Close up, faint smoothing can show where the script crossed detailed decoration.
 
-19 photos of 9 past orders are in the gallery. Left out:
+19 cleaned Instagram photos of 9 past orders are in the gallery. The owner also sent two original photos with no watermark (December 2026), a yellow daisy 21st birthday cake and a lilac fondant 9th birthday cake, both butter cakes; they are first in the gallery, so it holds 21 photos of 11 orders.
+
+Instagram photos left out:
 
 | Photo | Why |
 |---|---|
@@ -71,6 +73,27 @@ The Instagram photos carried two marks: a "Keiki Corner" script watermark across
 | Teddy cake 1 and 2 | The old badge sat over the rainbow topper and could not be removed cleanly |
 
 The original photos remain on Instagram and Facebook and in the project's git history.
+
+### Baking photos from Unsplash (December 2026)
+
+The owner asked for real photos instead of drawings on the pages, not taken from Instagram or Facebook. The brief does not allow stock photos to stand for Keiki Corner products, so these show baking and celebrations in general (icing being piped, batter, flour, confetti), never a finished cake that could be mistaken for an order. The shop keeps its drawings. All are free under the [Unsplash License](https://unsplash.com/license) (business use allowed, no credit required); credit is given anyway.
+
+| Photo | Used on | Photographer | Source |
+|---|---|---|---|
+| Piping a chocolate border | Home hero | Federico Faccipieri | [unsplash.com/photos/xVKG3q60tAQ](https://unsplash.com/photos/xVKG3q60tAQ) |
+| Flour, egg yolk and whisk | Home hero (circle) | Natallia Nagorniak | [unsplash.com/photos/ghCp99x4lrQ](https://unsplash.com/photos/ghCp99x4lrQ) |
+| Stirring batter in a bowl | Home introduction | Joyful | [unsplash.com/photos/mck6djmmBvQ](https://unsplash.com/photos/mck6djmmBvQ) |
+| Three piping bags | Home introduction (circle) | American Heritage Chocolate | [unsplash.com/photos/dNOp1SMMrw8](https://unsplash.com/photos/dNOp1SMMrw8) |
+| Icing a layered sponge | Home, Why Keiki Corner | Joanna Stołowicz | [unsplash.com/photos/tfTr4x5-4E8](https://unsplash.com/photos/tfTr4x5-4E8) |
+| Confetti on pink | Home, final call to order | Seyedeh Hamideh Kazemi | [unsplash.com/photos/H67AHfpKhZk](https://unsplash.com/photos/H67AHfpKhZk) |
+| Batter bowl and ingredients | Our Story | Toa Heftiba | [unsplash.com/photos/9C-r0r7cg3E](https://unsplash.com/photos/9C-r0r7cg3E) |
+| Pouring batter into a tin | Our Story, step 1 | Ahmet Koç | [unsplash.com/photos/GCQMyt4oqeI](https://unsplash.com/photos/GCQMyt4oqeI) |
+| Spreading icing | Our Story, step 2 | Seiya Maeda | [unsplash.com/photos/1WVjdMmzrik](https://unsplash.com/photos/1WVjdMmzrik) |
+| Piping onto a cupcake | Our Story, step 3 | Joanna Stołowicz | [unsplash.com/photos/gPz4OBE8pJw](https://unsplash.com/photos/gPz4OBE8pJw) |
+| Pink piped icing | Custom Cakes | Jessica Johnston | [unsplash.com/photos/e4wKnYSWh9M](https://unsplash.com/photos/e4wKnYSWh9M) |
+| Baking tools | 404 page | Sixteen Miles Out | [unsplash.com/photos/KH9iqmoE374](https://unsplash.com/photos/KH9iqmoE374) |
+
+The footer says these photos are from Unsplash and points to the gallery for real Keiki Corner cakes. When the business has its own clean photos of baking at Keiki Corner, they would be better than any of these.
 
 ### Confirmed by the owner (December 2026)
 

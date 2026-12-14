@@ -109,11 +109,6 @@
   justify-self: center;
 }
 
-.art {
-  width: 100%;
-  height: auto;
-}
-
 @media (min-width: 1000px) {
   .grid {
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);

@@ -1,14 +1,28 @@
 /**
- * Gallery: photos of past orders, from the Keiki Corner Instagram.
+ * Gallery: photos of past orders. Most come from the Keiki Corner Instagram
+ * and were cleaned of the old watermark and logo badge before use (see
+ * docs/RESEARCH.md); orders with `source: null` are original photos sent
+ * by the business (December 2026).
  *
- * This is the only page with real photos. They were cleaned of the old
- * watermark and logo badge before use (see docs/RESEARCH.md).
+ * This is the only page with photos of real Keiki Corner cakes.
  * `types` are cake type slugs from src/data/products.js, used for the
  * filters and for the "past orders" links on each shop page.
  */
 import { photo } from './photos';
 
 const orders = [
+  {
+    title: 'Yellow daisy 21st birthday cake',
+    types: ['butter-cake'],
+    source: null,
+    photos: ['daisy-21st-1'],
+  },
+  {
+    title: 'Lilac fondant 9th birthday cake',
+    types: ['butter-cake'],
+    source: null,
+    photos: ['lilac-fondant-9th-1'],
+  },
   {
     title: 'Pastel rainbow and teddy birthday cake',
     types: ['ribbon-cake'],

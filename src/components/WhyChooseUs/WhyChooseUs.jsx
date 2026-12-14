@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
-import CakeArt from '@/components/CakeArt/CakeArt';
+import Photo from '@/components/Photo/Photo';
 import business from '@/data/business';
 import copy from '@/data/site-copy';
 import { whatsappLink } from '@/lib/whatsapp';
@@ -18,11 +18,11 @@ export default function WhyChooseUs() {
         <div className={styles.visual}>
           <figure className={`${styles.figure} reveal`}>
             <div className={styles.frame}>
-              <CakeArt type="wedding-cake-structure" className={styles.art} />
+              <Photo id="icing-layers" sizes="(min-width: 900px) 40vw, 90vw" position="62% 50%" />
             </div>
             <figcaption className={styles.caption}>
-              Wedding cakes and wedding cake structures are made to order too.{' '}
-              <Link href="/shop#wedding">See wedding cakes</Link>
+              Every cake is filled, covered and decorated for its own order.{' '}
+              <Link href="/our-story">How a cake comes together</Link>
             </figcaption>
           </figure>
         </div>

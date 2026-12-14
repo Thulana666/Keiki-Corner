@@ -5,8 +5,9 @@
  * - Descriptions use the wording of the business's own Instagram captions.
  *   Types with no caption yet (wedding cakes, structures, bento cakes) only
  *   say that they are made to order.
- * - Pictures are drawings (`art`, see src/components/CakeArt). Real photos of
- *   past orders are on the Gallery page only, linked by `slug`.
+ * - Pictures are drawings (`art`, see src/components/CakeArt): a stock photo
+ *   here would look like a Keiki Corner product. Real photos of past orders
+ *   are on the Gallery page only, linked by `slug`.
  * - Unverified fields are `null`: the UI hides them or says "on request".
  *
  * Field guide

@@ -138,11 +138,6 @@
   animation: unveil 1300ms var(--ease-out) 150ms both;
 }
 
-.archArt {
-  width: 100%;
-  height: auto;
-  animation: settle 1800ms var(--ease-out) 150ms both;
-}
 
 .chip {
   position: absolute;
@@ -211,6 +206,7 @@
   place-items: center;
   border: 7px solid var(--cream-100);
   border-radius: 50%;
+  overflow: hidden;
   background: #f9e7e3;
   box-shadow: var(--shadow-md);
   z-index: 2;
@@ -218,11 +214,6 @@
   animation: fadeOnly 900ms var(--ease-out) 900ms both;
 }
 
-.sideArt {
-  width: 88%;
-  height: auto;
-  margin-top: -6%;
-}
 
 @media (min-width: 1000px) {
   .grid {
@@ -299,14 +290,5 @@
   }
   to {
     clip-path: inset(0 0 0 0 round 999px 999px 4px 4px);
-  }
-}
-
-@keyframes settle {
-  from {
-    transform: translateY(6%) scale(0.96);
-  }
-  to {
-    transform: scale(1);
   }
 }

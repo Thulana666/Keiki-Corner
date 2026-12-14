@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import CakeArt from '@/components/CakeArt/CakeArt';
+import Photo from '@/components/Photo/Photo';
 import business from '@/data/business';
 import copy from '@/data/site-copy';
 import styles from './BrandIntro.module.css';
@@ -14,10 +14,10 @@ export default function BrandIntro() {
             {business.established}
           </span>
           <div className={`${styles.tall} reveal`} aria-hidden="true">
-            <CakeArt type="ribbon-cake" className={styles.art} />
+            <Photo id="mixing-bowl" sizes="(min-width: 900px) 360px, 70vw" position="50% 60%" />
           </div>
           <div className={`${styles.small} reveal`} style={{ '--reveal-delay': '160ms' }} aria-hidden="true">
-            <CakeArt type="wedding-cake" className={styles.smallArt} />
+            <Photo id="piping-bags" sizes="240px" position="40% 60%" />
           </div>
         </div>
 
