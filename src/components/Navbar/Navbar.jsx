@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
@@ -52,7 +52,7 @@ export default function Navbar() {
     <header className={styles.header} data-scrolled={scrolled || open} data-open={open}>
       <div className={`container ${styles.inner}`}>
         <Link href="/" className={styles.brand} aria-label="Keiki Corner home">
-          <Logo height={52} priority />
+          <Logo height={68} fluid priority className={styles.logo} sizes="90px" />
           {business.logo.pairWithName && (
             <span className={styles.brandText}>
               <span className={styles.brandName}>{business.name}</span>

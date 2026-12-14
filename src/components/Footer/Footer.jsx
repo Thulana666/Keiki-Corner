@@ -1,5 +1,5 @@
-﻿import Link from 'next/link';
-import { Mail, Phone, MapPin } from 'lucide-react';
+import Link from 'next/link';
+import { Clock, Mail, Phone, MapPin } from 'lucide-react';
 import Logo from '@/components/Logo/Logo';
 import { WhatsAppIcon, InstagramIcon, FacebookIcon } from '@/components/icons/BrandIcons';
 import NAV_LINKS from '@/data/navigation';
@@ -16,9 +16,9 @@ export default function Footer() {
     <footer className={`${styles.footer} scallop-top`}>
       <div className={`container ${styles.top}`}>
         <div className={styles.brand}>
-          <div className={styles.logoWrap}>
-            <Logo height={88} />
-          </div>
+          <Link href="/" className={styles.logoWrap} aria-label="Keiki Corner home">
+            <Logo height={124} />
+          </Link>
           <p className={styles.tagline}>{business.tagline}</p>
           <p className={styles.small}>
             A home bakery in {location.area}, {location.country}. Baking since {business.established}.
@@ -72,10 +72,21 @@ export default function Footer() {
                 </a>
               </li>
             )}
-            <li className={styles.place}>
-              <MapPin size={17} strokeWidth={1.6} aria-hidden="true" />
-              {location.area}, {location.country}
+            <li>
+              <a href={location.mapUrl} target="_blank" rel="noopener noreferrer" className={styles.place}>
+                <MapPin size={17} strokeWidth={1.6} aria-hidden="true" />
+                <span>
+                  {location.streetAddress}, {location.area}
+                </span>
+              </a>
             </li>
+            {business.hours && (
+              <li className={styles.place}>
+                <Clock size={17} strokeWidth={1.6} aria-hidden="true" />
+                Open {business.hours.days ? `${business.hours.days}, ` : ''}
+                {business.hours.label}
+              </li>
+            )}
           </ul>
           <div className={styles.social}>
             <a href={social.instagram} target="_blank" rel="noopener noreferrer" aria-label="Keiki Corner on Instagram">
@@ -93,7 +104,7 @@ export default function Footer() {
           &copy; {year} {business.name}. All rights reserved.
         </p>
         <p>
-          Areas we serve: {business.areasServed.join(', ')}
+          Pickup from {location.area} · Delivery to nearby places on request
         </p>
       </div>
     </footer>

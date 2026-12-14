@@ -4,6 +4,9 @@ import { useMemo, useRef, useState } from 'react';
 import { WhatsAppIcon } from '@/components/icons/BrandIcons';
 import { buildCustomMessage, whatsappLink } from '@/lib/whatsapp';
 import {
+  CollectionField,
+  FLAVOUR_OTHER,
+  cakeFlavourOptions,
   Field,
   MessagePreview,
   OrderSmallPrint,
@@ -15,8 +18,19 @@ import {
 } from './FormParts';
 import styles from './OrderForm.module.css';
 
-// What the business has posted or lists in its Instagram bio.
-const ITEMS = ['Custom cake', 'Cake with matching cupcakes', 'Cupcakes', 'Brownies treat box', 'Something else'];
+// What the business makes (Instagram bio and the owner).
+const ITEMS = [
+  'Custom cake',
+  'Cake with matching cupcakes',
+  'Wedding cake',
+  'Wedding cake structure',
+  'Bento cake',
+  'Cupcakes',
+  'Brownies',
+  'Something else',
+];
+const NOT_SURE = 'Not sure yet';
+const FLAVOURS = [NOT_SURE, ...cakeFlavourOptions()];
 
 /** Custom cake request: writes a WhatsApp message and opens WhatsApp. */
 export default function CustomOrderForm() {
@@ -26,11 +40,13 @@ export default function CustomOrderForm() {
     occasion: '',
     date: '',
     size: '',
-    flavour: '',
+    flavour: NOT_SURE,
     theme: '',
     cakeMessage: '',
     instructions: '',
     hasPhotos: false,
+    collection: 'pickup',
+    deliveryArea: '',
     name: '',
   });
   const [errors, setErrors] = useState({});
@@ -49,6 +65,12 @@ export default function CustomOrderForm() {
       buildCustomMessage({
         ...values,
         item: values.item === 'Something else' ? values.other.trim() || 'Something else (see details)' : values.item,
+        flavour:
+          values.flavour === NOT_SURE
+            ? ''
+            : values.flavour === FLAVOUR_OTHER
+              ? 'Something else (see details)'
+              : values.flavour,
       }),
     [values],
   );
@@ -88,7 +110,7 @@ export default function CustomOrderForm() {
             )}
           </Field>
           {values.item === 'Something else' ? (
-            <Field id="custom-other" label="Tell us what" hint="e.g. eggless cake, red velvet, cheesecake">
+            <Field id="custom-other" label="Tell us what" hint="e.g. eggless cake, red velvet, cheesecake, eclairs">
               {(a11y) => (
                 <input {...a11y} className="input" value={values.other} onChange={onInput('other')} autoComplete="off" />
               )}
@@ -140,16 +162,13 @@ export default function CustomOrderForm() {
           <span className={styles.legendNo}>02</span> The design
         </legend>
         <div className={styles.grid}>
-          <Field id="custom-flavour" label="Flavour" optional>
+          <Field id="custom-flavour" label="Cake flavour">
             {(a11y) => (
-              <input
-                {...a11y}
-                className="input"
-                value={values.flavour}
-                onChange={onInput('flavour')}
-                placeholder="e.g. ribbon or chocolate"
-                autoComplete="off"
-              />
+              <select {...a11y} className="select" value={values.flavour} onChange={onInput('flavour')}>
+                {FLAVOURS.map((f) => (
+                  <option key={f}>{f}</option>
+                ))}
+              </select>
             )}
           </Field>
           <Field id="custom-cake-message" label="Name, age or message on the cake" optional>
@@ -190,7 +209,7 @@ export default function CustomOrderForm() {
                 className="textarea"
                 value={values.instructions}
                 onChange={onInput('instructions')}
-                placeholder="Eggless, cupcakes to match, pickup or delivery…"
+                placeholder="Eggless, cupcakes to match, another flavour…"
                 rows={3}
               />
             )}
@@ -215,6 +234,13 @@ export default function CustomOrderForm() {
           <span className={styles.legendNo}>03</span> Send it
         </legend>
         <div className={styles.grid}>
+          <CollectionField
+            idPrefix="custom"
+            value={values.collection}
+            onChange={(v) => set('collection', v)}
+            area={values.deliveryArea}
+            onAreaChange={(v) => set('deliveryArea', v)}
+          />
           <Field id="custom-name" label="Your name" optional full>
             {(a11y) => (
               <input {...a11y} className="input" value={values.name} onChange={onInput('name')} autoComplete="name" />

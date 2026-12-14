@@ -100,28 +100,37 @@
   color: var(--berry-600);
 }
 
-.hours {
-  display: grid;
-  gap: var(--space-2);
-  margin-top: var(--space-2);
-}
-
-.hours div {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--space-4);
-  max-width: 22rem;
-}
-
-.hours dt {
+.address {
+  font-style: normal;
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 1.15rem + 0.6vw, 1.6rem);
+  line-height: 1.35;
   color: var(--cocoa-800);
 }
 
+.hoursLine {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--olive-600);
+  font-weight: 500;
+}
+
+.where .link {
+  justify-self: start;
+}
+
+.where .link svg {
+  width: 1em;
+  height: 1em;
+}
+
 .map {
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 11;
   border-radius: var(--radius-sm);
   overflow: hidden;
   background: var(--ivory-200);
+  border: 1px solid var(--rule);
 }
 
 .map iframe {

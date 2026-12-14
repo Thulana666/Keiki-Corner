@@ -4,6 +4,9 @@ import { useMemo, useRef, useState } from 'react';
 import { WhatsAppIcon } from '@/components/icons/BrandIcons';
 import { buildOrderMessage, whatsappLink } from '@/lib/whatsapp';
 import {
+  CollectionField,
+  FLAVOUR_OTHER,
+  cakeFlavourOptions,
   Field,
   MessagePreview,
   OrderSmallPrint,
@@ -49,15 +52,26 @@ const KIND = {
 export default function OrderForm({ product }) {
   const kind = KIND[product.kind] ?? KIND.cake;
   const sizes = product.availableSizes;
-  const flavours = product.availableFlavours?.length > 1 ? product.availableFlavours : null;
+  // A product's own flavour list wins; cakes otherwise offer the bakery's cake types.
+  const flavours =
+    product.availableFlavours?.length > 1
+      ? product.availableFlavours
+      : product.kind === 'cake'
+        ? cakeFlavourOptions()
+        : null;
+  // Start on the cake type shown in the photo (e.g. "Ribbon cake") when it is one of the choices.
+  const shownCake = product.details?.find((d) => d.label === 'Cake')?.value;
+  const defaultFlavour = flavours?.includes(shownCake) ? shownCake : (flavours?.[0] ?? '');
 
   const [values, setValues] = useState({
     size: sizes?.[0] ?? '',
-    flavour: flavours?.[0] ?? '',
+    flavour: defaultFlavour,
     quantity: 1,
     date: '',
     cakeMessage: '',
     instructions: '',
+    collection: 'pickup',
+    deliveryArea: '',
     name: '',
   });
   const [errors, setErrors] = useState({});
@@ -77,6 +91,7 @@ export default function OrderForm({ product }) {
       buildOrderMessage({
         product: product.name,
         ...values,
+        flavour: values.flavour === FLAVOUR_OTHER ? 'Something else (see instructions)' : values.flavour,
         pageUrl,
       }),
     [product.name, values, pageUrl],
@@ -128,7 +143,7 @@ export default function OrderForm({ product }) {
         </Field>
 
         {(flavours || kind.flavourPlaceholder) && (
-          <Field id="order-flavour" label="Flavour" optional={!flavours}>
+          <Field id="order-flavour" label={product.kind === 'cake' ? 'Cake flavour' : 'Flavour'} optional={!flavours}>
             {(a11y) =>
               flavours ? (
                 <select {...a11y} className="select" value={values.flavour} onChange={onInput('flavour')}>
@@ -200,6 +215,14 @@ export default function OrderForm({ product }) {
           </Field>
         )}
 
+        <CollectionField
+          idPrefix="order"
+          value={values.collection}
+          onChange={set('collection')}
+          area={values.deliveryArea}
+          onAreaChange={set('deliveryArea')}
+        />
+
         <Field id="order-instructions" label="Colours, theme and other details" optional full>
           {(a11y) => (
             <textarea
@@ -207,7 +230,7 @@ export default function OrderForm({ product }) {
               className="textarea"
               value={values.instructions}
               onChange={onInput('instructions')}
-              placeholder="Colours, changes to the design, eggless, pickup or delivery…"
+              placeholder="Colours, changes to the design, eggless, another flavour…"
               rows={4}
             />
           )}

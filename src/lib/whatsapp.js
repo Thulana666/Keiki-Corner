@@ -19,6 +19,15 @@ export function formatOrderDate(iso) {
   });
 }
 
+/** "Pickup from Waragoda, Kelaniya" or "Delivery requested to <area>". */
+export function collectionLine(collection, deliveryArea) {
+  if (collection === 'delivery') {
+    return `Delivery requested${deliveryArea?.trim() ? ` to ${deliveryArea.trim()}` : ' (nearby)'}`;
+  }
+  if (collection === 'pickup') return `Pickup from Waragoda, ${business.location.area}`;
+  return null;
+}
+
 /**
  * The full order message, in the format the business receives on WhatsApp.
  * Empty optional fields are left out so the message stays short.
@@ -31,6 +40,8 @@ export function buildOrderMessage({
   date,
   cakeMessage,
   instructions,
+  collection,
+  deliveryArea,
   name,
   pageUrl,
 }) {
@@ -40,6 +51,8 @@ export function buildOrderMessage({
   lines.push(`Size: ${size?.trim() || 'Please advise'}`);
   lines.push(`Quantity: ${quantity}`);
   lines.push(`Required Date: ${formatOrderDate(date)}`);
+  const how = collectionLine(collection, deliveryArea);
+  if (how) lines.push(`Pickup / Delivery: ${how}`);
   if (cakeMessage?.trim()) lines.push(`Message on cake: ${cakeMessage.trim()}`);
   lines.push(`Special Instructions: ${instructions?.trim() || 'None'}`);
   if (name?.trim()) lines.push(`Name: ${name.trim()}`);
@@ -58,6 +71,8 @@ export function buildCustomMessage({
   theme,
   cakeMessage,
   instructions,
+  collection,
+  deliveryArea,
   hasPhotos,
   name,
 }) {
@@ -67,6 +82,8 @@ export function buildCustomMessage({
   if (flavour?.trim()) lines.push(`Flavour: ${flavour.trim()}`);
   lines.push(`Size: ${size?.trim() || 'Please advise'}`);
   lines.push(`Required Date: ${formatOrderDate(date)}`);
+  const how = collectionLine(collection, deliveryArea);
+  if (how) lines.push(`Pickup / Delivery: ${how}`);
   if (theme?.trim()) lines.push(`Theme and colours: ${theme.trim()}`);
   if (cakeMessage?.trim()) lines.push(`Message on cake: ${cakeMessage.trim()}`);
   lines.push(`Special Instructions: ${instructions?.trim() || 'None'}`);

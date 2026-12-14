@@ -4,7 +4,7 @@ export default function manifest() {
   return {
     name: `${business.name} | ${business.tagline}`,
     short_name: business.name,
-    description: 'Made-to-order cakes from a home bakery in Kelaniya, Sri Lanka, since 1996.',
+    description: 'Made-to-order cakes from a home bakery in Waragoda, Kelaniya, Sri Lanka, since 1996.',
     start_url: '/',
     display: 'standalone',
     background_color: '#FFF9F2',

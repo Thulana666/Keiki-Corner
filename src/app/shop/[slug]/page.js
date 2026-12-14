@@ -76,7 +76,7 @@ export default async function ProductPage({ params }) {
             <div className={styles.priceRow}>
               <p className={styles.price}>{formatPrice(product.price)}</p>
               {typeof product.price !== 'number' && (
-                <p className={styles.priceNote}>Prices aren’t listed online yet. We confirm the price on WhatsApp when you order.</p>
+                <p className={styles.priceNote}>The price depends on the size, flavour and design you choose. We confirm it on WhatsApp.</p>
               )}
             </div>
 

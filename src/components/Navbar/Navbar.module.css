@@ -37,6 +37,17 @@
   flex-shrink: 0;
 }
 
+.logo {
+  height: 56px;
+  transition: height var(--dur) var(--ease-out);
+}
+
+@media (min-width: 900px) {
+  .logo {
+    height: 70px;
+  }
+}
+
 .brandText {
   display: grid;
   line-height: 1;

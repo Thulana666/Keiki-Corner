@@ -47,7 +47,7 @@ export function bakeryJsonLd() {
     name: business.name,
     slogan: business.tagline,
     description:
-      'Home bakery in Kelaniya, Sri Lanka, making customised birthday, anniversary and celebration cakes, cupcakes and brownie treat boxes to order.',
+      'Home bakery in Waragoda, Kelaniya, Sri Lanka, making customised birthday, anniversary and wedding cakes, wedding cake structures, bento cakes, cupcakes and brownies to order.',
     url: absoluteUrl('/'),
     logo: absoluteUrl(business.logo.src),
     image: absoluteUrl(DEFAULT_IMAGE.url),
@@ -59,7 +59,20 @@ export function bakeryJsonLd() {
       addressLocality: location.area,
       addressCountry: location.countryCode,
       ...(location.streetAddress ? { streetAddress: location.streetAddress } : {}),
+      ...(location.postalCode ? { postalCode: location.postalCode } : {}),
     },
+    ...(location.mapUrl ? { hasMap: location.mapUrl } : {}),
+    // Opening hours are only published once the days are known (see business.js).
+    ...(business.hours?.days && business.hours.dayOfWeek
+      ? {
+          openingHoursSpecification: {
+            '@type': 'OpeningHoursSpecification',
+            dayOfWeek: business.hours.dayOfWeek,
+            opens: business.hours.opens,
+            closes: business.hours.closes,
+          },
+        }
+      : {}),
     areaServed: business.areasServed.map((name) => ({ '@type': 'City', name })),
     sameAs: [social.instagram, social.facebook],
     contactPoint: contact.phones.map((p) => ({

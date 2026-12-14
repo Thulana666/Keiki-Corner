@@ -113,6 +113,70 @@ export function Stepper({ id, value, onChange, min = 1, max = 99, describedBy, i
   );
 }
 
+/** Flavour choices for cakes: the bakery's cake types, then "something else". */
+export const FLAVOUR_OTHER = 'Something else (I’ll describe it)';
+export const cakeFlavourOptions = () => [...business.cakeTypes, FLAVOUR_OTHER];
+
+/**
+ * Pickup or delivery. Pickup is the usual way; delivery to some nearby
+ * places is on request, so it asks for the area.
+ */
+export function CollectionField({ idPrefix, value, onChange, area, onAreaChange }) {
+  const options = [
+    {
+      id: 'pickup',
+      title: 'Pickup',
+      text: `From our home bakery in Waragoda, ${business.location.area}`,
+    },
+    {
+      id: 'delivery',
+      title: 'Delivery',
+      text: 'To some nearby places, on request',
+    },
+  ];
+  return (
+    <fieldset className={`${styles.full} ${styles.collection}`}>
+      <legend className="field-label">Pickup or delivery</legend>
+      <div className={styles.collectionOptions}>
+        {options.map((o) => (
+          <label key={o.id} className={styles.option}>
+            <input
+              type="radio"
+              name={`${idPrefix}-collection`}
+              value={o.id}
+              checked={value === o.id}
+              onChange={() => onChange(o.id)}
+            />
+            <span className={styles.optionText}>
+              <span className={styles.optionTitle}>{o.title}</span>
+              <span className={styles.optionNote}>{o.text}</span>
+            </span>
+          </label>
+        ))}
+      </div>
+      {value === 'delivery' && (
+        <div className="field">
+          <label htmlFor={`${idPrefix}-area`} className="field-label">
+            Delivery area or address
+          </label>
+          <input
+            id={`${idPrefix}-area`}
+            className="input"
+            value={area}
+            onChange={(e) => onAreaChange(e.target.value)}
+            placeholder="e.g. Kiribathgoda"
+            autoComplete="street-address"
+            aria-describedby={`${idPrefix}-area-hint`}
+          />
+          <p id={`${idPrefix}-area-hint`} className="field-hint">
+            We’ll confirm on WhatsApp whether we can deliver there.
+          </p>
+        </div>
+      )}
+    </fieldset>
+  );
+}
+
 /** The WhatsApp message as it will be sent, styled like an order ticket. */
 export function MessagePreview({ message }) {
   return (

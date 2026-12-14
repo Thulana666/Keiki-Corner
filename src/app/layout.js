@@ -25,7 +25,7 @@ const dmSans = DM_Sans({
 });
 
 const description =
-  'Keiki Corner is a home bakery in Kelaniya, Sri Lanka, baking since 1996. Customised birthday and anniversary cakes, fondant cakes, cupcakes and brownie treat boxes, ordered on WhatsApp.';
+  'Keiki Corner is a home bakery in Waragoda, Kelaniya, baking since 1996. Customised birthday, anniversary and wedding cakes, bento cakes, cupcakes and brownies, ordered on WhatsApp and picked up from Kelaniya.';
 
 export const metadata = {
   metadataBase: new URL(business.siteUrl),
@@ -37,6 +37,9 @@ export const metadata = {
     'custom cakes Colombo',
     'fondant cakes',
     'anniversary cakes',
+    'wedding cakes Kelaniya',
+    'wedding cake structures',
+    'bento cakes',
     'cupcakes',
     'brownie box',
     'home bakery Kelaniya',

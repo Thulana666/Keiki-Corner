@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Marketing copy for the website.
  *
  * Lines marked PROPOSED are suggested wording from the project brief, not
@@ -121,20 +121,28 @@ const copy = {
         a: 'Send us a message on WhatsApp, call 072 484 0509 or 070 153 9807, or send a DM on Instagram. The form on this page writes the WhatsApp message for you.',
       },
       {
-        q: 'Do you make eggless cakes?',
-        a: 'Yes. Eggless cakes are listed on our Instagram profile. Mention it in your request.',
+        q: 'What cakes do you make?',
+        a: 'Chocolate, butter and ribbon cakes, wedding cakes and wedding cake structures, bento cakes, cupcakes and brownies, and any other kind of cake you have in mind.',
       },
       {
-        q: 'How much does a custom cake cost?',
-        a: 'Prices aren’t listed online yet. Send your design, size and date and we’ll reply with a price.',
+        q: 'Can I choose the size and flavour?',
+        a: 'Yes. Size, flavour and design are all made to your order, and the price follows what you choose. Send your idea and date and we’ll reply with a price.',
+      },
+      {
+        q: 'Do you make eggless cakes?',
+        a: 'Yes. Mention it in your request.',
+      },
+      {
+        q: 'Is it pickup or delivery?',
+        a: 'Most orders are picked up from our home bakery at No. 37, Weerasinghe Mawatha, Waragoda, Kelaniya. Delivery to some nearby places can be arranged on request; send your address on WhatsApp.',
+      },
+      {
+        q: 'When are you open?',
+        a: 'From 9.00 a.m. to 6.00 p.m. Message us on WhatsApp to arrange a pickup time.',
       },
       {
         q: 'How far ahead should I order?',
         a: 'Message us with your date as early as you can and we’ll tell you whether it’s possible.',
-      },
-      {
-        q: 'Do you deliver?',
-        a: 'Delivery details aren’t listed online yet. Our Facebook page lists Kelaniya, Kelanimulla, Makola, Kadawata and Colombo as our areas; send your address and date on WhatsApp and we’ll tell you what’s possible.',
       },
     ],
   },
@@ -150,7 +158,7 @@ const copy = {
     },
     {
       title: 'We confirm with you',
-      text: 'Keiki Corner replies on WhatsApp with availability, price and how you will receive your order.',
+      text: 'Keiki Corner replies on WhatsApp with availability and price, then you pick up from Waragoda, Kelaniya, or ask about delivery nearby.',
     },
   ],
 };

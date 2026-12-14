@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useRef } from 'react';
 import Image from 'next/image';
@@ -70,8 +70,8 @@ export default function Hero() {
               </dd>
             </div>
             <div>
-              <dt>Based in</dt>
-              <dd>{business.location.area}</dd>
+              <dt>Pick up from</dt>
+              <dd>Waragoda, {business.location.area}</dd>
             </div>
           </dl>
         </div>

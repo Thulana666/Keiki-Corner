@@ -6,7 +6,7 @@
  * - Converts each photo to WebP (max 1600px) in public/images/cakes/
  * - Writes src/data/photos.js with the real pixel size of every photo,
  *   so next/image can reserve space and avoid layout shift.
- * - Builds the Open Graph share image and the favicon from existing assets.
+ * The logo, icons and share image are built separately by scripts/brand-assets.mjs.
  *
  * To add a new cake photo: drop it in the source folder with a descriptive
  * filename, add its alt text to ALT below, and run the script again.
@@ -98,44 +98,5 @@ export default photos;
 `;
 await writeFile(path.join(root, 'src', 'data', 'photos.js'), js);
 
-// Stand-in logo: the brand's existing badge, cut to its round shape.
-const badge = files.find((f) => f.startsWith('profile-badge'));
-if (badge) {
-  const size = 500;
-  const mask = Buffer.from(`<svg width="${size}" height="${size}"><circle cx="${size / 2}" cy="${size / 2}" r="${size / 2 - 6}" fill="#fff"/></svg>`);
-  await sharp(path.join(srcDir, badge))
-    .resize(size, size)
-    .composite([{ input: mask, blend: 'dest-in' }])
-    .png()
-    .toFile(path.join(root, 'public', 'images', 'keiki-corner-logo.png'));
-  console.log('logo stand-in written');
-}
-
-// Favicon and Apple touch icon from the logo. `fit: 'contain'` keeps the
-// logo's proportions whatever its shape; it is never stretched or cropped.
-const logo = path.join(root, 'public', 'images', 'keiki-corner-logo.png');
-const clear = { r: 0, g: 0, b: 0, alpha: 0 };
-await sharp(logo)
-  .resize(512, 512, { fit: 'contain', background: clear })
-  .png()
-  .toFile(path.join(root, 'src', 'app', 'icon.png'));
-await sharp(logo)
-  .resize(160, 160, { fit: 'contain', background: '#FFF9F2' })
-  .extend({ top: 10, bottom: 10, left: 10, right: 10, background: '#FFF9F2' })
-  .flatten({ background: '#FFF9F2' })
-  .png()
-  .toFile(path.join(root, 'src', 'app', 'apple-icon.png'));
-
-// Open Graph share image (1200x630): cake photo on the left, cream panel with the logo.
-const hero = await sharp(path.join(outDir, 'anniversary-flowers-2.webp'))
-  .resize(700, 630, { fit: 'cover', position: 'centre' })
-  .toBuffer();
-const logoSmall = await sharp(logo).resize(300, 300, { fit: 'contain', background: '#FFF9F2' }).toBuffer();
-await sharp({ create: { width: 1200, height: 630, channels: 3, background: '#FFF9F2' } })
-  .composite([
-    { input: hero, left: 0, top: 0 },
-    { input: logoSmall, left: 800, top: 165 },
-  ])
-  .jpeg({ quality: 86 })
-  .toFile(path.join(root, 'public', 'images', 'og-keiki-corner.jpg'));
-console.log('icons and share image written');
+// The logo, browser icons and share image are built by scripts/brand-assets.mjs.
+console.log('photos written; run node scripts/brand-assets.mjs to rebuild the share image');

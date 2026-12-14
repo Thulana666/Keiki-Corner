@@ -79,7 +79,7 @@
   --container: 1320px;
   --container-narrow: 860px;
   --gutter: clamp(1.15rem, 0.6rem + 2.4vw, 3rem);
-  --nav-height: 76px;
+  --nav-height: 76px; /* 84px from 900px wide, see below */
 
   /* Shape */
   --radius-sm: 4px;
@@ -99,4 +99,10 @@
   --dur-fast: 160ms;
   --dur: 320ms;
   --dur-slow: 700ms;
+}
+
+@media (min-width: 900px) {
+  :root {
+    --nav-height: 84px;
+  }
 }

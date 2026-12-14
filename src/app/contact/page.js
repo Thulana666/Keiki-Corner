@@ -1,4 +1,4 @@
-import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowUpRight, Clock, Mail, MapPin, Phone } from 'lucide-react';
 import PageHeader from '@/components/PageHeader/PageHeader';
 import EnquiryForm from '@/components/OrderForm/EnquiryForm';
 import JsonLd from '@/components/JsonLd/JsonLd';
@@ -11,7 +11,7 @@ import styles from './contact.module.css';
 export const metadata = pageMetadata({
   title: 'Contact',
   description:
-    'Order or ask about a cake from Keiki Corner, Kelaniya: WhatsApp or call 072 484 0509, call 070 153 9807, or message @keiki_corner on Instagram.',
+    'Order or ask about a cake from Keiki Corner, No. 37 Weerasinghe Mawatha, Waragoda, Kelaniya. WhatsApp or call 072 484 0509, call 070 153 9807. Open 9.00 a.m. – 6.00 p.m.',
   path: '/contact',
 });
 
@@ -98,28 +98,34 @@ export default function ContactPage() {
             <div className={styles.where}>
               <h2 className={styles.whereTitle}>
                 <MapPin aria-hidden="true" size={20} strokeWidth={1.6} />
-                {location.area}, {location.country}
+                Pick up from our home bakery
               </h2>
+              <address className={styles.address}>
+                {business.name}
+                <br />
+                {location.streetAddress},
+                <br />
+                {location.area} {location.postalCode}, {location.country}
+              </address>
+              {hours && (
+                <p className={styles.hoursLine}>
+                  <Clock aria-hidden="true" size={18} strokeWidth={1.6} />
+                  Open {hours.days ? `${hours.days}, ` : ''}
+                  {hours.label}
+                </p>
+              )}
               <p>
-                We are a home bakery in {location.area}.
-                {location.streetAddress
-                  ? ` ${location.streetAddress}.`
-                  : ' Our street address isn’t listed online, so please ask when you order.'}
+                Most orders are picked up from here. Delivery to some nearby places can be arranged on request: send
+                your address and date on WhatsApp and we’ll let you know.
               </p>
               <p>
-                Areas listed on our Facebook page:{' '}
-                <strong>{business.areasServed.join(', ')}</strong>. Please confirm pickup or delivery for your
-                address when you order.
+                Areas listed on our Facebook page: <strong>{business.areasServed.join(', ')}</strong>.
               </p>
-              {hours?.length > 0 && (
-                <dl className={styles.hours}>
-                  {hours.map((h) => (
-                    <div key={h.days}>
-                      <dt>{h.days}</dt>
-                      <dd>{h.time}</dd>
-                    </div>
-                  ))}
-                </dl>
+              {location.mapUrl && (
+                <a href={location.mapUrl} className="link" target="_blank" rel="noopener noreferrer">
+                  Open in Google Maps
+                  <ArrowUpRight aria-hidden="true" />
+                </a>
               )}
             </div>
 
@@ -127,9 +133,10 @@ export default function ContactPage() {
               <div className={styles.map}>
                 <iframe
                   src={location.mapEmbedUrl}
-                  title={`Map of ${business.name}`}
+                  title={`Map showing ${business.name}, ${location.streetAddress}, ${location.area}`}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
                 />
               </div>
             )}

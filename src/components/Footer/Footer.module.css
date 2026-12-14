@@ -18,9 +18,12 @@
   max-width: 26rem;
 }
 
+/* The logo is made for light backgrounds, so it sits on a cream card here. */
 .logoWrap {
   width: fit-content;
-  border-radius: 50%;
+  padding: 0.85rem 1.1rem;
+  background: var(--cream-100);
+  border-radius: var(--radius-lg);
 }
 
 .tagline {
@@ -64,7 +67,7 @@
 .contactList a,
 .place {
   display: inline-flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.6rem;
   word-break: break-word;
 }
@@ -77,6 +80,7 @@
 .contactList svg,
 .place svg {
   flex-shrink: 0;
+  margin-top: 0.2em;
   opacity: 0.85;
 }
 

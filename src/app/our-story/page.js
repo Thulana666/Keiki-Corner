@@ -49,13 +49,11 @@ export default function OurStoryPage() {
           </div>
           <div>
             <dt>Home bakery in</dt>
-            <dd>
-              {business.location.area}, {business.location.country}
-            </dd>
+            <dd>Waragoda, {business.location.area}</dd>
           </div>
           <div>
-            <dt>Orders by</dt>
-            <dd>WhatsApp, phone or Instagram</dd>
+            <dt>Open</dt>
+            <dd>{business.hours?.label ?? 'Ask on WhatsApp'}</dd>
           </div>
         </dl>
       </PageHeader>

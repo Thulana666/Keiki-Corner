@@ -21,7 +21,7 @@ export default function AlsoMadeToOrder({ title = 'Not in the photos, also made 
         <h2 id="also-title" className={styles.title}>
           {title}
         </h2>
-        <p className={styles.note}>Listed on our Instagram profile. Ask us on WhatsApp for designs and details.</p>
+        <p className={styles.note}>We make these to order too, and any other kind of cake you have in mind. Ask on WhatsApp for designs and prices.</p>
       </div>
       <ul role="list" className={styles.list}>
         {business.alsoMadeToOrder.map((item) => (

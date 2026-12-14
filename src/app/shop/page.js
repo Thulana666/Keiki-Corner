@@ -45,7 +45,7 @@ export default function ShopPage() {
       <PageHeader
         kicker="Every cake made to order"
         title="Shop cakes"
-        lead="Cakes, cupcakes and treat boxes we have made for real celebrations. Order a design as it is, or ask for it in your own colours, name and number. Prices are confirmed on WhatsApp."
+        lead="Cakes, cupcakes and treat boxes we have made for real celebrations. Order a design as it is, or choose your own size, flavour, colours, name and number. We confirm the price on WhatsApp."
         breadcrumbs={[
           { name: 'Home', path: '/' },
           { name: 'Shop cakes', path: '/shop' },

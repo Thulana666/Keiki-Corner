@@ -53,6 +53,21 @@ Everything on the website comes either from the **Verified** list below or from 
 - Recurring colours: pastel pink, cream, chocolate brown, purple and rainbow (children's cakes).
 - Many posts are carousels showing the same cake from several angles.
 
+### Confirmed by the owner (December 2026)
+
+Given directly by the business for the website, in addition to the public pages above.
+
+| Item | Value | How the site uses it |
+|---|---|---|
+| Logo | The official logo: chef's hat and cake slice, "Keiki Corner" script, "Cake delights with taste of heaven", "Since 1996" | Used as supplied (original in `docs/brand/`); only the margin is trimmed and the plain background made transparent |
+| Address | No. 37, Weerasinghe Mawatha, Waragoda, Kelaniya | Contact page, footer, home page, structured data |
+| Map | [Google Maps listing](https://maps.app.goo.gl/iUTpH5LxBoyArnfUA) ("Keiki Corner, 37, Weerasinghe Mawatha, Waragoda Rd, Kelaniya 11300"; the postcode 11300 comes from this listing) | Embedded map and "Open in Google Maps" link on the Contact page |
+| Opening hours | 9.00 a.m. – 6.00 p.m. (days not given) | Shown as times only |
+| Prices, sizes and flavours | Customisable | Prices stay "Price on request"; the page explains that the price follows the size, flavour and design |
+| Pickup and delivery | Mainly pickup; delivery to some nearby places by request | Order forms ask "Pickup or delivery"; delivery asks for the area and is confirmed on WhatsApp |
+| Cakes | Chocolate cake, butter cake, ribbon cake, wedding cake, wedding structures, bento cakes, brownies "and any kind of cakes" | Chocolate, butter and ribbon cake are the flavour choices in the forms; wedding cakes, wedding structures and bento cakes are added to "Also made to order" |
+| Ordering area | "around Colombo" (given in answer to "how far ahead to order") | Read as the area served, which matches the areas on Facebook. Advance notice is still open (see below) |
+
 ---
 
 ## 2. Needs confirmation from the business
@@ -60,19 +75,14 @@ Everything on the website comes either from the **Verified** list below or from 
 These are shown on the site only where marked, or are held as `null` in the data files.
 
 1. **Whether 070 153 9807 is also on WhatsApp.** The site uses 072 484 0509, which the badge shows with a WhatsApp icon. Change `whatsappNumber` in `src/data/business.js` if needed.
-2. **The new official logo file.** No logo file was found in the project folder or the usual Downloads/Desktop/Pictures folders. The site shows the logo from `public/images/keiki-corner-logo.png`; it currently holds the brand's existing Facebook profile badge as a stand-in. Replace that file with the new logo (same filename) and update the width/height in `src/data/business.js`.
-3. **History before the social accounts.** "Since 1996" is verified (brand badge), but nothing else about the early years is published, so the Our Story page does not invent a founder story. When the business writes one, add it to `story.founder` in `src/data/site-copy.js`; the "In Dulhari's words" section appears automatically.
-4. **Prices.** None are published. All `price` fields are `null`; the site says "Price on request".
-5. **Sizes and weights.** None are published. All `availableSizes` are `null`; customers state their size in the WhatsApp message.
-6. **Flavours.** Only flavours named in captions are used per product (ribbon cake, chocolate cake, butter cake). The bio also lists red velvet, cheesecake and eggless cakes, but there are no photos or details of these.
-7. **Delivery.** Not stated anywhere. Facebook lists Colombo, Kelanimulla, Makola, Kelaniya and Kadawata as areas, but does not say whether these are delivery or pickup areas. The site shows them as "Areas listed on our Facebook page" and asks the customer to confirm pickup or delivery for their address.
-8. **Advance-order notice.** Not stated. `ordering.noticeDays` in `src/data/business.js` is `null`; the site asks customers to message early but gives no number. Set a number to show it on the home page.
-9. **Business hours.** Facebook shows "Always open", which is likely a page setting. `hours` is `null` and no hours are shown.
-10. **Street address.** None published, so there is no map pin. Only the area (Kelaniya) is shown.
-11. **Testimonials.** None found (0 Facebook reviews, a handful of Instagram comments with no review text visible logged out). The testimonials section is hidden while `src/data/testimonials.js` is empty.
-12. **Wedding cakes.** The bio lists "Wedding cake pieces" only. No wedding cake photos were found, so there is no wedding category.
-13. **Promotions / seasonal offers.** None found. The announcement bar shows ordering information only.
-14. **Products listed in the bio but not photographed:** eggless cakes, red velvet, cheesecakes, wedding cake pieces, puddings, eclairs, donuts. They are listed as an "Also made to order" text list, not as shop products, because there are no photos or descriptions.
+2. **How far ahead to order.** The answer given was "around Colombo", which reads as the area rather than a number of days. `ordering.noticeDays` stays `null`; the site asks customers to message early with their date. Set a number to show it.
+3. **Which days the 9.00 a.m. – 6.00 p.m. hours apply to.** Set `hours.days` (for example 'Monday to Saturday') in `src/data/business.js` to show them, and add `hours.dayOfWeek` (for example `['Monday', 'Tuesday', …]`) to publish them in Google search results.
+4. **Which places delivery covers.** Delivery is "to some nearby places by request", so the site asks for the customer's area and confirms on WhatsApp. No delivery list or fee is shown.
+5. **History before the social accounts.** "Since 1996" is verified (brand badge), but nothing else about the early years is published, so the Our Story page does not invent a founder story. When the business writes one, add it to `story.founder` in `src/data/site-copy.js`.
+6. **Prices and standard sizes.** Customisable, so none are listed. If the business wants starting prices or standard sizes shown, add them to `price` and `availableSizes` in `src/data/products.js`.
+7. **Testimonials.** None found (0 Facebook reviews, a handful of Instagram comments with no review text visible logged out). The testimonials section is hidden while `src/data/testimonials.js` is empty.
+8. **Photos of wedding cakes, wedding structures and bento cakes.** These are confirmed products but there are no photos yet, so they are listed as text under "Also made to order", not as shop items. Add photos to give them shop pages.
+9. **Promotions / seasonal offers.** None found. The announcement bar shows ordering information only.
 
 ---
 

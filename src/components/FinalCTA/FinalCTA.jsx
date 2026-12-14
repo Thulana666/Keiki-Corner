@@ -45,6 +45,10 @@ export default function FinalCTA() {
               ))}
             </div>
           </div>
+          <p className={styles.notice}>
+            Pickup from {business.location.streetAddress}, {business.location.area}
+            {business.hours ? ` · Open ${business.hours.label}` : ''}
+          </p>
           {business.ordering.noticeDays && (
             <p className={styles.notice}>
               Please order at least {business.ordering.noticeDays} days before your date.

@@ -43,7 +43,7 @@ Everything the business might want to edit is in `src/data/`. Each file has comm
 
 | File | Holds |
 |---|---|
-| `business.js` | Name, tagline, year, phone numbers, WhatsApp number, email, social links, area, areas served, opening hours, advance-notice days, announcement bar messages |
+| `business.js` | Name, tagline, year, phone numbers, WhatsApp number, email, social links, address and map, opening hours, pickup and delivery, cake flavours offered in the order forms, advance-notice days, announcement bar messages |
 | `products.js` | The cakes. `price`, `availableSizes` and `availableFlavours` are `null` until confirmed, and the site shows "Price on request" and free-text fields |
 | `categories.js` | Shop categories and their cover photos |
 | `gallery.js` | Extra gallery photos and the home-page gallery selection |
@@ -51,16 +51,19 @@ Everything the business might want to edit is in `src/data/`. Each file has comm
 | `site-copy.js` | Headlines and text: hero, introduction, reasons, order steps, Our Story, custom-cake examples and FAQ |
 | `navigation.js` | Menu links |
 
-Fields set to `null` are hidden on the site. For example, setting `hours` or `ordering.noticeDays` in `business.js` makes them appear; adding paragraphs to `story.founder` in `site-copy.js` adds a founder section to Our Story.
+Fields set to `null` are hidden on the site. For example, setting `ordering.noticeDays` or `hours.days` in `business.js` makes them appear; adding paragraphs to `story.founder` in `site-copy.js` adds a founder section to Our Story.
 
-## Replacing the logo
+## The logo
 
-The new official logo was not found in the project folder, so `public/images/keiki-corner-logo.png` currently holds the brand's existing round badge from Facebook as a stand-in.
+The official logo is kept unchanged in `docs/brand/keiki-corner-logo-original.webp`. The website uses `public/images/keiki-corner-logo.png`, made from it by:
 
-1. Save the official logo as `public/images/keiki-corner-logo.png` (same name), replacing the stand-in.
-2. In `src/data/business.js`, set `logo.width` and `logo.height` to the file's real pixel size so it is never stretched.
-3. If the logo includes the name in readable type, set `logo.pairWithName` to `false` to hide the typed name beside it in the header.
-4. Regenerate the browser icons and the social-share image from it by running the photo script (below). The script keeps the logo's proportions. Don't put a file named `profile-badge…` in the photo folder, or the script will write the old badge stand-in over your logo.
+```
+node scripts/brand-assets.mjs
+```
+
+The script only trims the empty margin and makes the plain background around the logo transparent, so it sits on the site's cream. It never redraws, recolours or stretches the artwork. It also rebuilds the browser icons (`src/app/icon.png`, `src/app/apple-icon.png`) and the social-share image (`public/images/og-keiki-corner.jpg`).
+
+To use a different logo file, run `node scripts/brand-assets.mjs path/to/logo.png`, then set `logo.width` and `logo.height` in `src/data/business.js` to the size it prints. The logo is made for light backgrounds; in the dark footer it sits on a cream card.
 
 ## Adding or updating photos
 
@@ -68,14 +71,14 @@ Photos are converted to WebP with blur placeholders by a script:
 
 1. Put the original photos in a folder, named the way the script expects (see the `ALT` map at the top of `scripts/prepare-images.mjs`), and add an alt-text line for each new photo.
 2. Run `node scripts/prepare-images.mjs <folder>`.
-3. It writes `public/images/cakes/*.webp`, regenerates `src/data/photos.js`, and rebuilds the icons and `public/images/og-keiki-corner.jpg` from the current logo.
+3. It writes `public/images/cakes/*.webp` and regenerates `src/data/photos.js`. If you change the photo used in the share image, run `node scripts/brand-assets.mjs` too.
 4. Use the photo ids in `products.js` with `photo('your-photo-id')`.
 
 Use only Keiki Corner's own photos.
 
 ## Facts and sources
 
-`docs/RESEARCH.md` lists every fact on the site with its source (the Instagram and Facebook pages), what still needs the business to confirm (prices, sizes, delivery, hours, address and more), and which lines are proposed marketing copy.
+`docs/RESEARCH.md` lists every fact on the site with its source (the Instagram and Facebook pages), what still needs the business to confirm (advance-order notice, opening days and more), and which lines are proposed marketing copy.
 
 ## Project layout
 

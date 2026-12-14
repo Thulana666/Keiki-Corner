@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Keiki Corner business configuration.
  *
  * Every value here was checked against the public Instagram profile
@@ -19,15 +19,16 @@ const business = {
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000',
 
   logo: {
-    // Replace this file with the new official logo (keep the filename),
-    // then set its real pixel size here so it is never stretched.
+    // The official logo, prepared by scripts/brand-assets.mjs from
+    // docs/brand/keiki-corner-logo-original.webp. If the file changes, set its
+    // real pixel size here so it is never stretched.
     src: '/images/keiki-corner-logo.png',
-    width: 500,
-    height: 500,
-    alt: 'Keiki Corner logo',
-    // Show the name in type beside the logo in the header. Set to false if the
-    // new logo has a wordmark that is readable at about 50px tall.
-    pairWithName: true,
+    width: 900,
+    height: 774,
+    alt: 'Keiki Corner, cake delights with taste of heaven, since 1996',
+    // The logo already carries the name, so the header shows it on its own.
+    // Set to true to also print the name in type beside it.
+    pairWithName: false,
   },
 
   contact: {
@@ -49,43 +50,65 @@ const business = {
   },
 
   location: {
-    // Every Instagram post is tagged #kelaniya #srilanka. No street address is published.
+    // Address and map confirmed by the owner (December 2026).
+    streetAddress: 'No. 37, Weerasinghe Mawatha, Waragoda',
     area: 'Kelaniya',
+    postalCode: '11300', // from the business's Google Maps listing
     country: 'Sri Lanka',
     countryCode: 'LK',
-    streetAddress: null,
-    mapEmbedUrl: null,
+    // The business's own Google Maps link, and an embeddable map of the same listing.
+    mapUrl: 'https://maps.app.goo.gl/iUTpH5LxBoyArnfUA',
+    mapEmbedUrl:
+      'https://www.google.com/maps?q=Keiki+Corner,+37+Weerasinghe+Mawatha,+Waragoda+Rd,+Kelaniya+11300&output=embed',
   },
 
-  // Listed as the page's areas on Facebook. Whether these are delivery or
-  // pickup areas is not stated, so the UI asks customers to confirm.
+  // Listed as the page's areas on Facebook.
   areasServed: ['Kelaniya', 'Kelanimulla', 'Makola', 'Kadawata', 'Colombo'],
 
-  // Not published. Leave null to hide; e.g. [{ days: 'Mon–Sat', time: '9am–6pm' }].
-  hours: null,
+  // Confirmed by the owner. The days were not given, so only the times are
+  // shown. Add days (e.g. 'Monday to Saturday') to show them on the site and
+  // to include the hours in Google search results.
+  hours: {
+    days: null, // e.g. 'Monday to Saturday'
+    dayOfWeek: null, // e.g. ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+    opens: '09:00',
+    closes: '18:00',
+    label: '9.00 a.m. – 6.00 p.m.',
+  },
 
   ordering: {
-    // Not published. Set a number (e.g. 3) to show "Order at least 3 days ahead".
+    // Not confirmed yet. Set a number (e.g. 3) to show "Order at least 3 days ahead".
     noticeDays: null,
-    deliveryAvailable: null,
+    // Confirmed by the owner: mainly pickup; delivery to some nearby places on request.
+    pickup: true,
+    delivery: 'on-request',
     methods: ['WhatsApp', 'Phone call', 'Instagram DM'],
   },
 
-  // From the Instagram bio. Items without photos are shown as a text list only.
+  // Confirmed by the owner: size, flavour and price are set for each order.
+  // These cake types are offered as flavour choices in the order forms.
+  cakeTypes: ['Chocolate cake', 'Butter cake', 'Ribbon cake'],
+
+  // Made to order but not photographed on the site yet. From the Instagram
+  // bio and the owner (December 2026), who adds: "and any kind of cakes".
   alsoMadeToOrder: [
+    'Wedding cakes',
+    'Wedding cake structures',
+    'Wedding cake pieces',
+    'Bento cakes',
     'Eggless cakes',
     'Red velvet cakes',
     'Cheesecakes',
-    'Wedding cake pieces',
     'Puddings',
     'Eclairs',
     'Donuts',
   ],
 
-  // Announcement bar messages. Only verified ordering information; no invented offers.
+  // Announcement bar messages. Only verified information; no invented offers.
   announcements: [
     'Order by WhatsApp or call 072 484 0509 / 070 153 9807',
-    'Every cake is made to order. Tell us your date, theme and size.',
+    'Open 9.00 a.m. – 6.00 p.m. · Pickup from Waragoda, Kelaniya',
+    'Every cake is made to order: your size, your flavour, your design.',
   ],
 };
 
