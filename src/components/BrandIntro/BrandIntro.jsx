@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import Photo from '@/components/Photo/Photo';
+import ParallaxPhoto from '@/components/motion/ParallaxPhoto';
+import MaskText from '@/components/motion/MaskText';
 import business from '@/data/business';
 import copy from '@/data/site-copy';
 import styles from './BrandIntro.module.css';
@@ -13,8 +15,8 @@ export default function BrandIntro() {
           <span className={styles.year} aria-hidden="true">
             {business.established}
           </span>
-          <div className={`${styles.tall} reveal`} aria-hidden="true">
-            <Photo id="mixing-bowl" sizes="(min-width: 900px) 360px, 70vw" position="50% 60%" />
+          <div className={`${styles.tall} img-reveal`} aria-hidden="true">
+            <ParallaxPhoto id="mixing-bowl" sizes="(min-width: 900px) 360px, 70vw" position="50% 60%" amount={12} />
           </div>
           <div className={`${styles.small} reveal`} style={{ '--reveal-delay': '160ms' }} aria-hidden="true">
             <Photo id="piping-bags" sizes="240px" position="40% 60%" />
@@ -23,9 +25,7 @@ export default function BrandIntro() {
 
         <div className={styles.copy}>
           <p className="kicker reveal">Our story, briefly</p>
-          <h2 id="intro-title" className={`h2 ${styles.title} reveal`}>
-            {copy.intro.title}
-          </h2>
+          <MaskText as="h2" id="intro-title" className={`h2 ${styles.title}`} text={copy.intro.title} />
           <p className={`${styles.body} reveal`}>
             Keiki Corner is a home bakery in {business.location.area}, with cakes made by {business.baker}. Every
             order is baked for one occasion: first birthdays, sweet seventeens, twenty-firsts and fiftieth anniversaries,

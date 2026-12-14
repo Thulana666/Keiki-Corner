@@ -24,6 +24,7 @@ html {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
   }
 }
 
@@ -518,4 +519,166 @@ p {
 a:hover > .zoom-frame img,
 a:focus-visible > .zoom-frame img {
   transform: scale(1.045);
+}
+
+/* ---------- Liquid glass ----------
+ * Only for things that float over photos or the page: the menu bar, the
+ * phone menu, the WhatsApp button, the quick look, the photo viewer and a
+ * few small controls on photos. Sections themselves stay solid paper.
+ *
+ * Layers, back to front: a warm tinted fill with a light sheen, background
+ * blur, a highlight that follows the pointer (--gx / --gy, set by
+ * GlassLight), and a bright rim that is strongest where the light hits
+ * (top left) and darkest at the bottom, so the surface reads as a slab
+ * with thickness rather than a flat frosted card. */
+/* Zero specificity, so a component can still place the surface (fixed,
+   absolute) whatever order the style sheets load in. */
+:where(.liquid-glass) {
+  position: relative;
+  isolation: isolate;
+}
+
+.liquid-glass {
+  --glass-tint: rgba(255, 252, 248, 0.52);
+  --glass-sheen: rgba(255, 255, 255, 0.42);
+  --glass-rim: rgba(255, 255, 255, 0.95);
+  --glass-rim-low: rgba(113, 57, 31, 0.14);
+  --glass-blur: 18px;
+  background:
+    linear-gradient(165deg, var(--glass-sheen) 0%, rgba(255, 255, 255, 0.06) 46%, rgba(255, 255, 255, 0.14) 100%),
+    var(--glass-tint);
+  /* Keep the -webkit- line first (see Navbar.module.css). */
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(175%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(175%);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.7),
+    inset 0 -12px 20px -16px rgba(113, 57, 31, 0.3),
+    0 14px 34px -20px rgba(51, 26, 15, 0.5);
+}
+
+.liquid-glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    140deg,
+    var(--glass-rim) 0%,
+    rgba(255, 255, 255, 0.2) 28%,
+    var(--glass-rim-low) 62%,
+    rgba(255, 255, 255, 0.55) 100%
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+.liquid-glass::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(
+    var(--glow-size, 140px) circle at var(--gx, 22%) var(--gy, -30%),
+    rgba(255, 255, 255, 0.6),
+    rgba(255, 255, 255, 0) 70%
+  );
+  opacity: 0.75;
+  transition: opacity var(--dur) var(--ease-out);
+  pointer-events: none;
+}
+
+/* Small pieces bend the view through their rim (Chromium, see GlassDefs) */
+.refract .glass-lens {
+  backdrop-filter: url(#kc-lens) blur(var(--glass-blur)) saturate(175%);
+}
+
+/* Smoked glass for dark backgrounds (the photo viewer) */
+.liquid-glass-dark {
+  --glass-tint: rgba(36, 18, 10, 0.38);
+  --glass-sheen: rgba(255, 255, 255, 0.12);
+  --glass-rim: rgba(255, 255, 255, 0.45);
+  --glass-rim-low: rgba(255, 255, 255, 0.04);
+  color: var(--cream-100);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.18),
+    0 14px 34px -20px rgba(0, 0, 0, 0.6);
+}
+
+.liquid-glass-dark::after {
+  opacity: 0.25;
+}
+
+/* Browsers without blur get a solid fill so text stays readable */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .liquid-glass {
+    --glass-tint: rgba(255, 252, 248, 0.96);
+  }
+
+  .liquid-glass-dark {
+    --glass-tint: rgba(36, 18, 10, 0.92);
+  }
+}
+
+/* ---------- Text mask reveal ----------
+ * Each word rises out of its own clipped line box, like type set behind a
+ * slot. Built by <MaskText>; started by RevealObserver. */
+.mask-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  /* Room for Cormorant's descenders and italic overhang */
+  padding: 0.04em 0.06em 0.14em;
+  margin: -0.04em -0.06em -0.14em;
+}
+
+.mask-word > span {
+  display: inline-block;
+}
+
+.js .mask-reveal .mask-word > span {
+  transform: translateY(112%) rotate(4deg);
+  transform-origin: 0 100%;
+  transition: transform 1000ms var(--ease-out);
+  transition-delay: calc(var(--mask-delay, 0ms) + var(--wi, 0) * 60ms);
+}
+
+.js .mask-reveal.is-visible .mask-word > span {
+  transform: none;
+}
+
+/* ---------- Image reveal ----------
+ * The photo rises into its frame from the bottom while it settles from a
+ * slight zoom, like a lid being lifted off a cake box. */
+/* The clip sits on the photo, not the frame: browsers count a fully clipped
+   element as zero size, so a clipped frame would never be seen coming into
+   view (RevealObserver) and would stay closed. */
+.js .img-reveal > * {
+  clip-path: inset(100% 0 0 0);
+  scale: 1.16;
+  transition:
+    clip-path 1200ms var(--ease-in-out),
+    scale 1600ms var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js .img-reveal.is-visible > * {
+  clip-path: inset(0 0 0 0);
+  scale: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .mask-reveal .mask-word > span,
+  .js .img-reveal > * {
+    transform: none;
+    scale: 1;
+  }
+
+  .js .img-reveal > * {
+    clip-path: none;
+  }
 }

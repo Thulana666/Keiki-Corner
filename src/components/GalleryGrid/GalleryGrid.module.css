@@ -78,7 +78,8 @@
 
 .tile:hover .img,
 .tile:focus-visible .img {
-  transform: scale(1.04);
+  /* Also hides the ripple's edges */
+  transform: scale(1.06);
 }
 
 .tile:hover .hover,
@@ -103,4 +104,11 @@
   .grid {
     columns: 4;
   }
+}
+
+.defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
 }

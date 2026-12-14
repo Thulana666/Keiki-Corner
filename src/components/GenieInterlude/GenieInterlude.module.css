@@ -1,0 +1,150 @@
+/*
+ * Scroll-linked interlude. The section is 2.4 screens tall; its inner box
+ * sticks to the viewport while the photo funnels away (see genie() in the
+ * component). The background matches the cake types section below, so the
+ * photo pours straight into it.
+ */
+.genie {
+  position: relative;
+  height: 240vh;
+  background: var(--bg-alt);
+}
+
+.sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.picture {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--beige-300);
+  will-change: clip-path;
+}
+
+.photo {
+  position: absolute;
+  inset: -4% 0;
+  transform-origin: 50% 100%;
+}
+
+/* Keeps the white headline readable on the bright photo */
+.shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(36, 18, 10, 0.1) 0%, rgba(36, 18, 10, 0) 30%),
+    linear-gradient(0deg, rgba(36, 18, 10, 0.62) 0%, rgba(36, 18, 10, 0.12) 48%, rgba(36, 18, 10, 0) 70%);
+}
+
+.first {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: clamp(2.5rem, 8vh, 5.5rem);
+  max-width: 62rem;
+  margin-inline: auto;
+  color: var(--cream-100);
+}
+
+.kicker {
+  margin-bottom: 0.75rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 249, 242, 0.85);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.8rem, 1.4rem + 6vw, 7rem);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  color: var(--cream-100);
+  text-wrap: balance;
+}
+
+.second {
+  position: absolute;
+  top: 34%;
+  left: var(--gutter);
+  right: var(--gutter);
+  margin-inline: auto;
+  max-width: 34rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.7rem, 1.1rem + 2.4vw, 2.9rem);
+  line-height: 1.12;
+  text-align: center;
+  color: var(--choc-600);
+  text-wrap: balance;
+}
+
+/* The last drop of batter, where the photo ran out */
+.drop {
+  position: absolute;
+  left: 50%;
+  top: 97%;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: var(--choc-400);
+}
+
+/* ---------- Reduced motion: a still photo and the two lines ----------
+ * !important overrides the inline styles the scroll animation writes. */
+@media (prefers-reduced-motion: reduce) {
+  .genie {
+    height: auto;
+    padding-bottom: var(--section-y);
+  }
+
+  .sticky {
+    position: relative;
+    height: auto;
+    overflow: visible;
+  }
+
+  .picture {
+    position: relative;
+    height: 80vh;
+    clip-path: none !important;
+    opacity: 1 !important;
+  }
+
+  .photo {
+    transform: none !important;
+  }
+
+  .first,
+  .second {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .first {
+    bottom: auto;
+    top: calc(80vh - 14rem);
+  }
+
+  .second {
+    position: static;
+    margin-top: var(--space-6);
+  }
+
+  .drop {
+    display: none;
+  }
+}
+
+@media (max-width: 699px) {
+  .genie {
+    height: 220vh;
+  }
+}

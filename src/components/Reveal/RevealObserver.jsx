@@ -4,10 +4,12 @@ import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 
 /**
- * Adds `is-visible` to any element with the `reveal` class as it scrolls into
- * view. One observer for the whole page keeps the JavaScript cost tiny.
+ * Adds `is-visible` to elements with the `reveal`, `mask-reveal` (headings
+ * built by MaskText) or `img-reveal` (photo frames) class as they scroll
+ * into view. One observer for the whole page keeps the JavaScript cost tiny.
  * Set a stagger with style={{ '--reveal-delay': '120ms' }}.
  */
+const SELECTOR = ['.reveal', '.mask-reveal', '.img-reveal'].map((s) => `${s}:not(.is-visible)`).join(',');
 export default function RevealObserver() {
   const pathname = usePathname();
 
@@ -25,7 +27,7 @@ export default function RevealObserver() {
     );
 
     const observeAll = () =>
-      document.querySelectorAll('.reveal:not(.is-visible)').forEach((el) => observer.observe(el));
+      document.querySelectorAll(SELECTOR).forEach((el) => observer.observe(el));
     observeAll();
 
     // Pick up elements rendered later (e.g. after filtering).

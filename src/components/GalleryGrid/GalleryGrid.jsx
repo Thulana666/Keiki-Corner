@@ -1,11 +1,12 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useId, useMemo, useState } from 'react';
 import Image from 'next/image';
 import { useSearchParams } from 'next/navigation';
 import { Expand } from 'lucide-react';
 import Lightbox from '@/components/Lightbox/Lightbox';
 import products from '@/data/products';
+import useRipple from './useRipple';
 import styles from './GalleryGrid.module.css';
 
 /** Replace the ?type= value without adding a history entry. */
@@ -29,6 +30,8 @@ export default function GalleryGrid({ items }) {
   const typeParam = params.get('type');
   const filter = types.some((t) => t.slug === typeParam) ? typeParam : 'all';
   const [index, setIndex] = useState(null);
+  const rippleId = `ripple${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
+  const ripple = useRipple(rippleId);
 
   const visible = useMemo(
     () => (filter === 'all' ? items : items.filter((item) => item.types.includes(filter))),
@@ -58,6 +61,14 @@ export default function GalleryGrid({ items }) {
         Showing {visible.length} photos
       </p>
 
+      {/* The warm-air ripple used on the photo under the pointer (useRipple.js) */}
+      <svg className={styles.defs} aria-hidden="true" focusable="false">
+        <filter id={rippleId} x="-5%" y="-5%" width="110%" height="110%" colorInterpolationFilters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency="0.01 0.017" numOctaves="2" seed="4" result="air" />
+          <feDisplacementMap in="SourceGraphic" in2="air" scale="0" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </svg>
+
       <ul role="list" className={styles.grid}>
         {visible.map((item, i) => (
           <li key={item.src} className={styles.cell}>
@@ -65,6 +76,8 @@ export default function GalleryGrid({ items }) {
               type="button"
               className={styles.tile}
               onClick={() => setIndex(i)}
+              onPointerMove={ripple.onPointerMove}
+              onPointerLeave={ripple.onPointerLeave}
               aria-label={`Open photo: ${item.title}`}
             >
               <Image

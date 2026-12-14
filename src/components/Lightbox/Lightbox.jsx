@@ -92,7 +92,7 @@ export default function Lightbox({ items, index, onClose, onChange }) {
             <p className={styles.counter} aria-live="polite">
               {index + 1} / {items.length}
             </p>
-            <button ref={closeRef} type="button" className={styles.iconBtn} onClick={onClose} aria-label="Close photo viewer">
+            <button ref={closeRef} type="button" className={`liquid-glass liquid-glass-dark ${styles.iconBtn}`} onClick={onClose} aria-label="Close photo viewer">
               <X size={22} strokeWidth={1.6} />
             </button>
           </div>
@@ -132,16 +132,17 @@ export default function Lightbox({ items, index, onClose, onChange }) {
 
           {items.length > 1 && (
             <>
-              <button type="button" className={`${styles.iconBtn} ${styles.prev}`} onClick={() => go(-1)} aria-label="Previous photo">
+              <button type="button" className={`liquid-glass liquid-glass-dark ${styles.iconBtn} ${styles.prev}`} onClick={() => go(-1)} aria-label="Previous photo">
                 <ChevronLeft size={26} strokeWidth={1.5} />
               </button>
-              <button type="button" className={`${styles.iconBtn} ${styles.next}`} onClick={() => go(1)} aria-label="Next photo">
+              <button type="button" className={`liquid-glass liquid-glass-dark ${styles.iconBtn} ${styles.next}`} onClick={() => go(1)} aria-label="Next photo">
                 <ChevronRight size={26} strokeWidth={1.5} />
               </button>
             </>
           )}
 
-          <div className={styles.caption}>
+          <div className={styles.captionWrap}>
+            <div className={`liquid-glass liquid-glass-dark ${styles.caption}`}>
             <p className={styles.title}>{item.title}</p>
             <p className={styles.alt}>{item.alt}</p>
             {orderType && (
@@ -150,6 +151,7 @@ export default function Lightbox({ items, index, onClose, onChange }) {
                 <ArrowRight size={16} aria-hidden="true" />
               </Link>
             )}
+            </div>
           </div>
         </motion.div>
       )}

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
-import Photo from '@/components/Photo/Photo';
+import ParallaxPhoto from '@/components/motion/ParallaxPhoto';
+import MaskText from '@/components/motion/MaskText';
 import business from '@/data/business';
 import copy from '@/data/site-copy';
 import { whatsappLink } from '@/lib/whatsapp';
@@ -16,9 +17,9 @@ export default function WhyChooseUs() {
     <section className="section" aria-labelledby="why-title">
       <div className={`container ${styles.grid}`}>
         <div className={styles.visual}>
-          <figure className={`${styles.figure} reveal`}>
-            <div className={styles.frame}>
-              <Photo id="icing-layers" sizes="(min-width: 900px) 40vw, 90vw" position="62% 50%" />
+          <figure className={styles.figure}>
+            <div className={`${styles.frame} img-reveal`}>
+              <ParallaxPhoto id="icing-layers" sizes="(min-width: 900px) 40vw, 90vw" position="62% 50%" />
             </div>
             <figcaption className={styles.caption}>
               Every cake is filled, covered and decorated for its own order.{' '}
@@ -29,9 +30,12 @@ export default function WhyChooseUs() {
 
         <div>
           <p className="kicker reveal">Why Keiki Corner</p>
-          <h2 id="why-title" className={`h2 ${styles.title} reveal`}>
-            A home bakery, made-to-order cakes and thirty years of practice
-          </h2>
+          <MaskText
+            as="h2"
+            id="why-title"
+            className={`h2 ${styles.title}`}
+            text="A home bakery, made-to-order cakes and thirty years of practice"
+          />
 
           <ol role="list" className={styles.reasons}>
             {copy.reasons.map((r, i) => (

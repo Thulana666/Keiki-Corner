@@ -27,15 +27,33 @@ NEXT_PUBLIC_SITE_URL=https://your-domain.lk
 
 | Path | What it is |
 |---|---|
-| `/` | Home: hero, introduction, the cake types, why Keiki Corner, a link to past orders, order steps |
+| `/` | Home: hero, introduction, a scroll interlude, the cake types on a turning stand, why Keiki Corner, a link to past orders, order steps |
 | `/shop` | The eight cake types in three groups: cakes, wedding, small cakes and treats |
 | `/shop/[slug]` | One cake type: drawing, description, details, a link to its past orders in the gallery, WhatsApp order form |
 | `/custom-cakes` | What customers have had made their way, a custom-cake request form, FAQ |
 | `/gallery` | Photos of past orders, filterable by cake type (e.g. `/gallery?type=ribbon-cake`), with a full-screen viewer |
-| `/our-story` | Verified facts about the bakery and how a cake is made |
+| `/our-story` | Verified facts about the bakery, how a cake is made, and the cake book (every cake type, page by page) |
 | `/contact` | WhatsApp, phones, email, Instagram, Facebook, area, and a message form |
 
 `sitemap.xml`, `robots.txt` and `manifest.webmanifest` are generated from the same data.
+
+## Motion and interaction
+
+Each effect has one job, works with mouse, touch and keyboard, and is switched off or made static when the visitor's device asks for reduced motion. Scrolling is never taken over.
+
+| Effect | Where | Code |
+|---|---|---|
+| Liquid glass (frosted, with a light rim that follows the mouse) | Menu bar and phone menu, WhatsApp button, hero label, photo viewer buttons and captions, card quick look | `.liquid-glass` in `src/styles/globals.css`, `src/components/motion/GlassLight.jsx`; edge refraction for small pieces in Chrome and Edge: `GlassDefs.jsx` |
+| Photos that crumble into sugar and drift away | Home hero, every 6.5 seconds, with a pause button | `src/components/Hero/DissolvePhotos.jsx` |
+| Drag and throw | Home hero: the 1996 stamp and the small round photo spring back | `src/components/Hero/Hero.jsx` |
+| Magnetic buttons | Home hero and the closing "Order on WhatsApp" (mouse only) | `src/components/motion/Magnetic.jsx` |
+| Piping-bag interlude: a photo narrows like icing through a nozzle as you scroll | Home, after the introduction | `src/components/GenieInterlude/` |
+| Turning cake stand: drag, swipe, arrows, dots, arrow keys | Home, "What we bake" | `src/components/CakeTypes/CakeCylinder.jsx` |
+| Card flip: tap the drawing for the full description, details and order buttons; Escape turns it back | Shop and related cakes | `src/components/ProductCard/` |
+| Cake book: drag or tap a page to turn it, or use the arrows and arrow keys | Our Story | `src/components/CakeBook/` |
+| Sugar glass that cracks and falls; tap to set a new pane and break it again | 404 page | `src/components/SugarGlass/` |
+| Warm-air ripple on the photo under the mouse | Gallery | `src/components/GalleryGrid/useRipple.js` |
+| Headings that rise into place word by word, photos that unveil, gentle photo parallax | Section headings and photos across the site | `src/components/motion/MaskText.jsx`, `.img-reveal`, `ParallaxPhoto.jsx` |
 
 ## Where to change things
 

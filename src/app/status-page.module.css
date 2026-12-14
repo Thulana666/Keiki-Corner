@@ -37,12 +37,16 @@
   background: var(--ivory-200);
 }
 
+.frameWrap {
+  display: grid;
+}
+
 @media (min-width: 800px) {
   .grid {
     grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
   }
 
-  .frame {
-    justify-self: end;
+  .frameWrap {
+    justify-items: end;
   }
 }

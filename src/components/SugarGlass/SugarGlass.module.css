@@ -1,0 +1,85 @@
+/*
+ * Sugar glass over a photo. The pane and every shard share one look:
+ * a frosted, slightly milky sheet with a sheen whose angle (--light) differs
+ * per shard, so the pieces catch the light separately as they fall.
+ */
+.frame {
+  position: relative;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.frame[data-state='clear'] {
+  cursor: zoom-in;
+}
+
+.glass {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background:
+    linear-gradient(var(--light, 135deg), rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0.08) 38%, rgba(255, 255, 255, 0.22) 70%, rgba(255, 255, 255, 0.5) 100%),
+    rgba(255, 249, 242, 0.22);
+  -webkit-backdrop-filter: blur(9px) saturate(1.25) brightness(1.06);
+  backdrop-filter: blur(9px) saturate(1.25) brightness(1.06);
+}
+
+.pane {
+  z-index: 1;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.55),
+    inset 0 2px 24px rgba(255, 255, 255, 0.45);
+  animation: set 700ms var(--ease-out) both;
+}
+
+/* "404" etched into the sugar, so it breaks with the glass */
+.etch {
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 22vw, 9rem);
+  font-style: italic;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.7);
+  text-shadow:
+    0 1px 0 rgba(72, 36, 22, 0.25),
+    0 -1px 0 rgba(255, 255, 255, 0.6);
+  user-select: none;
+}
+
+.cracks {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.cracks path {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.95);
+  stroke-width: 1.2px;
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 1px rgba(72, 36, 22, 0.45));
+}
+
+.shards {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.shard {
+  will-change: transform, opacity;
+}
+
+@keyframes set {
+  from {
+    opacity: 0;
+    -webkit-backdrop-filter: blur(0) saturate(1);
+    backdrop-filter: blur(0) saturate(1);
+  }
+}

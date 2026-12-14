@@ -141,6 +141,7 @@
 
 .chip {
   position: absolute;
+  z-index: 2; /* above the dust */
   right: -4%;
   bottom: 7%;
   display: inline-flex;
@@ -149,19 +150,16 @@
   max-width: 86%;
   padding: 0.6rem 0.75rem 0.6rem 1rem;
   border-radius: var(--radius-pill);
-  background: rgba(255, 249, 242, 0.82);
-  backdrop-filter: blur(12px) saturate(140%);
-  -webkit-backdrop-filter: blur(12px) saturate(140%);
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  box-shadow: var(--shadow-md);
+  --glass-tint: rgba(255, 249, 242, 0.55);
+  --glass-blur: 14px;
+  --glow-size: 110px;
   color: var(--cocoa-800);
   font-size: 0.86rem;
   animation: fadeIn 800ms var(--ease-out) 1100ms both;
-  transition: background var(--dur-fast);
 }
 
 .chip:hover {
-  background: var(--cream-100);
+  --glass-tint: rgba(255, 249, 242, 0.8);
 }
 
 .chipLabel {
@@ -202,16 +200,124 @@
   bottom: 0;
   width: 34%;
   aspect-ratio: 1;
-  display: grid;
-  place-items: center;
+  z-index: 2;
+  /* opacity only: the transform belongs to the scroll parallax */
+  animation: fadeOnly 900ms var(--ease-out) 900ms both;
+}
+
+.sideDisc {
+  position: relative;
+  width: 100%;
+  height: 100%;
   border: 7px solid var(--cream-100);
   border-radius: 50%;
   overflow: hidden;
   background: #f9e7e3;
   box-shadow: var(--shadow-md);
+}
+
+/* Badge and photo circle can be picked up and thrown */
+.throwable {
+  cursor: grab;
+  touch-action: none;
+}
+
+.throwable:active {
+  cursor: grabbing;
+}
+
+.throwable img {
+  pointer-events: none;
+  user-select: none;
+}
+
+.magnet {
+  display: inline-flex;
+}
+
+/* ---------- Arch photos and their dust ---------- */
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.slide[data-active='true'] {
+  opacity: 1;
+  animation: focusIn 1800ms var(--ease-out) both;
+}
+
+/* The first photo is already in place when the page opens */
+.slide[data-slot='0'][data-active='true'] {
+  animation: none;
+}
+
+.dust {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Pause button with a ring that fills until the next photo */
+.timer {
+  position: absolute;
+  top: 24%;
+  right: 6%;
   z-index: 2;
-  /* opacity only: the transform belongs to the scroll parallax */
-  animation: fadeOnly 900ms var(--ease-out) 900ms both;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--cocoa-800);
+  --glass-tint: rgba(255, 249, 242, 0.5);
+  --glow-size: 40px;
+  animation: fadeOnly 800ms var(--ease-out) 1400ms both;
+}
+
+.timer:hover {
+  --glass-tint: rgba(255, 249, 242, 0.85);
+}
+
+.ring {
+  position: absolute;
+  inset: 2px;
+  rotate: -90deg;
+}
+
+.ring circle {
+  fill: none;
+  stroke: rgba(72, 36, 22, 0.14);
+  stroke-width: 2;
+}
+
+.ring .ringFill {
+  stroke: var(--choc-600);
+  stroke-linecap: round;
+  stroke-dasharray: 101;
+  stroke-dashoffset: 101;
+  animation-name: ringFill;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+@keyframes ringFill {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes focusIn {
+  from {
+    filter: blur(10px) saturate(0.7);
+    transform: scale(1.06);
+  }
+  to {
+    filter: none;
+    transform: none;
+  }
 }
 
 

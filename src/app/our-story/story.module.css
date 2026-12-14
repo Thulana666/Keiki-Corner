@@ -153,51 +153,15 @@
   margin-bottom: var(--space-6);
 }
 
-.cats {
-  border-top: 1px solid var(--rule);
-}
-
-.cat {
-  display: grid;
-  gap: var(--space-2);
-  padding-block: var(--space-5);
-  border-bottom: 1px solid var(--rule);
-  transition: background var(--dur-fast), padding var(--dur) var(--ease-out);
-}
-
-.cat:hover {
-  background: var(--bg-alt);
-}
-
-.catName {
-  font-family: var(--font-display);
-  font-size: var(--fs-h3);
-  line-height: 1.1;
-  color: var(--heading);
-}
-
-.catBlurb {
+.makeLead {
+  max-width: 34rem;
+  margin-top: var(--space-3);
   color: var(--text-muted);
 }
 
-.catCount {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.4rem;
-  font-size: var(--fs-small);
-  font-weight: 500;
-  color: var(--choc-600);
-}
-
-.catCount svg {
-  width: 1em;
-  height: 1em;
-  transition: transform var(--dur) var(--ease-out);
-}
-
-.cat:hover .catCount svg {
-  transform: translateX(4px);
+/* The book's turning pages may swing past the edges */
+.make {
+  overflow-x: clip;
 }
 
 .also {

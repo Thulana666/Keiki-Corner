@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import Photo from '@/components/Photo/Photo';
+import SugarGlass from '@/components/SugarGlass/SugarGlass';
 import styles from './status-page.module.css';
 
 export const metadata = {
@@ -26,8 +27,11 @@ export default function NotFound() {
             </Link>
           </div>
         </div>
-        <div className={styles.frame} aria-hidden="true">
-          <Photo id="baking-tools" sizes="(min-width: 800px) 352px, 90vw" position="40% 50%" priority />
+        {/* A pane of sugar glass breaks away from the photo; tap to set another. */}
+        <div className={styles.frameWrap} aria-hidden="true">
+          <SugarGlass className={styles.frame}>
+            <Photo id="baking-tools" sizes="(min-width: 800px) 352px, 90vw" position="40% 50%" priority />
+          </SugarGlass>
         </div>
       </div>
     </section>

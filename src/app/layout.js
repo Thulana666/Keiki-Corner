@@ -6,6 +6,8 @@ import Navbar from '@/components/Navbar/Navbar';
 import Footer from '@/components/Footer/Footer';
 import WhatsAppButton from '@/components/WhatsAppButton/WhatsAppButton';
 import RevealObserver from '@/components/Reveal/RevealObserver';
+import GlassLight from '@/components/motion/GlassLight';
+import GlassDefs from '@/components/motion/GlassDefs';
 import JsonLd from '@/components/JsonLd/JsonLd';
 import business from '@/data/business';
 import { bakeryJsonLd, pageMetadata } from '@/lib/seo';
@@ -78,6 +80,8 @@ export default function RootLayout({ children }) {
         <Footer />
         <WhatsAppButton />
         <RevealObserver />
+        <GlassLight />
+        <GlassDefs />
         <JsonLd data={bakeryJsonLd()} />
       </body>
     </html>

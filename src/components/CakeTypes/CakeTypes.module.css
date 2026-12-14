@@ -16,71 +16,252 @@
   color: var(--text-muted);
 }
 
-.grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2.25rem 1rem;
-}
-
-.tile {
-  display: grid;
-  gap: 0.3rem;
-  color: var(--cocoa-800);
-}
-
-.art {
-  position: relative;
-  display: grid;
-  place-items: end center;
-  aspect-ratio: 1;
-  margin-bottom: 0.7rem;
-  border-radius: 999px 999px var(--radius-sm) var(--radius-sm);
-  background: var(--cream-50);
-  overflow: hidden;
-  transition: background var(--dur) var(--ease-out);
-}
-
-.art[data-tone='wedding'] {
-  background: #f9e7e3;
-}
-
-.art[data-tone='small'] {
-  background: var(--beige-300);
-}
-
 .svg {
   width: 92%;
   height: auto;
   transition: transform 600ms var(--ease-out);
 }
 
-.tile:hover .svg,
-.tile:focus-visible .svg {
+/* ---------- Cylinder carousel ----------
+ * The stage gives perspective; .axis pushes the cylinder back by its
+ * radius so the front card sits at its natural size; .ring turns (rotateY,
+ * set from JavaScript) and each .face stands on it at --angle, --card-w x
+ * --rf away from the centre. Back faces are hidden. */
+.carousel {
+  --card-w: clamp(168px, 22vw, 244px);
+  display: grid;
+  gap: var(--space-5);
+}
+
+.stage {
+  position: relative;
+  height: calc(var(--card-w) * 1.52);
+  perspective: 1500px;
+  perspective-origin: 50% 30%;
+  /* Full width to the screen edges, so cards at the side are cut by the
+     screen rather than by the page margin */
+  margin-inline: calc(var(--gutter) * -1);
+  overflow: clip;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+
+.stage:active {
+  cursor: grabbing;
+}
+
+.axis,
+.ring {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--card-w);
+  height: 100%;
+  margin-left: calc(var(--card-w) / -2);
+  transform-style: preserve-3d;
+}
+
+.axis {
+  transform: translateZ(calc(var(--card-w) * var(--rf) * -1));
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(var(--angle)) translateZ(calc(var(--card-w) * var(--rf)));
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.faceLink {
+  display: grid;
+  gap: 0.35rem;
+  color: var(--cocoa-800);
+  -webkit-user-drag: none;
+}
+
+.faceArt {
+  position: relative;
+  display: grid;
+  place-items: end center;
+  aspect-ratio: 4 / 5;
+  border-radius: 999px 999px var(--radius-sm) var(--radius-sm);
+  background: var(--cream-50);
+  box-shadow: 0 24px 40px -30px rgba(51, 26, 15, 0.55);
+  overflow: hidden;
+  transition: box-shadow var(--dur) var(--ease-out);
+}
+
+.faceArt[data-tone='wedding'] {
+  background: #f9e7e3;
+}
+
+.faceArt[data-tone='small'] {
+  background: var(--beige-300);
+}
+
+.faceArt :global(svg) {
+  pointer-events: none;
+}
+
+.face[data-active='true'] .faceArt {
+  box-shadow:
+    0 0 0 1px rgba(113, 57, 31, 0.14),
+    0 30px 50px -28px rgba(51, 26, 15, 0.6);
+}
+
+.face[data-active='true'] .faceLink:hover .svg {
   transform: translateY(-5px) rotate(-2deg);
 }
 
-.num {
-  font-size: 0.72rem;
+.faceNum {
+  margin-top: 0.4rem;
+  font-size: 0.7rem;
   letter-spacing: 0.14em;
   color: var(--text-muted);
 }
 
-.name {
+.faceName {
   font-family: var(--font-display);
   font-size: var(--fs-h4);
-  line-height: 1.15;
+  line-height: 1.1;
   color: var(--choc-600);
-  transition: color var(--dur-fast);
 }
 
-.tile:hover .name {
-  color: var(--berry-600);
+.faceLink:focus-visible {
+  outline: none;
 }
 
-.desc {
-  font-size: 0.9rem;
-  line-height: 1.5;
+.faceLink:focus-visible .faceArt {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+
+/* A soft shadow on the table under the stand */
+.floor {
+  position: absolute;
+  left: 50%;
+  bottom: 6%;
+  width: min(80%, calc(var(--card-w) * 3.2));
+  height: 40px;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(72, 36, 22, 0.16), transparent);
+  pointer-events: none;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--beige-400);
+  background: transparent;
+  color: var(--cocoa-800);
+  transition:
+    background var(--dur-fast),
+    border-color var(--dur-fast),
+    color var(--dur-fast);
+}
+
+.arrow:hover {
+  background: var(--choc-600);
+  border-color: var(--choc-600);
+  color: var(--cream-100);
+}
+
+.dots {
+  display: flex;
+  gap: 4px;
+}
+
+.dot {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.dot::after {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border-radius: 50%;
+  background: var(--beige-500);
+  transition:
+    inset var(--dur) var(--ease-out),
+    background var(--dur-fast);
+}
+
+.dot:hover::after {
+  background: var(--choc-400);
+}
+
+.dot[aria-current='true']::after {
+  inset: 8px;
+  background: var(--choc-600);
+}
+
+.detail {
+  min-height: 9.5rem;
+  text-align: center;
+}
+
+.detailInner {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  max-width: 34rem;
+  margin-inline: auto;
+}
+
+.detailName {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-h3);
+  color: var(--choc-600);
+}
+
+.detailDesc {
   color: var(--text-muted);
+}
+
+.detailActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  margin-top: 0.35rem;
+}
+
+.ask {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--beige-400);
+  font-size: 0.92rem;
+  color: var(--cocoa-800);
+  transition: border-color var(--dur-fast), background var(--dur-fast);
+}
+
+.ask:hover {
+  border-color: var(--whatsapp);
+  background: rgba(37, 211, 102, 0.08);
 }
 
 @media (min-width: 900px) {
@@ -92,15 +273,31 @@
   .aside {
     justify-self: end;
   }
-
-  .grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 3rem 1.5rem;
-  }
 }
 
-@media (max-width: 479px) {
-  .desc {
-    display: none;
+@media (max-width: 599px) {
+  .faceName {
+    font-size: 1.15rem;
+  }
+
+  /* Eight dots and two arrows still fit on a 320px screen */
+  .controls {
+    gap: 0.4rem;
+  }
+
+  .dots {
+    gap: 0;
+  }
+
+  .dot {
+    width: 22px;
+  }
+
+  .dot::after {
+    inset: 8px 7px;
+  }
+
+  .dot[aria-current='true']::after {
+    inset: 6px 5px;
   }
 }

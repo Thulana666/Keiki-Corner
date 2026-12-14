@@ -4,8 +4,18 @@
   z-index: 100;
   display: grid;
   grid-template-rows: auto 1fr auto;
-  background: rgba(30, 15, 8, 0.94);
+  /* The gallery stays faintly visible behind, blurred, so the viewer feels
+     like a smoked glass layer over the page rather than a black box. */
+  background: rgba(30, 15, 8, 0.8);
+  -webkit-backdrop-filter: blur(22px) saturate(120%);
+  backdrop-filter: blur(22px) saturate(120%);
   color: var(--text-on-dark);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .overlay {
+    background: rgba(30, 15, 8, 0.95);
+  }
 }
 
 .top {
@@ -59,16 +69,15 @@
   place-items: center;
   width: 48px;
   height: 48px;
+  padding: 0;
+  border: 0;
   border-radius: 50%;
-  border: 1px solid rgba(246, 233, 220, 0.25);
-  background: rgba(36, 18, 10, 0.4);
-  color: var(--cream-100);
-  transition: background var(--dur-fast), border-color var(--dur-fast);
+  --glow-size: 60px;
+  transition: color var(--dur-fast);
 }
 
 .iconBtn:hover {
-  background: var(--cream-100);
-  border-color: var(--cream-100);
+  --glass-tint: rgba(255, 249, 242, 0.88);
   color: var(--cocoa-900);
 }
 
@@ -87,12 +96,21 @@
   right: max(0.75rem, 2vw);
 }
 
+.captionWrap {
+  display: grid;
+  justify-items: center;
+  padding: 0.75rem var(--gutter) max(1rem, env(safe-area-inset-bottom));
+}
+
 .caption {
   display: grid;
   justify-items: center;
   gap: 0.3rem;
-  padding: 1rem var(--gutter) max(1.25rem, env(safe-area-inset-bottom));
+  max-width: min(100%, 44rem);
+  padding: 0.85rem 1.75rem 1rem;
+  border-radius: 22px;
   text-align: center;
+  --glow-size: 260px;
 }
 
 .title {
@@ -131,8 +149,12 @@
     height: 44px;
   }
 
+  .captionWrap {
+    padding-inline: 4.25rem;
+  }
+
   .caption {
-    padding-inline: 4.5rem;
+    padding-inline: 1rem;
   }
 
   .alt {

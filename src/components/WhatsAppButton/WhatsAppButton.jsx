@@ -26,7 +26,7 @@ export default function WhatsAppButton() {
   return (
     <a
       href={whatsappLink(generalEnquiry)}
-      className={styles.fab}
+      className={`liquid-glass glass-lens ${styles.fab}`}
       data-visible={visible}
       data-raised={onProductPage}
       target="_blank"

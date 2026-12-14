@@ -1,5 +1,7 @@
 import { Phone } from 'lucide-react';
-import Photo from '@/components/Photo/Photo';
+import ParallaxPhoto from '@/components/motion/ParallaxPhoto';
+import Magnetic from '@/components/motion/Magnetic';
+import MaskText from '@/components/motion/MaskText';
 import { WhatsAppIcon } from '@/components/icons/BrandIcons';
 import business from '@/data/business';
 import copy from '@/data/site-copy';
@@ -11,9 +13,7 @@ export default function FinalCTA() {
     <section className={styles.section} aria-labelledby="cta-title">
       <div className={`container ${styles.grid}`}>
         <div className={styles.copy}>
-          <h2 id="cta-title" className={`h2 ${styles.title} reveal`}>
-            Planning a celebration? Let&rsquo;s talk cake.
-          </h2>
+          <MaskText as="h2" id="cta-title" className={`h2 ${styles.title}`} text="Planning a celebration? Let’s talk cake." />
 
           <ol role="list" className={styles.steps}>
             {copy.orderSteps.map((s, i) => (
@@ -28,10 +28,12 @@ export default function FinalCTA() {
           </ol>
 
           <div className={`${styles.actions} reveal`}>
-            <a href={whatsappLink(generalEnquiry)} className="btn" target="_blank" rel="noopener noreferrer">
-              <WhatsAppIcon />
-              Order on WhatsApp
-            </a>
+            <Magnetic>
+              <a href={whatsappLink(generalEnquiry)} className="btn" target="_blank" rel="noopener noreferrer">
+                <WhatsAppIcon />
+                Order on WhatsApp
+              </a>
+            </Magnetic>
             <div className={styles.phones}>
               <span className={styles.or}>or call</span>
               {business.contact.phones.map((p) => (
@@ -53,8 +55,8 @@ export default function FinalCTA() {
           )}
         </div>
 
-        <div className={`${styles.visual} reveal`} aria-hidden="true">
-          <Photo id="confetti" sizes="(min-width: 1000px) 480px, 90vw" position="45% 50%" />
+        <div className={`${styles.visual} img-reveal`} aria-hidden="true">
+          <ParallaxPhoto id="confetti" sizes="(min-width: 1000px) 480px, 90vw" position="45% 50%" />
         </div>
       </div>
     </section>

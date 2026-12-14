@@ -3,12 +3,13 @@ import { ArrowRight } from 'lucide-react';
 import PageHeader from '@/components/PageHeader/PageHeader';
 import SinceStamp from '@/components/SinceStamp/SinceStamp';
 import Photo from '@/components/Photo/Photo';
+import ParallaxPhoto from '@/components/motion/ParallaxPhoto';
+import MaskText from '@/components/motion/MaskText';
+import CakeBook from '@/components/CakeBook/CakeBook';
 import AlsoMadeToOrder from '@/components/AlsoMadeToOrder/AlsoMadeToOrder';
 import FinalCTA from '@/components/FinalCTA/FinalCTA';
 import JsonLd from '@/components/JsonLd/JsonLd';
 import business from '@/data/business';
-import categories from '@/data/categories';
-import { productsInGroup } from '@/data/products';
 import copy from '@/data/site-copy';
 import { pageMetadata, breadcrumbJsonLd } from '@/lib/seo';
 import styles from './story.module.css';
@@ -58,18 +59,16 @@ export default function OurStoryPage() {
 
       <section className={`section ${styles.words}`} aria-labelledby="words-title">
         <div className={`container ${styles.wordsGrid}`}>
-          <figure className={`${styles.portrait} reveal`}>
-            <div className={styles.portraitFrame} aria-hidden="true">
-              <Photo id="batter-bowl" sizes="(min-width: 900px) 480px, 90vw" position="50% 40%" />
+          <figure className={styles.portrait}>
+            <div className={`${styles.portraitFrame} img-reveal`} aria-hidden="true">
+              <ParallaxPhoto id="batter-bowl" sizes="(min-width: 900px) 480px, 90vw" position="50% 40%" amount={12} />
             </div>
             <div className={styles.stamp}>
               <SinceStamp tone="cream" />
             </div>
           </figure>
           <div className={styles.wordsCopy}>
-            <h2 id="words-title" className={`h2 reveal`}>
-              In our own words
-            </h2>
+            <MaskText as="h2" id="words-title" className="h2" text="In our own words" />
             <blockquote className={`${styles.quote} reveal`}>
               <p>“{copy.intro.quote}”</p>
               <footer>From the Keiki Corner Facebook page</footer>
@@ -101,14 +100,12 @@ export default function OurStoryPage() {
         <div className="container">
           <div className={styles.processHead}>
             <p className="kicker">From our Instagram captions</p>
-            <h2 id="process-title" className="h2">
-              How a Keiki Corner cake comes together
-            </h2>
+            <MaskText as="h2" id="process-title" className="h2" text="How a Keiki Corner cake comes together" />
           </div>
           <ol role="list" className={styles.steps}>
             {process.map((step, i) => (
               <li key={step.title} className={`${styles.step} reveal`} style={{ '--reveal-delay': `${i * 110}ms` }}>
-                <div className={styles.stepFrame} aria-hidden="true">
+                <div className={`${styles.stepFrame} img-reveal`} style={{ '--reveal-delay': `${i * 110}ms` }} aria-hidden="true">
                   <Photo id={step.photo} sizes="(min-width: 700px) 30vw, 90vw" />
                 </div>
                 <p className={styles.stepNo}>{String(i + 1).padStart(2, '0')}</p>
@@ -120,33 +117,21 @@ export default function OurStoryPage() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="make-title">
+      <section className={`section ${styles.make}`} aria-labelledby="make-title">
         <div className="container">
           <div className={styles.makeHead}>
-            <h2 id="make-title" className="h2">
-              What we make
-            </h2>
+            <div>
+              <MaskText as="h2" id="make-title" className="h2" text="Our cake book" />
+              <p className={styles.makeLead}>
+                Every cake we make, leaf by leaf. Drag or tap a page to turn it, or use the arrows.
+              </p>
+            </div>
             <Link href="/shop" className="link">
               See every cake in the shop
               <ArrowRight aria-hidden="true" />
             </Link>
           </div>
-          <ul role="list" className={styles.cats}>
-            {categories.map((c) => (
-              <li key={c.id}>
-                <Link href={`/shop#${c.id}`} className={styles.cat}>
-                  <span className={styles.catName}>{c.name}</span>
-                  <span className={styles.catBlurb}>{c.blurb}</span>
-                  <span className={styles.catCount}>
-                    {productsInGroup(c.id)
-                      .map((p) => p.name)
-                      .join(' · ')}
-                    <ArrowRight aria-hidden="true" />
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <CakeBook />
           <div className={styles.also}>
             <AlsoMadeToOrder />
           </div>
