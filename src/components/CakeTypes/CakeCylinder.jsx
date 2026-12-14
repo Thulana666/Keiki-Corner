@@ -187,7 +187,7 @@ export default function CakeCylinder({ products }) {
       <div
         ref={stageRef}
         className={styles.stage}
-        style={{ '--count': count, '--rf': 0.5 / Math.tan(Math.PI / count) + 0.16 }}
+        style={{ '--count': count, '--rf-base': 0.5 / Math.tan(Math.PI / count) }}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}

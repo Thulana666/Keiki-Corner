@@ -26,16 +26,23 @@
  * The stage gives perspective; .axis pushes the cylinder back by its
  * radius so the front card sits at its natural size; .ring turns (rotateY,
  * set from JavaScript) and each .face stands on it at --angle, --card-w x
- * --rf away from the centre. Back faces are hidden. */
+ * --rf away from the centre. Back faces are hidden.
+ *
+ * --rf is the radius that just fits the cards edge to edge (--rf-base, from
+ * the number of cards) plus --rf-gap, the space between them: raise the gap
+ * for a wider stand. */
 .carousel {
-  --card-w: clamp(168px, 22vw, 244px);
+  --card-w: clamp(172px, 24vw, 268px);
+  --rf-gap: 0.5;
   display: grid;
   gap: var(--space-5);
 }
 
 .stage {
+  --rf: calc(var(--rf-base) + var(--rf-gap));
   position: relative;
-  height: calc(var(--card-w) * 1.52);
+  /* The picture (4:5) plus room for the number and name under it */
+  height: calc(var(--card-w) * 1.25 + 4.5rem);
   perspective: 1500px;
   perspective-origin: 50% 30%;
   /* Full width to the screen edges, so cards at the side are cut by the
@@ -144,7 +151,7 @@
   position: absolute;
   left: 50%;
   bottom: 6%;
-  width: min(80%, calc(var(--card-w) * 3.2));
+  width: min(88%, calc(var(--card-w) * 3.9));
   height: 40px;
   translate: -50% 0;
   border-radius: 50%;
@@ -275,7 +282,19 @@
   }
 }
 
+/* Tablets and phones: less space between the cards, so the side cards
+   still peek in from the screen edges */
+@media (max-width: 899px) {
+  .carousel {
+    --rf-gap: 0.3;
+  }
+}
+
 @media (max-width: 599px) {
+  .carousel {
+    --rf-gap: 0.16;
+  }
+
   .faceName {
     font-size: 1.15rem;
   }
