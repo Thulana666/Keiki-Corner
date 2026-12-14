@@ -2,7 +2,9 @@
 
 import { useMemo, useRef, useState } from 'react';
 import { WhatsAppIcon } from '@/components/icons/BrandIcons';
+import products from '@/data/products';
 import { buildCustomMessage, whatsappLink } from '@/lib/whatsapp';
+import { useSeason } from '@/lib/season';
 import {
   CollectionField,
   FLAVOUR_NOT_SURE,
@@ -19,7 +21,8 @@ import {
 } from './FormParts';
 import styles from './OrderForm.module.css';
 
-// What the business makes (Instagram bio and the owner).
+// What the business makes (Instagram bio and the owner). A seasonal cake from
+// src/data/products.js joins the list, after "Custom cake", while its season runs.
 const ITEMS = [
   'Custom cake',
   'Cake with matching cupcakes',
@@ -34,6 +37,11 @@ const FLAVOURS = cakeFlavourOptions();
 
 /** Custom cake request: writes a WhatsApp message and opens WhatsApp. */
 export default function CustomOrderForm() {
+  const season = useSeason();
+  const items = useMemo(() => {
+    const seasonal = products.filter((p) => p.season && p.season === season?.id).map((p) => p.name);
+    return [ITEMS[0], ...seasonal, ...ITEMS.slice(1)];
+  }, [season]);
   const [values, setValues] = useState({
     item: ITEMS[0],
     other: '',
@@ -103,7 +111,7 @@ export default function CustomOrderForm() {
           <Field id="custom-item" label="What would you like?">
             {(a11y) => (
               <select {...a11y} className="select" value={values.item} onChange={onInput('item')}>
-                {ITEMS.map((i) => (
+                {items.map((i) => (
                   <option key={i}>{i}</option>
                 ))}
               </select>
