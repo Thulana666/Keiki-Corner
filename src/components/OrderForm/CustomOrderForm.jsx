@@ -28,6 +28,7 @@ const ITEMS = [
   'Cake with matching cupcakes',
   'Wedding cake',
   'Wedding cake structure',
+  'Wedding cake pieces',
   'Bento cake',
   'Cupcakes',
   'Brownies',

@@ -8,7 +8,7 @@ import ProductCard from '@/components/ProductCard/ProductCard';
 import MobileOrderBar from '@/components/MobileOrderBar/MobileOrderBar';
 import JsonLd from '@/components/JsonLd/JsonLd';
 import InSeason from '@/components/Seasonal/InSeason';
-import products, { getProduct, nameInText, relatedProducts, withArticle } from '@/data/products';
+import products, { getProduct, nameInText, pluralInText, relatedProducts, withArticle } from '@/data/products';
 import { getCategory } from '@/data/categories';
 import { galleryCount } from '@/data/gallery';
 import { formatPrice, availabilityLabel } from '@/lib/format';
@@ -37,6 +37,7 @@ export async function generateMetadata({ params }) {
 const ORDER_HEADING = {
   cake: 'Order this cake',
   cupcakes: 'Order cupcakes',
+  pieces: 'Order wedding cake pieces',
   'treat-box': 'Order a brownie box',
 };
 
@@ -116,7 +117,7 @@ export default async function ProductPage({ params }) {
               </Link>
             ) : (
               <p className={styles.pastNone}>
-                There are no photos of past {nameInText(product)}s on the site yet. Tell us your idea and we will
+                There are no photos of past {pluralInText(product)} on the site yet. Tell us your idea and we will
                 plan it with you.
               </p>
             )}

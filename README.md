@@ -30,7 +30,7 @@ NEXT_PUBLIC_SITE_URL=https://your-domain.lk
 | Path | What it is |
 |---|---|
 | `/` | Home: hero, introduction, a scroll interlude, the cake types on a turning stand, why Keiki Corner, a link to past orders, order steps |
-| `/shop` | The eight cake types in three groups: cakes, wedding, small cakes and treats, plus the Christmas cake in December and the Avurudu cake in April |
+| `/shop` | The nine cake types in three groups: cakes, wedding, small cakes and treats, plus the Christmas cake in December and the Avurudu cake in April |
 | `/shop/[slug]` | One cake type: drawing, description, details, a link to its past orders in the gallery, WhatsApp order form |
 | `/custom-cakes` | What customers have had made their way, a custom-cake request form, FAQ |
 | `/gallery` | Photos of past orders, filterable by cake type (e.g. `/gallery?type=ribbon-cake`), with a full-screen viewer |

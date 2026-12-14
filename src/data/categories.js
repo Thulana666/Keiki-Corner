@@ -12,7 +12,7 @@ const categories = [
   {
     id: 'wedding',
     name: 'Wedding',
-    blurb: 'Wedding cakes and wedding cake structures, planned with you for the day.',
+    blurb: 'Wedding cakes, wedding cake structures and wedding cake pieces, planned with you for the day.',
   },
   {
     id: 'small',

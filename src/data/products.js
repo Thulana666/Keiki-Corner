@@ -3,7 +3,8 @@
  * owner (December 2026). Each type has its own page and order form.
  *
  * - Descriptions use the wording of the business's own Instagram captions.
- *   Types with no caption yet (wedding cakes, structures, bento cakes) only
+ *   Types with no caption yet (wedding cakes, structures, wedding cake pieces,
+ *   bento cakes) only
  *   say that they are made to order.
  * - Pictures are drawings (`art`, see src/components/CakeArt): a stock photo
  *   here would look like a Keiki Corner product. Real photos of past orders
@@ -12,7 +13,7 @@
  *
  * Field guide
  *   group            id from src/data/categories.js
- *   kind             'cake' | 'cupcakes' | 'treat-box' (wording of the order form)
+ *   kind             'cake' | 'cupcakes' | 'pieces' | 'treat-box' (wording of the order form)
  *   price            number (LKR) or null  → null shows "Price on request"
  *   availableSizes   array of strings or null → null shows a free-text size box
  *   availableFlavours array of strings or null → cakes otherwise offer the bakery's cake types
@@ -165,6 +166,23 @@ const products = [
     availability: 'made-to-order',
   },
   {
+    id: 'kc-wedding-pieces',
+    slug: 'wedding-cake-pieces',
+    name: 'Wedding cake pieces',
+    group: 'wedding',
+    kind: 'pieces',
+    art: 'wedding-cake-pieces',
+    shortDescription: 'Wedding cake pieces, made to order for your guests.',
+    description:
+      'Wedding cake pieces are made to order. Send us your wedding date, how many pieces you need and your design idea on WhatsApp, and we will talk through the flavour, wrapping and price with you.',
+    details: [],
+    price: null,
+    availableSizes: null,
+    availableFlavours: null,
+    customisable: true,
+    availability: 'made-to-order',
+  },
+  {
     id: 'kc-bento',
     slug: 'bento-cake',
     name: 'Bento cake',
@@ -237,6 +255,11 @@ export const relatedProducts = (product, count = 3) =>
     .slice(0, count);
 /** The cake's name mid-sentence: "ribbon cake", but "Christmas cake". */
 export const nameInText = (product) => product.nameInText ?? product.name.toLowerCase();
+/** Plural mid-sentence: "ribbon cakes", but "wedding cake pieces" stays as it is. */
+export const pluralInText = (product) => {
+  const text = nameInText(product);
+  return text.endsWith('s') ? text : `${text}s`;
+};
 /** "a ribbon cake", "an Avurudu cake". */
 export const withArticle = (text) => `${/^[aeiou]/i.test(text) ? 'an' : 'a'} ${text}`;
 

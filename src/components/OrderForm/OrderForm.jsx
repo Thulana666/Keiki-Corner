@@ -37,6 +37,13 @@ const KIND = {
     cakeMessage: false,
     flavourPlaceholder: 'e.g. chocolate or vanilla',
   },
+  pieces: {
+    quantityLabel: 'Number of pieces',
+    unit: 'pieces',
+    max: 1000,
+    cakeMessage: false,
+    flavourPlaceholder: 'Tell us, or ask us what we suggest',
+  },
   'treat-box': {
     quantityLabel: 'Number of boxes',
     unit: 'boxes',

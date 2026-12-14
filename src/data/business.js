@@ -96,8 +96,8 @@ const business = {
 
   // Made to order but without a shop page of their own. From the Instagram
   // bio and the owner (December 2026), who adds: "and any kind of cakes".
+  // (Wedding cake pieces moved to the shop, December 2026.)
   alsoMadeToOrder: [
-    'Wedding cake pieces',
     'Eggless cakes',
     'Red velvet cakes',
     'Cheesecakes',

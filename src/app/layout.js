@@ -42,6 +42,7 @@ export const metadata = {
     'anniversary cakes',
     'wedding cakes Kelaniya',
     'wedding cake structures',
+    'wedding cake pieces',
     'bento cakes',
     'cupcakes',
     'brownie box',

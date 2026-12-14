@@ -572,6 +572,83 @@ function Cupcakes() {
 
 /* ---------- Seasonal cakes ---------- */
 
+/** One wrapped piece of wedding cake: a small block with a ribbon over it. */
+function WrappedPiece({ x, y, w = 42, h = 24, dx = 14, dy = -8, wrap = C.cream, side = C.beige, ribbon = C.pink }) {
+  const rx = x + w / 2 - 2.5; // ribbon on the front
+  return (
+    <g>
+      <polygon
+        points={pts([
+          [x + w, y],
+          [x + w + dx, y + dy],
+          [x + w + dx, y + h + dy],
+          [x + w, y + h],
+        ])}
+        fill={side}
+        {...line}
+      />
+      <rect x={x} y={y} width={w} height={h} rx={1.5} fill={wrap} {...line} />
+      <rect x={rx} y={y} width={5} height={h} fill={ribbon} {...line} strokeWidth={1.3} />
+      <polygon
+        points={pts([
+          [x, y],
+          [x + dx, y + dy],
+          [x + w + dx, y + dy],
+          [x + w, y],
+        ])}
+        fill={wrap}
+        {...line}
+      />
+      <polygon
+        points={pts([
+          [rx, y],
+          [rx + dx, y + dy],
+          [rx + 5 + dx, y + dy],
+          [rx + 5, y],
+        ])}
+        fill={ribbon}
+        {...line}
+        strokeWidth={1.3}
+      />
+    </g>
+  );
+}
+
+function Bow({ x, y, fill = C.berry }) {
+  return (
+    <g>
+      <path d={`M${x} ${y} C${x - 6} ${y + 9} ${x - 9} ${y + 12} ${x - 11} ${y + 13}`} fill="none" {...line} stroke={fill} strokeWidth={2.6} />
+      <path d={`M${x} ${y} C${x + 5} ${y + 9} ${x + 8} ${y + 12} ${x + 11} ${y + 12}`} fill="none" {...line} stroke={fill} strokeWidth={2.6} />
+      <ellipse cx={x - 8} cy={y - 4} rx={8} ry={4.6} transform={`rotate(-18 ${x - 8} ${y - 4})`} fill={C.pink} {...line} strokeWidth={1.8} />
+      <ellipse cx={x + 8} cy={y - 4} rx={8} ry={4.6} transform={`rotate(18 ${x + 8} ${y - 4})`} fill={C.pink} {...line} strokeWidth={1.8} />
+      <circle cx={x} cy={y - 2} r={3.4} fill={fill} {...line} strokeWidth={1.6} />
+    </g>
+  );
+}
+
+/** Wrapped wedding cake pieces stacked on a plate. */
+function WeddingCakePieces() {
+  // Rows from the bottom up; each row sits half a piece further back.
+  const size = { w: 50, h: 30, dx: 16, dy: -9 };
+  const rows = [
+    { y: 160, xs: [33, 87, 141] },
+    { y: 126, xs: [68, 122] },
+    { y: 92, xs: [103] },
+  ];
+  const wraps = [C.cream, C.pinkPale, C.cream];
+  return (
+    <g>
+      <Plate rx={100} />
+      {rows.map((row, r) =>
+        row.xs.map((x, i) => (
+          <WrappedPiece key={`${r}-${x}`} x={x} y={row.y} {...size} wrap={wraps[(r + i) % wraps.length]} />
+        )),
+      )}
+      <Bow x={136} y={88} />
+    </g>
+  );
+}
+
 function HollyLeaf({ x, y, rot = 0, size = 1 }) {
   return (
     <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${size})`}>
@@ -693,6 +770,7 @@ const ART = {
   'ribbon-cake': RibbonCake,
   'wedding-cake': WeddingCake,
   'wedding-cake-structure': WeddingStructure,
+  'wedding-cake-pieces': WeddingCakePieces,
   'bento-cake': BentoCake,
   brownies: Brownies,
   cupcakes: Cupcakes,
