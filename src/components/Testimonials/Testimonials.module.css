@@ -1,0 +1,37 @@
+.list {
+  display: grid;
+  gap: var(--space-6);
+  margin-top: var(--space-7);
+}
+
+.item {
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--rule);
+}
+
+.quote {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.35rem, 1.15rem + 0.8vw, 1.8rem);
+  line-height: 1.35;
+  color: var(--cocoa-800);
+}
+
+.who {
+  margin-top: var(--space-4);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.source {
+  display: block;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+@media (min-width: 900px) {
+  .list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-7);
+  }
+}

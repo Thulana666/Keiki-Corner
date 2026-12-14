@@ -1,0 +1,101 @@
+﻿import Link from 'next/link';
+import { Mail, Phone, MapPin } from 'lucide-react';
+import Logo from '@/components/Logo/Logo';
+import { WhatsAppIcon, InstagramIcon, FacebookIcon } from '@/components/icons/BrandIcons';
+import NAV_LINKS from '@/data/navigation';
+import business from '@/data/business';
+import categories from '@/data/categories';
+import { whatsappLink, generalEnquiry } from '@/lib/whatsapp';
+import styles from './Footer.module.css';
+
+export default function Footer() {
+  const year = new Date().getFullYear();
+  const { contact, social, location } = business;
+
+  return (
+    <footer className={`${styles.footer} scallop-top`}>
+      <div className={`container ${styles.top}`}>
+        <div className={styles.brand}>
+          <div className={styles.logoWrap}>
+            <Logo height={88} />
+          </div>
+          <p className={styles.tagline}>{business.tagline}</p>
+          <p className={styles.small}>
+            A home bakery in {location.area}, {location.country}. Baking since {business.established}.
+          </p>
+        </div>
+
+        <nav className={styles.col} aria-label="Footer">
+          <h2 className={styles.heading}>Explore</h2>
+          <ul role="list">
+            {NAV_LINKS.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href}>{l.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className={styles.col}>
+          <h2 className={styles.heading}>Cakes</h2>
+          <ul role="list">
+            {categories.map((c) => (
+              <li key={c.id}>
+                <Link href={`/shop?category=${c.id}`}>{c.name}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className={styles.col}>
+          <h2 className={styles.heading}>Order &amp; contact</h2>
+          <ul role="list" className={styles.contactList}>
+            <li>
+              <a href={whatsappLink(generalEnquiry)} target="_blank" rel="noopener noreferrer">
+                <WhatsAppIcon size={17} />
+                WhatsApp {contact.whatsappDisplay}
+              </a>
+            </li>
+            {contact.phones.map((p) => (
+              <li key={p.tel}>
+                <a href={`tel:${p.tel}`}>
+                  <Phone size={17} strokeWidth={1.6} aria-hidden="true" />
+                  {p.display}
+                </a>
+              </li>
+            ))}
+            {contact.email && (
+              <li>
+                <a href={`mailto:${contact.email}`}>
+                  <Mail size={17} strokeWidth={1.6} aria-hidden="true" />
+                  {contact.email}
+                </a>
+              </li>
+            )}
+            <li className={styles.place}>
+              <MapPin size={17} strokeWidth={1.6} aria-hidden="true" />
+              {location.area}, {location.country}
+            </li>
+          </ul>
+          <div className={styles.social}>
+            <a href={social.instagram} target="_blank" rel="noopener noreferrer" aria-label="Keiki Corner on Instagram">
+              <InstagramIcon size={20} />
+            </a>
+            <a href={social.facebook} target="_blank" rel="noopener noreferrer" aria-label="Keiki Corner on Facebook">
+              <FacebookIcon size={20} />
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div className={`container ${styles.bottom}`}>
+        <p>
+          &copy; {year} {business.name}. All rights reserved.
+        </p>
+        <p>
+          Areas we serve: {business.areasServed.join(', ')}
+        </p>
+      </div>
+    </footer>
+  );
+}

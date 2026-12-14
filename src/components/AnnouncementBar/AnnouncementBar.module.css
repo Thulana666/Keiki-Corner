@@ -1,0 +1,21 @@
+.bar {
+  position: relative;
+  z-index: 51;
+  background: var(--cocoa-800);
+  color: var(--text-on-dark);
+}
+
+.track {
+  display: grid;
+  place-items: center;
+  min-height: 38px;
+  padding: 0.4rem var(--gutter);
+  overflow: hidden;
+}
+
+.message {
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-align: center;
+  line-height: 1.4;
+}

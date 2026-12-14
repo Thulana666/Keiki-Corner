@@ -1,0 +1,26 @@
+.section {
+  padding-bottom: var(--section-y);
+}
+
+.also {
+  margin-top: clamp(4rem, 3rem + 4vw, 7rem);
+}
+
+.fallback {
+  display: grid;
+  gap: 3rem 1.5rem;
+  grid-template-columns: 1fr;
+  margin-top: var(--space-6);
+}
+
+@media (min-width: 600px) {
+  .fallback {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1000px) {
+  .fallback {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

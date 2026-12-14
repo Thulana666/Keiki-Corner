@@ -1,0 +1,43 @@
+.nav {
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.item + .item::before {
+  content: '/';
+  margin-inline: 0.6rem;
+  color: var(--beige-500);
+}
+
+.link {
+  padding-block: 0.35rem;
+  transition: color var(--dur-fast);
+}
+
+.link:hover {
+  color: var(--choc-600);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.current {
+  color: var(--cocoa-800);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 28ch;
+}

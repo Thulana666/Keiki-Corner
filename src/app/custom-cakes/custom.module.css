@@ -1,0 +1,240 @@
+.cover {
+  object-fit: cover;
+}
+
+.headerAside {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+}
+
+.headerNote {
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+  max-width: 22rem;
+}
+
+/* ---------- Examples ---------- */
+.examplesHead {
+  display: grid;
+  gap: var(--space-3);
+  margin-bottom: clamp(2.5rem, 2rem + 2vw, 4rem);
+}
+
+.examplesHead h2 {
+  max-width: 16ch;
+}
+
+.examplesLead {
+  color: var(--text-muted);
+}
+
+.examples {
+  display: grid;
+  gap: var(--space-7) var(--space-5);
+  grid-template-columns: 1fr;
+}
+
+.exampleLink {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.exampleFrame {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: var(--radius-sm);
+  background: var(--ivory-200);
+  margin-bottom: var(--space-3);
+}
+
+.exampleTitle {
+  font-size: var(--fs-h4);
+  transition: color var(--dur-fast);
+}
+
+.exampleLink:hover .exampleTitle {
+  color: var(--berry-600);
+}
+
+.exampleText {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  max-width: 28rem;
+}
+
+/* ---------- Request ---------- */
+.request {
+  scroll-margin-top: var(--nav-height);
+}
+
+.requestGrid {
+  display: grid;
+  gap: var(--space-7);
+  align-items: start;
+}
+
+.requestIntro {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.steps {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-4);
+}
+
+.steps p {
+  color: var(--text-muted);
+}
+
+.stepNo {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--berry-600);
+}
+
+.stepTitle {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--cocoa-800);
+  margin-bottom: 0.15rem;
+}
+
+.alt {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--rule);
+}
+
+.alt .link svg {
+  width: 1em;
+  height: 1em;
+}
+
+.formCard {
+  padding: clamp(1.5rem, 1rem + 2.5vw, 3rem);
+  background: var(--cream-50);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-md);
+}
+
+/* ---------- FAQ ---------- */
+.faqGrid {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.faqLead {
+  margin-top: var(--space-3);
+  color: var(--text-muted);
+}
+
+.faqLead a {
+  color: var(--choc-600);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.faqs {
+  border-top: 1px solid var(--rule);
+}
+
+.faq {
+  border-bottom: 1px solid var(--rule);
+}
+
+.faqQ {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-block: var(--space-5);
+  font-family: var(--font-display);
+  font-size: var(--fs-h4);
+  color: var(--heading);
+  cursor: pointer;
+  list-style: none;
+}
+
+.faqQ::-webkit-details-marker {
+  display: none;
+}
+
+.faqQ::after {
+  content: '+';
+  font-family: var(--font-body);
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--choc-500);
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.faq[open] .faqQ::after {
+  transform: rotate(45deg);
+}
+
+.faqA {
+  padding-bottom: var(--space-5);
+  color: var(--text-muted);
+  max-width: 40rem;
+}
+
+.also {
+  margin-top: clamp(4rem, 3rem + 4vw, 7rem);
+}
+
+.shopLink {
+  margin-top: var(--space-6);
+}
+
+@media (min-width: 600px) {
+  .examples {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .examplesHead {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+
+  /* One large example beside four smaller ones */
+  .examples {
+    grid-template-columns: 1.3fr 1fr 1fr;
+  }
+
+  .example:first-child {
+    grid-row: span 2;
+  }
+
+  .example:first-child .exampleFrame {
+    aspect-ratio: 4 / 5;
+  }
+
+  .requestGrid {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(3rem, 1rem + 5vw, 7rem);
+  }
+
+  .requestIntro {
+    position: sticky;
+    top: calc(var(--nav-height) + 2rem);
+  }
+
+  .faqGrid {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(3rem, 1rem + 5vw, 7rem);
+  }
+}

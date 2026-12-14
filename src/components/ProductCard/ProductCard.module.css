@@ -1,0 +1,170 @@
+﻿.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.media {
+  position: relative;
+  display: block;
+}
+
+.frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-sm);
+  background: var(--beige-300);
+}
+
+.card[data-size='large'] .frame {
+  aspect-ratio: 5 / 6;
+}
+
+.frame {
+  overflow: hidden;
+}
+
+.img {
+  object-fit: cover;
+  transition: transform 900ms var(--ease-out);
+}
+
+.card:hover .img,
+.card:focus-within .img {
+  transform: scale(1.045);
+}
+
+.count {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-pill);
+  background: rgba(36, 18, 10, 0.55);
+  color: var(--cream-100);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+}
+
+.body {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.availability {
+  color: var(--olive-600);
+}
+
+.name {
+  font-size: var(--fs-h4);
+  line-height: 1.15;
+  color: var(--choc-600);
+}
+
+.card[data-size='large'] .name {
+  font-size: var(--fs-h3);
+}
+
+.name a {
+  transition: color var(--dur-fast);
+}
+
+.name a:hover {
+  color: var(--berry-600);
+}
+
+/* The whole card is clickable via the heading link */
+.name a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.desc {
+  font-size: 0.94rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+.price {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-style: italic;
+  color: var(--cocoa-800);
+}
+
+.actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.4rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--rule);
+}
+
+.order {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 40px;
+  padding: 0.45rem 1rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--beige-400);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--cocoa-800);
+  transition: background var(--dur-fast), border-color var(--dur-fast), color var(--dur-fast);
+}
+
+.order:hover {
+  background: var(--cocoa-800);
+  border-color: var(--cocoa-800);
+  color: var(--cream-100);
+}
+
+.order svg {
+  color: #1fa855;
+  transition: color var(--dur-fast);
+}
+
+.order:hover svg {
+  color: var(--whatsapp);
+}
+
+.card :global(.link) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Compact cards on small phones in two-column grids */
+.card[data-size='compact'] .desc {
+  display: none;
+}
+
+.card[data-size='compact'] .actions {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+}

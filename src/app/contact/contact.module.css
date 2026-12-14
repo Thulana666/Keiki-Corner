@@ -1,0 +1,159 @@
+.grid {
+  display: grid;
+  gap: var(--space-8);
+  align-items: start;
+}
+
+.left {
+  display: grid;
+  gap: var(--space-7);
+}
+
+.methods {
+  border-top: 1px solid var(--rule);
+}
+
+.method {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-2);
+  border-bottom: 1px solid var(--rule);
+  transition: background var(--dur-fast);
+}
+
+.method:hover {
+  background: var(--bg-alt);
+}
+
+.methodIcon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--beige-400);
+  color: var(--choc-600);
+}
+
+.methodText {
+  display: grid;
+  min-width: 0;
+}
+
+.methodLabel {
+  font-size: var(--fs-tiny);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.methodNote {
+  letter-spacing: 0.04em;
+  text-transform: none;
+  font-weight: 500;
+  color: var(--olive-600);
+}
+
+.methodValue {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 1.2rem + 0.7vw, 1.75rem);
+  line-height: 1.2;
+  color: var(--heading);
+  overflow-wrap: anywhere;
+}
+
+.methodArrow {
+  width: 20px;
+  height: 20px;
+  color: var(--text-muted);
+  transition: transform var(--dur) var(--ease-out), color var(--dur-fast);
+}
+
+.method:hover .methodArrow {
+  transform: translate(3px, -3px);
+  color: var(--choc-600);
+}
+
+.where {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 34rem;
+  color: var(--text-muted);
+}
+
+.where strong {
+  color: var(--cocoa-800);
+  font-weight: 500;
+}
+
+.whereTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-h3);
+}
+
+.whereTitle svg {
+  color: var(--berry-600);
+}
+
+.hours {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.hours div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  max-width: 22rem;
+}
+
+.hours dt {
+  color: var(--cocoa-800);
+}
+
+.map {
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--ivory-200);
+}
+
+.map iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.formCard {
+  padding: clamp(1.5rem, 1rem + 2.5vw, 3rem);
+  background: var(--bg-alt);
+  border-radius: var(--radius-sm);
+}
+
+.formTitle {
+  font-size: var(--fs-h3);
+}
+
+.formLead {
+  margin-top: var(--space-2);
+  margin-bottom: var(--space-6);
+  color: var(--text-muted);
+}
+
+@media (min-width: 960px) {
+  .grid {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: clamp(3rem, 1rem + 5vw, 7rem);
+  }
+
+  .formCard {
+    position: sticky;
+    top: calc(var(--nav-height) + 2rem);
+  }
+}

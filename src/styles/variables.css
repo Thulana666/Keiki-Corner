@@ -1,0 +1,102 @@
+/*
+ * Keiki Corner design tokens.
+ * Palette: chocolate ink on warm cream paper, with strawberry and olive as
+ * small accents. The cake photos carry most of the colour; the page stays calm.
+ */
+:root {
+  /* Chocolate & cocoa */
+  --cocoa-950: #24120a;
+  --cocoa-900: #331a0f;
+  --cocoa-800: #482416; /* Deep Cocoa: dark sections, body text */
+  --cocoa-700: #5b2e1b;
+  --choc-600: #71391f; /* Primary Chocolate: headings, primary buttons */
+  --choc-500: #8a4b2c;
+  --choc-400: #a8694a;
+
+  /* Paper */
+  --cream-50: #fffcf8;
+  --cream-100: #fff9f2; /* Warm Cream: page background */
+  --ivory-200: #f7f0e7; /* Soft Ivory: alternate sections */
+  --beige-300: #e8d8c8; /* Warm Beige: rules and borders */
+  --beige-400: #d8c2ac;
+  --beige-500: #b99c82;
+
+  /* Accents (use sparingly) */
+  --berry-300: #f3b7b8;
+  --berry-400: #e9878b; /* Strawberry Pink: marks, highlights */
+  --berry-600: #b5525a; /* Pink text on cream (AA contrast) */
+  --olive-500: #77813c; /* Muted Olive: availability, small labels */
+  --olive-600: #5f6830;
+  --white: #ffffff;
+  --whatsapp: #25d366;
+
+  /* Semantic */
+  --bg: var(--cream-100);
+  --bg-alt: var(--ivory-200);
+  --bg-dark: var(--cocoa-800);
+  --text: var(--cocoa-800);
+  --text-muted: #765e50;
+  --text-on-dark: #f6e9dc;
+  --text-on-dark-muted: #cdb3a0;
+  --heading: var(--choc-600);
+  --rule: var(--beige-300);
+  --focus: var(--berry-600);
+  --error: #a63a32;
+  --success: var(--olive-600);
+
+  /* Type */
+  --font-display: var(--font-cormorant), 'Cormorant Garamond', 'Times New Roman', serif;
+  --font-body: var(--font-dm-sans), 'DM Sans', system-ui, sans-serif;
+
+  --fs-hero: clamp(3.1rem, 1.6rem + 6.2vw, 7.4rem);
+  --fs-h1: clamp(2.7rem, 1.7rem + 4.2vw, 5.4rem);
+  --fs-h2: clamp(2.2rem, 1.55rem + 2.6vw, 3.9rem);
+  --fs-h3: clamp(1.55rem, 1.3rem + 1vw, 2.15rem);
+  --fs-h4: clamp(1.25rem, 1.15rem + 0.4vw, 1.45rem);
+  --fs-lead: clamp(1.06rem, 1rem + 0.3vw, 1.24rem);
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-tiny: 0.75rem;
+
+  --lh-tight: 0.98;
+  --lh-heading: 1.08;
+  --lh-body: 1.65;
+
+  /* Space */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+  --section-y: clamp(4.5rem, 3rem + 6vw, 9rem);
+
+  /* Layout */
+  --container: 1320px;
+  --container-narrow: 860px;
+  --gutter: clamp(1.15rem, 0.6rem + 2.4vw, 3rem);
+  --nav-height: 76px;
+
+  /* Shape */
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+  --arch: 999px 999px var(--radius-sm) var(--radius-sm);
+
+  /* Depth: soft and warm, never glowing */
+  --shadow-sm: 0 1px 2px rgba(72, 36, 22, 0.06), 0 2px 8px rgba(72, 36, 22, 0.05);
+  --shadow-md: 0 10px 30px -12px rgba(72, 36, 22, 0.22);
+  --shadow-lg: 0 30px 60px -28px rgba(51, 26, 15, 0.45);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 160ms;
+  --dur: 320ms;
+  --dur-slow: 700ms;
+}

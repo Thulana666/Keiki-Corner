@@ -1,0 +1,106 @@
+.filters {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: var(--space-6);
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin-inline: calc(var(--gutter) * -1);
+  padding-inline: var(--gutter);
+  padding-bottom: 4px;
+}
+
+.filters::-webkit-scrollbar {
+  display: none;
+}
+
+/* Masonry with CSS columns: photos keep their own proportions */
+.grid {
+  columns: 2;
+  column-gap: clamp(0.6rem, 0.4rem + 0.8vw, 1.1rem);
+}
+
+.cell {
+  break-inside: avoid;
+  margin-bottom: clamp(0.6rem, 0.4rem + 0.8vw, 1.1rem);
+}
+
+.tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: var(--beige-300);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.img {
+  width: 100%;
+  height: auto;
+  transition: transform 900ms var(--ease-out);
+}
+
+/* Square crops in the home preview to keep the block tidy */
+.grid[data-variant='preview'] .cell:nth-child(3n + 1) .img {
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.grid[data-variant='preview'] .cell:nth-child(3n + 2) .img,
+.grid[data-variant='preview'] .cell:nth-child(3n) .img {
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.hover {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 2.5rem 0.9rem 0.8rem;
+  background: linear-gradient(to top, rgba(36, 18, 10, 0.72), transparent);
+  color: var(--cream-100);
+  text-align: left;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity var(--dur) var(--ease-out), transform var(--dur) var(--ease-out);
+}
+
+.hoverTitle {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  line-height: 1.15;
+}
+
+.tile:hover .img,
+.tile:focus-visible .img {
+  transform: scale(1.04);
+}
+
+.tile:hover .hover,
+.tile:focus-visible .hover {
+  opacity: 1;
+  transform: none;
+}
+
+@media (hover: none) {
+  .hover {
+    display: none;
+  }
+}
+
+@media (min-width: 700px) {
+  .grid {
+    columns: 3;
+  }
+}
+
+@media (min-width: 1100px) {
+  .grid {
+    columns: 4;
+  }
+}

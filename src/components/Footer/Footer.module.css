@@ -1,0 +1,140 @@
+.footer {
+  margin-top: 18px;
+  background-color: var(--cocoa-900);
+  color: var(--text-on-dark);
+  padding-top: clamp(4rem, 3rem + 4vw, 6.5rem);
+}
+
+.top {
+  display: grid;
+  gap: var(--space-7) var(--space-6);
+  grid-template-columns: 1fr;
+}
+
+.brand {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+  max-width: 26rem;
+}
+
+.logoWrap {
+  width: fit-content;
+  border-radius: 50%;
+}
+
+.tagline {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.8rem, 1.4rem + 1.4vw, 2.5rem);
+  line-height: 1.08;
+  color: var(--cream-100);
+}
+
+.small {
+  font-size: 0.92rem;
+  color: var(--text-on-dark-muted);
+}
+
+.heading {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--berry-300);
+  margin-bottom: var(--space-4);
+}
+
+.col ul {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.col a {
+  color: var(--text-on-dark);
+  font-size: 0.96rem;
+  transition: color var(--dur-fast);
+}
+
+.col a:hover {
+  color: var(--berry-300);
+}
+
+.contactList a,
+.place {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  word-break: break-word;
+}
+
+.place {
+  color: var(--text-on-dark-muted);
+  font-size: 0.96rem;
+}
+
+.contactList svg,
+.place svg {
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+.social {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: var(--space-5);
+}
+
+.social a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(246, 233, 220, 0.25);
+  transition: background var(--dur-fast), border-color var(--dur-fast), color var(--dur-fast);
+}
+
+.social a:hover {
+  background: var(--cream-100);
+  border-color: var(--cream-100);
+  color: var(--cocoa-900);
+}
+
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-6);
+  margin-top: var(--space-8);
+  padding-top: var(--space-5);
+  padding-bottom: calc(var(--space-6) + 70px);
+  border-top: 1px solid rgba(246, 233, 220, 0.14);
+  font-size: 0.82rem;
+  color: var(--text-on-dark-muted);
+}
+
+@media (min-width: 700px) {
+  .top {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1050px) {
+  .top {
+    grid-template-columns: 1.5fr 0.8fr 1fr 1.25fr;
+  }
+
+  .brand {
+    grid-column: auto;
+  }
+
+  .bottom {
+    padding-bottom: var(--space-6);
+  }
+}

@@ -1,0 +1,49 @@
+.page {
+  min-height: 70svh;
+  display: grid;
+  align-items: center;
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-8);
+  align-items: center;
+}
+
+.copy {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+  max-width: 40rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  width: min(100%, 22rem);
+  border-radius: var(--arch);
+  overflow: hidden;
+  background: var(--ivory-200);
+}
+
+.img {
+  object-fit: cover;
+}
+
+@media (min-width: 800px) {
+  .grid {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  }
+
+  .frame {
+    justify-self: end;
+  }
+}

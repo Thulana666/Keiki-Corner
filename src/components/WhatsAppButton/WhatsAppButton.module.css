@@ -1,0 +1,69 @@
+.fab {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  height: 58px;
+  padding: 5px;
+  border-radius: var(--radius-pill);
+  background: var(--cocoa-800);
+  color: var(--cream-100);
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  transform: translateY(16px) scale(0.92);
+  pointer-events: none;
+  transition:
+    opacity var(--dur) var(--ease-out),
+    transform var(--dur) var(--ease-out),
+    gap var(--dur) var(--ease-out),
+    background var(--dur-fast);
+}
+
+.fab[data-visible='true'] {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--whatsapp);
+  color: var(--white);
+  flex-shrink: 0;
+}
+
+/* The label slides out on hover (desktop) */
+.text {
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition:
+    max-width var(--dur) var(--ease-out),
+    padding var(--dur) var(--ease-out);
+}
+
+.fab:hover .text,
+.fab:focus-visible .text {
+  max-width: 200px;
+  padding: 0 0.9rem 0 0.75rem;
+}
+
+.fab:hover {
+  background: var(--choc-600);
+}
+
+/* On product pages on phones, sit above the sticky order bar */
+@media (max-width: 899px) {
+  .fab[data-raised='true'] {
+    bottom: calc(88px + env(safe-area-inset-bottom));
+  }
+}

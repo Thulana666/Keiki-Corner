@@ -1,0 +1,117 @@
+.section {
+  padding-block: var(--section-y);
+  background:
+    radial-gradient(70% 60% at 100% 0%, rgba(233, 135, 139, 0.18), transparent 70%),
+    var(--beige-300);
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-7);
+  align-items: center;
+}
+
+.title {
+  max-width: 14ch;
+  color: var(--cocoa-800);
+}
+
+.steps {
+  display: grid;
+  gap: var(--space-5);
+  margin-top: var(--space-7);
+  max-width: 34rem;
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: 2.75rem 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+.stepNum {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  border: 1px solid var(--choc-500);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--choc-600);
+}
+
+.stepTitle {
+  font-size: 1.4rem;
+  color: var(--cocoa-800);
+}
+
+.stepText {
+  margin-top: 0.2rem;
+  color: #6a5244;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+  margin-top: var(--space-7);
+}
+
+.phones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.1rem;
+}
+
+.or {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.1rem;
+  color: #6a5244;
+}
+
+.phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 500;
+  color: var(--cocoa-800);
+  border-bottom: 1px solid rgba(72, 36, 22, 0.3);
+  padding-bottom: 1px;
+}
+
+.phone:hover {
+  border-color: var(--cocoa-800);
+}
+
+.notice {
+  margin-top: var(--space-4);
+  font-size: 0.9rem;
+  color: #6a5244;
+}
+
+.visual {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--arch);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  max-width: 480px;
+  width: 100%;
+  justify-self: center;
+}
+
+.img {
+  object-fit: cover;
+}
+
+@media (min-width: 1000px) {
+  .grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(3rem, 2rem + 4vw, 7rem);
+  }
+}

@@ -1,0 +1,304 @@
+﻿.hero {
+  position: relative;
+  padding-top: clamp(1.5rem, 1rem + 3vw, 3.5rem);
+  padding-bottom: clamp(4rem, 3rem + 5vw, 7.5rem);
+  overflow: clip;
+  background:
+    radial-gradient(60% 55% at 82% 28%, rgba(233, 135, 139, 0.13), transparent 70%),
+    radial-gradient(45% 50% at 10% 90%, rgba(232, 216, 200, 0.55), transparent 70%),
+    var(--cream-100);
+}
+
+.grid {
+  display: grid;
+  gap: clamp(2.5rem, 2rem + 3vw, 4rem);
+  align-items: center;
+}
+
+/* ---------- Copy ---------- */
+.copy {
+  position: relative;
+  z-index: 2;
+}
+
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: clamp(1.25rem, 1rem + 1vw, 2rem);
+  font-size: 0.82rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  animation: fadeIn 900ms var(--ease-out) both;
+}
+
+.kickerRule {
+  width: 42px;
+  height: 1px;
+  background: var(--choc-400);
+}
+
+.title {
+  color: var(--choc-600);
+}
+
+/* Each line rises out of its own mask: one deliberate entrance, in CSS so it
+   plays before JavaScript loads. */
+.line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+
+.line > span {
+  display: inline-block;
+  animation: rise 1100ms var(--ease-out) both;
+  animation-delay: calc(120ms + var(--i) * 110ms);
+}
+
+.lead {
+  margin-top: clamp(1.25rem, 1rem + 1vw, 2rem);
+  max-width: 30rem;
+  animation: fadeIn 900ms var(--ease-out) 520ms both;
+}
+
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: clamp(1.75rem, 1.4rem + 1vw, 2.5rem);
+  animation: fadeIn 900ms var(--ease-out) 640ms both;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem 2.5rem;
+  margin-top: clamp(2.25rem, 1.8rem + 2vw, 3.5rem);
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+  max-width: 34rem;
+  animation: fadeIn 900ms var(--ease-out) 760ms both;
+}
+
+.facts dt {
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.facts dd {
+  margin-top: 0.2rem;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--cocoa-800);
+}
+
+.facts a:hover {
+  color: var(--berry-600);
+}
+
+/* ---------- Visual ---------- */
+.visual {
+  position: relative;
+  width: min(100%, 560px);
+  margin-inline: auto;
+  padding: 0 6% 9% 10%;
+}
+
+.archWrap {
+  position: relative;
+}
+
+/* A second arch, offset, like the outline of a cake dome */
+.archOutline {
+  position: absolute;
+  inset: -14px -14px 14px 14px;
+  border: 1px solid var(--beige-500);
+  border-radius: var(--arch);
+  pointer-events: none;
+}
+
+.arch {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--arch);
+  overflow: hidden;
+  background: var(--beige-300);
+  box-shadow: var(--shadow-lg);
+  animation: unveil 1300ms var(--ease-out) 150ms both;
+}
+
+.archImg {
+  object-fit: cover;
+  object-position: 50% 60%;
+  animation: settle 1800ms var(--ease-out) 150ms both;
+}
+
+.chip {
+  position: absolute;
+  right: -4%;
+  bottom: 7%;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  max-width: 86%;
+  padding: 0.6rem 0.75rem 0.6rem 1rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 249, 242, 0.82);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: var(--shadow-md);
+  color: var(--cocoa-800);
+  font-size: 0.86rem;
+  animation: fadeIn 800ms var(--ease-out) 1100ms both;
+  transition: background var(--dur-fast);
+}
+
+.chip:hover {
+  background: var(--cream-100);
+}
+
+.chipLabel {
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.chipName {
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chip svg {
+  flex-shrink: 0;
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.chip:hover svg {
+  transform: translate(2px, -2px);
+}
+
+.stamp {
+  position: absolute;
+  top: 10%;
+  left: -2%;
+  width: clamp(104px, 24%, 150px);
+  z-index: 3;
+  filter: drop-shadow(0 10px 18px rgba(51, 26, 15, 0.25));
+}
+
+.side {
+  position: absolute;
+  left: -1%;
+  bottom: 0;
+  width: 34%;
+  aspect-ratio: 4 / 5;
+  margin: 0;
+  border: 7px solid var(--cream-100);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  z-index: 2;
+  /* opacity only: the transform belongs to the scroll parallax */
+  animation: fadeOnly 900ms var(--ease-out) 900ms both;
+}
+
+.sideImg {
+  object-fit: cover;
+  object-position: 30% 60%;
+}
+
+@media (min-width: 1000px) {
+  .grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 2rem;
+  }
+
+  .copy {
+    margin-right: -6rem;
+    padding-bottom: 1rem;
+  }
+
+  .visual {
+    width: 100%;
+    margin: 0;
+    padding: 0 0 10% 12%;
+  }
+
+  .side {
+    left: -6%;
+  }
+}
+
+@media (max-width: 599px) {
+  .ctas :global(.btn) {
+    width: 100%;
+  }
+
+  .facts {
+    gap: 1rem 1.75rem;
+  }
+
+  .facts dd {
+    font-size: 1.15rem;
+  }
+
+  .chip {
+    right: 2%;
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fadeOnly {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes unveil {
+  from {
+    clip-path: inset(100% 0 0 0 round 999px 999px 4px 4px);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 999px 999px 4px 4px);
+  }
+}
+
+@keyframes settle {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
+}
