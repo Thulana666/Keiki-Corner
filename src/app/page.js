@@ -1,12 +1,9 @@
 import Hero from '@/components/Hero/Hero';
 import BrandIntro from '@/components/BrandIntro/BrandIntro';
-import FeaturedProducts from '@/components/FeaturedProducts/FeaturedProducts';
-import CategorySection from '@/components/CategorySection/CategorySection';
-import SignatureCollection from '@/components/SignatureCollection/SignatureCollection';
+import CakeTypes from '@/components/CakeTypes/CakeTypes';
 import WhyChooseUs from '@/components/WhyChooseUs/WhyChooseUs';
-import GallerySection from '@/components/GallerySection/GallerySection';
+import PastOrders from '@/components/PastOrders/PastOrders';
 import Testimonials from '@/components/Testimonials/Testimonials';
-import InstagramGallery from '@/components/InstagramGallery/InstagramGallery';
 import FinalCTA from '@/components/FinalCTA/FinalCTA';
 
 export default function HomePage() {
@@ -14,13 +11,10 @@ export default function HomePage() {
     <>
       <Hero />
       <BrandIntro />
-      <FeaturedProducts />
-      <CategorySection />
-      <SignatureCollection />
+      <CakeTypes />
       <WhyChooseUs />
-      <GallerySection />
+      <PastOrders />
       <Testimonials />
-      <InstagramGallery />
       <FinalCTA />
     </>
   );

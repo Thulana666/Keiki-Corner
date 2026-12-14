@@ -1,15 +1,11 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
+import CakeArt from '@/components/CakeArt/CakeArt';
 import business from '@/data/business';
 import copy from '@/data/site-copy';
-import { photo } from '@/data/photos';
 import styles from './BrandIntro.module.css';
 
 export default function BrandIntro() {
-  const tall = photo('teddy-fondant-3');
-  const small = photo('sugar-pearl-birthday-1');
-
   return (
     <section className={`section ${styles.intro}`} aria-labelledby="intro-title">
       <div className={`container ${styles.grid}`}>
@@ -17,12 +13,12 @@ export default function BrandIntro() {
           <span className={styles.year} aria-hidden="true">
             {business.established}
           </span>
-          <figure className={`${styles.tall} reveal`}>
-            <Image src={tall.src} alt={tall.alt} fill sizes="(min-width: 900px) 30vw, 70vw" className={styles.img} />
-          </figure>
-          <figure className={`${styles.small} reveal`} style={{ '--reveal-delay': '160ms' }}>
-            <Image src={small.src} alt={small.alt} fill sizes="(min-width: 900px) 16vw, 40vw" className={styles.img} />
-          </figure>
+          <div className={`${styles.tall} reveal`} aria-hidden="true">
+            <CakeArt type="ribbon-cake" className={styles.art} />
+          </div>
+          <div className={`${styles.small} reveal`} style={{ '--reveal-delay': '160ms' }} aria-hidden="true">
+            <CakeArt type="wedding-cake" className={styles.smallArt} />
+          </div>
         </div>
 
         <div className={styles.copy}>

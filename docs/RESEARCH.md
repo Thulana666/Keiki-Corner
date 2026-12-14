@@ -15,8 +15,8 @@ Everything on the website comes either from the **Verified** list below or from 
 | Tagline | "Cake delights with taste of heaven" | Every Instagram caption, Facebook page name |
 | Established | "SINCE 1996" is printed on the brand badge | Profile badge |
 | Owner / baker | Dulhari Weerasinghe (Instagram display name: "By Dulhari Weerasinghe") | Instagram profile, Facebook URL `keikicornerbydulhari` |
-| Phone 1 | 072 484 0509 | Instagram bio and captions |
-| Phone 2 | 070 153 9807 | Instagram captions, Facebook page |
+| Phone 1 | 072 484 0509 (replaced on the site by 072 484 0506, see "Confirmed by the owner") | Instagram bio and captions |
+| Phone 2 | 070 153 9807 (not shown on the site, see "Confirmed by the owner") | Instagram captions, Facebook page |
 | WhatsApp | 072 484 0509 is printed next to WhatsApp and phone icons on the brand badge. Captions also say: "Dm/ Call/ Whatsapp to order or inquire yours 0724840509/0701539807" | Profile badge (Instagram/Facebook profile picture), captions |
 | Email | dulhari.weerasinghe@gmail.com | Facebook page intro |
 | Facebook | https://www.facebook.com/keikicornerbydulhari | Instagram bio link (redirects here) |
@@ -44,14 +44,33 @@ Everything on the website comes either from the **Verified** list below or from 
 | Photo Print Birthday Cake | Birthday cake (13th) | Freshly baked butter cake topped with butter icing, decorated with images. | 28 Aug 2022 | 3 |
 | Fondant Bow & Teddy Cake | Birthday Cake (1st birthday) | Freshly baked ribbon cake sandwiched with butter icing, covered with fondant icing. Decorated with fondant bow, sugar balls & teddy. | 17 May 2025 (Facebook) | 1 |
 
-**Note on product names:** the business names nearly every post simply "Birthday Cake". To keep the shop browsable, the website gives each one a short descriptive name built only from words in its caption (for example "ribbon cake … edible sugar balls" becomes "Sugar Pearl Birthday Cake"). No new flavours, fillings or features were added. Rename them in `src/data/products.js` if the business prefers other names.
+**How these posts are used:** the shop is built around the cake types the owner confirmed (see below), not these posts. The caption wording above is what the shop pages say about chocolate, butter and ribbon cake, cupcakes and brownies. The posts themselves appear only as photos in the Gallery, titled with short descriptions built from their captions (for example "Pink sugar pearl 21st birthday cake").
 
 ### Visual style seen in the photos
 
-- Cakes are photographed on a table or cake board, often with a "Keiki Corner" script watermark.
+- Cakes are photographed on a table or cake board, usually with a "Keiki Corner" script watermark and the old round logo badge.
 - Recurring finishes: butter-icing piping, fondant covering, handmade fondant toppers, edible flowers and sugar balls, chocolate drip with fresh flowers.
 - Recurring colours: pastel pink, cream, chocolate brown, purple and rainbow (children's cakes).
 - Many posts are carousels showing the same cake from several angles.
+
+### Photos: gallery only, cleaned (December 2026)
+
+The owner asked that photos from Instagram and Facebook are used **only in the Gallery**, to show past orders, and that the watermark and old logo on them are removed. Every other page uses drawings made for the site (`src/components/CakeArt`), which show a type of cake, not a real order.
+
+The Instagram photos carried two marks: a "Keiki Corner" script watermark across the cake and, on most, the old round logo badge in a corner (with the old phone number). Both were removed by retouching: the script was found by matching its shape and painted out from the surrounding pixels, and the badge area was filled from nearby background. Close up, faint smoothing can show where the script crossed detailed decoration.
+
+19 photos of 9 past orders are in the gallery. Left out:
+
+| Photo | Why |
+|---|---|
+| Fondant bow & teddy cake (Facebook) | Carries a photographer's credit, which is not ours to edit |
+| Brownie boxes 2, 5 and 6 | The old logo is a printed sticker on the box itself |
+| Make-up bag cake 2 and 3, rainbow cake 3 | The retouch left visible smears |
+| Photo print cake 1, 2 and 3 | The script crossed the printed band; the retouch left blotches |
+| Brownie box 1, rose cupcakes 5 | Visible smudges on the brownies; a tag with the old logo on the cupcake dome |
+| Teddy cake 1 and 2 | The old badge sat over the rainbow topper and could not be removed cleanly |
+
+The original photos remain on Instagram and Facebook and in the project's git history.
 
 ### Confirmed by the owner (December 2026)
 
@@ -59,13 +78,14 @@ Given directly by the business for the website, in addition to the public pages 
 
 | Item | Value | How the site uses it |
 |---|---|---|
+| Business and WhatsApp number | 072 484 0506, the official business number, also on WhatsApp. The owner asked for it to be the only number on the site, so 072 484 0509 and 070 153 9807 (from the Instagram bio, captions and old badge, which are not updated yet) are not shown | Header, footer, contact page, order forms (all WhatsApp links go to wa.me/94724840506) |
 | Logo | The official logo: chef's hat and cake slice, "Keiki Corner" script, "Cake delights with taste of heaven", "Since 1996" | Used as supplied (original in `docs/brand/`); only the margin is trimmed and the plain background made transparent |
 | Address | No. 37, Weerasinghe Mawatha, Waragoda, Kelaniya | Contact page, footer, home page, structured data |
 | Map | [Google Maps listing](https://maps.app.goo.gl/iUTpH5LxBoyArnfUA) ("Keiki Corner, 37, Weerasinghe Mawatha, Waragoda Rd, Kelaniya 11300"; the postcode 11300 comes from this listing) | Embedded map and "Open in Google Maps" link on the Contact page |
 | Opening hours | 9.00 a.m. – 6.00 p.m. (days not given) | Shown as times only |
 | Prices, sizes and flavours | Customisable | Prices stay "Price on request"; the page explains that the price follows the size, flavour and design |
 | Pickup and delivery | Mainly pickup; delivery to some nearby places by request | Order forms ask "Pickup or delivery"; delivery asks for the area and is confirmed on WhatsApp |
-| Cakes | Chocolate cake, butter cake, ribbon cake, wedding cake, wedding structures, bento cakes, brownies "and any kind of cakes" | Chocolate, butter and ribbon cake are the flavour choices in the forms; wedding cakes, wedding structures and bento cakes are added to "Also made to order" |
+| Cakes | Chocolate cake, butter cake, ribbon cake, wedding cake, wedding structures, bento cakes, brownies "and any kind of cakes" | These, plus cupcakes (from the Instagram posts), are the eight shop items, each with its own page and order form. Chocolate, butter and ribbon cake are also the flavour choices in the forms |
 | Ordering area | "around Colombo" (given in answer to "how far ahead to order") | Read as the area served, which matches the areas on Facebook. Advance notice is still open (see below) |
 
 ---
@@ -74,14 +94,14 @@ Given directly by the business for the website, in addition to the public pages 
 
 These are shown on the site only where marked, or are held as `null` in the data files.
 
-1. **Whether 070 153 9807 is also on WhatsApp.** The site uses 072 484 0509, which the badge shows with a WhatsApp icon. Change `whatsappNumber` in `src/data/business.js` if needed.
+1. **Instagram is not updated yet.** Its bio, captions and the old round badge (also seen on some cake photos) still show 072 484 0509 and 070 153 9807. The owner confirmed 072 484 0506 is correct; the site shows only that number. Update the Instagram bio to match when possible.
 2. **How far ahead to order.** The answer given was "around Colombo", which reads as the area rather than a number of days. `ordering.noticeDays` stays `null`; the site asks customers to message early with their date. Set a number to show it.
 3. **Which days the 9.00 a.m. – 6.00 p.m. hours apply to.** Set `hours.days` (for example 'Monday to Saturday') in `src/data/business.js` to show them, and add `hours.dayOfWeek` (for example `['Monday', 'Tuesday', …]`) to publish them in Google search results.
 4. **Which places delivery covers.** Delivery is "to some nearby places by request", so the site asks for the customer's area and confirms on WhatsApp. No delivery list or fee is shown.
 5. **History before the social accounts.** "Since 1996" is verified (brand badge), but nothing else about the early years is published, so the Our Story page does not invent a founder story. When the business writes one, add it to `story.founder` in `src/data/site-copy.js`.
 6. **Prices and standard sizes.** Customisable, so none are listed. If the business wants starting prices or standard sizes shown, add them to `price` and `availableSizes` in `src/data/products.js`.
 7. **Testimonials.** None found (0 Facebook reviews, a handful of Instagram comments with no review text visible logged out). The testimonials section is hidden while `src/data/testimonials.js` is empty.
-8. **Photos of wedding cakes, wedding structures and bento cakes.** These are confirmed products but there are no photos yet, so they are listed as text under "Also made to order", not as shop items. Add photos to give them shop pages.
+8. **Details and photos of wedding cakes, wedding structures and bento cakes.** These have shop pages, but no caption describes them yet, so their pages only say they are made to order. Add a description in `src/data/products.js`, and clean photos to the gallery, when the business has them.
 9. **Promotions / seasonal offers.** None found. The announcement bar shows ordering information only.
 
 ---

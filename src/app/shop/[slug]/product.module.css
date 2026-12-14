@@ -105,21 +105,102 @@
   text-underline-offset: 3px;
 }
 
-.source {
-  margin-top: var(--space-5);
-  font-size: var(--fs-small);
-}
-
-.source a {
-  display: inline-flex;
+.artFrame {
+  position: relative;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 0.45rem;
-  color: var(--text-muted);
-  transition: color var(--dur-fast);
+  justify-content: flex-end;
+  margin: 0;
+  aspect-ratio: 1;
+  padding: 6% 8% 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--ivory-200);
+  overflow: hidden;
 }
 
-.source a:hover {
-  color: var(--choc-600);
+.artFrame::before {
+  content: '';
+  position: absolute;
+  inset: 12% 16% -20%;
+  border-radius: 999px 999px 0 0;
+  background: var(--cream-50);
+}
+
+.artFrame[data-tone='wedding'] {
+  background: #f9e7e3;
+}
+
+.artFrame[data-tone='small'] {
+  background: var(--beige-300);
+}
+
+.art {
+  position: relative;
+  width: min(100%, 460px);
+  height: auto;
+}
+
+.artNote {
+  position: relative;
+  margin-top: 0.75rem;
+  text-align: center;
+  font-size: var(--fs-tiny);
+  color: var(--text-muted);
+}
+
+.pastOrders {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: var(--space-4);
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  color: var(--cocoa-800);
+  transition: border-color var(--dur-fast), background var(--dur-fast);
+}
+
+.pastOrders:hover {
+  border-color: var(--beige-500);
+  background: var(--bg-alt);
+}
+
+.pastOrders > span {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.pastLabel {
+  font-size: var(--fs-tiny);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.pastText {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  line-height: 1.25;
+}
+
+.pastOrders svg {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.pastOrders:hover svg {
+  transform: translateX(3px);
+}
+
+.pastNone {
+  margin-top: var(--space-4);
+  font-size: var(--fs-small);
+  color: var(--text-muted);
 }
 
 .order {

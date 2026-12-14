@@ -5,6 +5,7 @@ import { WhatsAppIcon } from '@/components/icons/BrandIcons';
 import { buildCustomMessage, whatsappLink } from '@/lib/whatsapp';
 import {
   CollectionField,
+  FLAVOUR_NOT_SURE,
   FLAVOUR_OTHER,
   cakeFlavourOptions,
   Field,
@@ -29,8 +30,7 @@ const ITEMS = [
   'Brownies',
   'Something else',
 ];
-const NOT_SURE = 'Not sure yet';
-const FLAVOURS = [NOT_SURE, ...cakeFlavourOptions()];
+const FLAVOURS = cakeFlavourOptions();
 
 /** Custom cake request: writes a WhatsApp message and opens WhatsApp. */
 export default function CustomOrderForm() {
@@ -40,7 +40,7 @@ export default function CustomOrderForm() {
     occasion: '',
     date: '',
     size: '',
-    flavour: NOT_SURE,
+    flavour: FLAVOUR_NOT_SURE,
     theme: '',
     cakeMessage: '',
     instructions: '',
@@ -66,7 +66,7 @@ export default function CustomOrderForm() {
         ...values,
         item: values.item === 'Something else' ? values.other.trim() || 'Something else (see details)' : values.item,
         flavour:
-          values.flavour === NOT_SURE
+          values.flavour === FLAVOUR_NOT_SURE
             ? ''
             : values.flavour === FLAVOUR_OTHER
               ? 'Something else (see details)'

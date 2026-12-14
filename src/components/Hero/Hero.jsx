@@ -1,16 +1,15 @@
 'use client';
 
 import { useRef } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { WhatsAppIcon } from '@/components/icons/BrandIcons';
 import SinceStamp from '@/components/SinceStamp/SinceStamp';
+import CakeArt from '@/components/CakeArt/CakeArt';
 import business from '@/data/business';
 import copy from '@/data/site-copy';
 import { getProduct } from '@/data/products';
-import { photo } from '@/data/photos';
 import { whatsappLink, generalEnquiry } from '@/lib/whatsapp';
 import styles from './Hero.module.css';
 
@@ -23,8 +22,7 @@ export default function Hero() {
   const archY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 40]);
 
   const featured = getProduct(copy.hero.productSlug);
-  const main = featured.images[0];
-  const side = photo(copy.hero.sidePhoto);
+  const side = getProduct(copy.hero.sideSlug);
 
   return (
     <section ref={ref} className={styles.hero} aria-labelledby="hero-title">
@@ -80,20 +78,10 @@ export default function Hero() {
           <motion.div className={styles.archWrap} style={{ y: archY }}>
             <span className={styles.archOutline} aria-hidden="true" />
             <div className={styles.arch}>
-              <Image
-                src={main.src}
-                alt={main.alt}
-                fill
-                sizes="(min-width: 1000px) 38vw, 88vw"
-                loading="eager"
-                fetchPriority="high"
-                placeholder="blur"
-                blurDataURL={main.blurDataURL}
-                className={styles.archImg}
-              />
+              <CakeArt type={featured.art} className={styles.archArt} />
             </div>
             <Link href={`/shop/${featured.slug}`} className={styles.chip}>
-              <span className={styles.chipLabel}>Shown</span>
+              <span className={styles.chipLabel}>Order</span>
               <span className={styles.chipName}>{featured.name}</span>
               <ArrowUpRight size={18} aria-hidden="true" />
             </Link>
@@ -103,17 +91,9 @@ export default function Hero() {
             <SinceStamp />
           </motion.div>
 
-          <motion.figure className={styles.side} style={{ y: smallY }}>
-            <Image
-              src={side.src}
-              alt={side.alt}
-              fill
-              sizes="(min-width: 1000px) 16vw, 36vw"
-              placeholder="blur"
-              blurDataURL={side.blurDataURL}
-              className={styles.sideImg}
-            />
-          </motion.figure>
+          <motion.div className={styles.side} style={{ y: smallY }} aria-hidden="true">
+            <CakeArt type={side.art} className={styles.sideArt} />
+          </motion.div>
         </div>
       </div>
     </section>

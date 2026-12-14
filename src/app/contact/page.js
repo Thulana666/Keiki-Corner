@@ -11,7 +11,7 @@ import styles from './contact.module.css';
 export const metadata = pageMetadata({
   title: 'Contact',
   description:
-    'Order or ask about a cake from Keiki Corner, No. 37 Weerasinghe Mawatha, Waragoda, Kelaniya. WhatsApp or call 072 484 0509, call 070 153 9807. Open 9.00 a.m. – 6.00 p.m.',
+    'Order or ask about a cake from Keiki Corner, No. 37 Weerasinghe Mawatha, Waragoda, Kelaniya. WhatsApp or call 072 484 0506. Open 9.00 a.m. – 6.00 p.m.',
   path: '/contact',
 });
 

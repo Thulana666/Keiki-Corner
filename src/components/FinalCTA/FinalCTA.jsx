@@ -1,15 +1,12 @@
-import Image from 'next/image';
 import { Phone } from 'lucide-react';
+import CakeArt from '@/components/CakeArt/CakeArt';
 import { WhatsAppIcon } from '@/components/icons/BrandIcons';
 import business from '@/data/business';
 import copy from '@/data/site-copy';
-import { photo } from '@/data/photos';
 import { whatsappLink, generalEnquiry } from '@/lib/whatsapp';
 import styles from './FinalCTA.module.css';
 
 export default function FinalCTA() {
-  const img = photo('chocolate-drip-cupcakes-1');
-
   return (
     <section className={styles.section} aria-labelledby="cta-title">
       <div className={`container ${styles.grid}`}>
@@ -56,8 +53,8 @@ export default function FinalCTA() {
           )}
         </div>
 
-        <div className={`${styles.visual} reveal`}>
-          <Image src={img.src} alt={img.alt} fill sizes="(min-width: 1000px) 38vw, 92vw" className={styles.img} />
+        <div className={`${styles.visual} reveal`} aria-hidden="true">
+          <CakeArt type="brownies" className={styles.art} />
         </div>
       </div>
     </section>

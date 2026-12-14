@@ -1,13 +1,12 @@
-﻿import Image from 'next/image';
+import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
+import CakeArt from '@/components/CakeArt/CakeArt';
 import business from '@/data/business';
 import copy from '@/data/site-copy';
-import { photo } from '@/data/photos';
 import { whatsappLink } from '@/lib/whatsapp';
 import styles from './WhyChooseUs.module.css';
 
 export default function WhyChooseUs() {
-  const img = photo('rainbow-fondant-2');
   const askText = [
     'Hello Keiki Corner!',
     `I'd like to ask about: `,
@@ -19,9 +18,12 @@ export default function WhyChooseUs() {
         <div className={styles.visual}>
           <figure className={`${styles.figure} reveal`}>
             <div className={styles.frame}>
-              <Image src={img.src} alt={img.alt} fill sizes="(min-width: 1000px) 34vw, 92vw" className={styles.img} />
+              <CakeArt type="wedding-cake-structure" className={styles.art} />
             </div>
-            <figcaption className={styles.caption}>A handmade fondant figure, shaped for a second birthday.</figcaption>
+            <figcaption className={styles.caption}>
+              Wedding cakes and wedding cake structures are made to order too.{' '}
+              <Link href="/shop#wedding">See wedding cakes</Link>
+            </figcaption>
           </figure>
         </div>
 

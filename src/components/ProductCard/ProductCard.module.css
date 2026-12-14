@@ -1,50 +1,47 @@
-﻿.card {
+.card {
   position: relative;
   display: flex;
   flex-direction: column;
   gap: 1.1rem;
 }
 
-.media {
-  position: relative;
-  display: block;
-}
-
 .frame {
   position: relative;
-  aspect-ratio: 4 / 5;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 5 / 4;
   border-radius: var(--radius-sm);
-  background: var(--beige-300);
-}
-
-.card[data-size='large'] .frame {
-  aspect-ratio: 5 / 6;
-}
-
-.frame {
+  background: var(--ivory-200);
   overflow: hidden;
 }
 
-.img {
-  object-fit: cover;
-  transition: transform 900ms var(--ease-out);
-}
-
-.card:hover .img,
-.card:focus-within .img {
-  transform: scale(1.045);
-}
-
-.count {
+/* A soft arch behind each drawing, tinted by group */
+.frame::before {
+  content: '';
   position: absolute;
-  right: 0.75rem;
-  bottom: 0.75rem;
-  padding: 0.2rem 0.55rem;
-  border-radius: var(--radius-pill);
-  background: rgba(36, 18, 10, 0.55);
-  color: var(--cream-100);
-  font-size: 0.72rem;
-  letter-spacing: 0.06em;
+  inset: 14% 18% -30%;
+  border-radius: 999px 999px 0 0;
+  background: var(--cream-50);
+}
+
+.frame[data-tone='wedding'] {
+  background: #f9e7e3;
+}
+
+.frame[data-tone='small'] {
+  background: var(--beige-300);
+}
+
+.art {
+  position: relative;
+  width: min(82%, 300px);
+  height: auto;
+  transition: transform 700ms var(--ease-out);
+}
+
+.card:hover .art,
+.card:focus-within .art {
+  transform: translateY(-4px) rotate(-1.5deg);
 }
 
 .body {
@@ -77,10 +74,6 @@
   font-size: var(--fs-h4);
   line-height: 1.15;
   color: var(--choc-600);
-}
-
-.card[data-size='large'] .name {
-  font-size: var(--fs-h3);
 }
 
 .name a {
@@ -156,15 +149,4 @@
 .card :global(.link) {
   position: relative;
   z-index: 1;
-}
-
-/* Compact cards on small phones in two-column grids */
-.card[data-size='compact'] .desc {
-  display: none;
-}
-
-.card[data-size='compact'] .actions {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.6rem;
 }

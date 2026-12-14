@@ -113,9 +113,10 @@ export function Stepper({ id, value, onChange, min = 1, max = 99, describedBy, i
   );
 }
 
-/** Flavour choices for cakes: the bakery's cake types, then "something else". */
+/** Flavour choices for cakes: "not sure yet", the bakery's cake types, then "something else". */
+export const FLAVOUR_NOT_SURE = 'Not sure yet';
 export const FLAVOUR_OTHER = 'Something else (I’ll describe it)';
-export const cakeFlavourOptions = () => [...business.cakeTypes, FLAVOUR_OTHER];
+export const cakeFlavourOptions = () => [FLAVOUR_NOT_SURE, ...business.cakeTypes, FLAVOUR_OTHER];
 
 /**
  * Pickup or delivery. Pickup is the usual way; delivery to some nearby

@@ -1,32 +1,25 @@
-import { Suspense } from 'react';
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 import ProductCard from '@/components/ProductCard/ProductCard';
 import PageHeader from '@/components/PageHeader/PageHeader';
-import ShopBrowser from '@/components/ShopBrowser/ShopBrowser';
 import AlsoMadeToOrder from '@/components/AlsoMadeToOrder/AlsoMadeToOrder';
 import JsonLd from '@/components/JsonLd/JsonLd';
-import products from '@/data/products';
+import products, { productsInGroup } from '@/data/products';
+import categories from '@/data/categories';
 import { pageMetadata, breadcrumbJsonLd, absoluteUrl } from '@/lib/seo';
 import styles from './shop.module.css';
 
 export const metadata = pageMetadata({
   title: 'Shop Cakes',
   description:
-    'Birthday, anniversary, fondant and chocolate cakes, rose cupcakes and brownie treat boxes, all made to order by Keiki Corner in Kelaniya. Order on WhatsApp.',
+    'Chocolate, butter and ribbon cakes, wedding cakes and wedding cake structures, bento cakes, cupcakes and brownies, all made to order by Keiki Corner in Kelaniya. Order on WhatsApp.',
   path: '/shop',
 });
 
-/** Shown in the first HTML (and to search engines) before the filters load. */
-function ShopFallback() {
-  return (
-    <ul role="list" className={styles.fallback}>
-      {products.map((product, i) => (
-        <li key={product.slug}>
-          <ProductCard product={product} headingLevel={2} eager={i < 3} />
-        </li>
-      ))}
-    </ul>
-  );
-}
+const crumbs = [
+  { name: 'Home', path: '/' },
+  { name: 'Shop cakes', path: '/shop' },
+];
 
 const itemListJsonLd = {
   '@context': 'https://schema.org',
@@ -45,29 +38,45 @@ export default function ShopPage() {
       <PageHeader
         kicker="Every cake made to order"
         title="Shop cakes"
-        lead="Cakes, cupcakes and treat boxes we have made for real celebrations. Order a design as it is, or choose your own size, flavour, colours, name and number. We confirm the price on WhatsApp."
-        breadcrumbs={[
-          { name: 'Home', path: '/' },
-          { name: 'Shop cakes', path: '/shop' },
-        ]}
-      />
-      <section className={styles.section} aria-label="Cakes">
+        lead="Pick a cake type to see what goes into it and send your order on WhatsApp. The size, flavour and design are made your way, and we confirm the price with you."
+        breadcrumbs={crumbs}
+      >
+        <Link href="/gallery" className="link">
+          See photos of past orders
+          <ArrowRight aria-hidden="true" />
+        </Link>
+      </PageHeader>
+
+      <div className={styles.section}>
         <div className="container">
-          <Suspense fallback={<ShopFallback />}>
-            <ShopBrowser products={products} />
-          </Suspense>
+          {categories.map((group) => {
+            const items = productsInGroup(group.id);
+            if (!items.length) return null;
+            return (
+              <section key={group.id} id={group.id} className={styles.group} aria-labelledby={`group-${group.id}`}>
+                <header className={styles.groupHead}>
+                  <h2 id={`group-${group.id}`} className={styles.groupTitle}>
+                    {group.name}
+                  </h2>
+                  <p className={styles.groupBlurb}>{group.blurb}</p>
+                </header>
+                <ul role="list" className={styles.grid}>
+                  {items.map((product) => (
+                    <li key={product.slug}>
+                      <ProductCard product={product} headingLevel={3} />
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            );
+          })}
           <div className={styles.also}>
             <AlsoMadeToOrder />
           </div>
         </div>
-      </section>
+      </div>
       <JsonLd data={itemListJsonLd} />
-      <JsonLd
-        data={breadcrumbJsonLd([
-          { name: 'Home', path: '/' },
-          { name: 'Shop cakes', path: '/shop' },
-        ])}
-      />
+      <JsonLd data={breadcrumbJsonLd(crumbs)} />
     </>
   );
 }

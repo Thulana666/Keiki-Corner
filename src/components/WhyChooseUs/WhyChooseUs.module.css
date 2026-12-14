@@ -1,4 +1,4 @@
-﻿.grid {
+.grid {
   display: grid;
   gap: var(--space-7);
 }
@@ -13,13 +13,20 @@
 
 .frame {
   position: relative;
+  display: grid;
+  place-items: end center;
   aspect-ratio: 4 / 5;
+  padding: 0 8% 10%;
   overflow: hidden;
   border-radius: var(--arch);
+  background:
+    radial-gradient(70% 45% at 50% 40%, var(--cream-50), transparent 75%),
+    #f9e7e3;
 }
 
-.img {
-  object-fit: cover;
+.art {
+  width: 100%;
+  height: auto;
 }
 
 .caption {
@@ -28,6 +35,12 @@
   font-style: italic;
   font-size: 1.05rem;
   color: var(--text-muted);
+}
+
+.caption a {
+  color: var(--choc-600);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .title {

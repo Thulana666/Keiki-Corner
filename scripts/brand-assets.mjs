@@ -16,7 +16,7 @@
  * Writes:
  *   public/images/keiki-corner-logo.png   (website logo; update business.js if its size changes)
  *   src/app/icon.png, src/app/apple-icon.png
- *   public/images/og-keiki-corner.jpg     (social share image)
+ *   public/images/og-keiki-corner.jpg     (social share image: logo only, no photos)
  */
 import sharp from 'sharp';
 import path from 'node:path';
@@ -116,18 +116,25 @@ await sharp(logo.data)
   .png()
   .toFile(path.join(root, 'src', 'app', 'apple-icon.png'));
 
-// Share image (1200x630): a cake photo on the left, the logo on cream on the right.
-const photo = await sharp(path.join(root, 'public', 'images', 'cakes', 'anniversary-flowers-2.webp'))
-  .resize(640, 630, { fit: 'cover', position: 'centre' })
-  .toBuffer();
+// Share image (1200x630): the logo on cream above a scalloped chocolate edge.
+// No photos: real photos of past orders are kept to the Gallery page.
 const shareLogo = await sharp(logo.data)
-  .resize(480, 470, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
+  .resize(600, 500, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
   .toBuffer();
+const shareMeta = await sharp(shareLogo).metadata();
+const scallops = Array.from({ length: 47 }, (_, i) => `<circle cx="${i * 26 + 13}" cy="566" r="13"/>`).join('');
+const pearls = Array.from({ length: 23 }, (_, i) => `<circle cx="${i * 52 + 39}" cy="596" r="4"/>`).join('');
+const edge = Buffer.from(
+  `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
+    <g fill="#482416"><rect x="0" y="566" width="1200" height="64"/>${scallops}</g>
+    <g fill="#E9878B">${pearls}</g>
+  </svg>`,
+);
 await sharp({ create: { width: 1200, height: 630, channels: 3, background: CREAM } })
   .composite([
-    { input: photo, left: 0, top: 0 },
-    { input: shareLogo, left: 680, top: 80 },
+    { input: shareLogo, left: Math.round((1200 - shareMeta.width) / 2), top: Math.round((560 - shareMeta.height) / 2) },
+    { input: edge, left: 0, top: 0 },
   ])
-  .jpeg({ quality: 86 })
+  .jpeg({ quality: 88 })
   .toFile(path.join(root, 'public', 'images', 'og-keiki-corner.jpg'));
 console.log('icons and share image written');

@@ -1,15 +1,14 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import PageHeader from '@/components/PageHeader/PageHeader';
 import SinceStamp from '@/components/SinceStamp/SinceStamp';
+import CakeArt from '@/components/CakeArt/CakeArt';
 import AlsoMadeToOrder from '@/components/AlsoMadeToOrder/AlsoMadeToOrder';
 import FinalCTA from '@/components/FinalCTA/FinalCTA';
 import JsonLd from '@/components/JsonLd/JsonLd';
 import business from '@/data/business';
 import categories from '@/data/categories';
-import { productsInCategory } from '@/data/products';
-import { photo } from '@/data/photos';
+import { productsInGroup } from '@/data/products';
 import copy from '@/data/site-copy';
 import { pageMetadata, breadcrumbJsonLd } from '@/lib/seo';
 import styles from './story.module.css';
@@ -27,7 +26,6 @@ const crumbs = [
 ];
 
 export default function OurStoryPage() {
-  const portrait = photo('teddy-fondant-2');
   const { founder, process } = copy.story;
 
   return (
@@ -61,16 +59,8 @@ export default function OurStoryPage() {
       <section className={`section ${styles.words}`} aria-labelledby="words-title">
         <div className={`container ${styles.wordsGrid}`}>
           <figure className={`${styles.portrait} reveal`}>
-            <div className={styles.portraitFrame}>
-              <Image
-                src={portrait.src}
-                alt={portrait.alt}
-                fill
-                sizes="(min-width: 900px) 40vw, 92vw"
-                placeholder="blur"
-                blurDataURL={portrait.blurDataURL}
-                className={styles.cover}
-              />
+            <div className={styles.portraitFrame} aria-hidden="true">
+              <CakeArt type="chocolate-cake" className={styles.portraitArt} />
             </div>
             <div className={styles.stamp}>
               <SinceStamp tone="cream" />
@@ -116,27 +106,16 @@ export default function OurStoryPage() {
             </h2>
           </div>
           <ol role="list" className={styles.steps}>
-            {process.map((step, i) => {
-              const img = photo(step.photo);
-              return (
-                <li key={step.title} className={`${styles.step} reveal`} style={{ '--reveal-delay': `${i * 110}ms` }}>
-                  <div className={styles.stepFrame}>
-                    <Image
-                      src={img.src}
-                      alt={img.alt}
-                      fill
-                      sizes="(min-width: 900px) 30vw, 92vw"
-                      placeholder="blur"
-                      blurDataURL={img.blurDataURL}
-                      className={styles.cover}
-                    />
-                  </div>
-                  <p className={styles.stepNo}>{String(i + 1).padStart(2, '0')}</p>
-                  <h3 className={styles.stepTitle}>{step.title}</h3>
-                  <p className={styles.stepText}>{step.text}</p>
-                </li>
-              );
-            })}
+            {process.map((step, i) => (
+              <li key={step.title} className={`${styles.step} reveal`} style={{ '--reveal-delay': `${i * 110}ms` }}>
+                <div className={styles.stepFrame} aria-hidden="true">
+                  <CakeArt type={step.art} className={styles.stepArt} />
+                </div>
+                <p className={styles.stepNo}>{String(i + 1).padStart(2, '0')}</p>
+                <h3 className={styles.stepTitle}>{step.title}</h3>
+                <p className={styles.stepText}>{step.text}</p>
+              </li>
+            ))}
           </ol>
         </div>
       </section>
@@ -155,11 +134,13 @@ export default function OurStoryPage() {
           <ul role="list" className={styles.cats}>
             {categories.map((c) => (
               <li key={c.id}>
-                <Link href={`/shop?category=${c.id}`} className={styles.cat}>
+                <Link href={`/shop#${c.id}`} className={styles.cat}>
                   <span className={styles.catName}>{c.name}</span>
                   <span className={styles.catBlurb}>{c.blurb}</span>
                   <span className={styles.catCount}>
-                    {productsInCategory(c.id).length} {productsInCategory(c.id).length === 1 ? 'design' : 'designs'}
+                    {productsInGroup(c.id)
+                      .map((p) => p.name)
+                      .join(' · ')}
                     <ArrowRight aria-hidden="true" />
                   </span>
                 </Link>

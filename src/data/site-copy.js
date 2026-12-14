@@ -12,19 +12,9 @@ const copy = {
     titleLines: ['Every celebration', 'deserves', 'something sweet.'],
     // PROPOSED
     lead: 'Thoughtfully crafted cakes, made to make your special moments even sweeter.',
-    productSlug: 'golden-flower-anniversary-cake',
-    sidePhoto: 'rose-cupcakes-3',
-  },
-
-  home: {
-    // Product slugs for the "Cakes our customers have ordered" grid. The first is shown large.
-    featured: [
-      'make-up-bag-fondant-cake',
-      'pink-sugar-pearl-birthday-cake',
-      'brownies-treat-box',
-      'rose-cupcakes',
-      'rainbow-fondant-birthday-cake',
-    ],
+    // Cake types drawn in the hero arch and the small circle beside it.
+    productSlug: 'chocolate-cake',
+    sideSlug: 'cupcakes',
   },
 
   intro: {
@@ -61,64 +51,61 @@ const copy = {
     // The "In Dulhari's words" section on /our-story stays hidden while this is null.
     founder: null,
     // How a cake is made, taken from the wording of the Instagram captions.
+    // `art` is a drawing from src/components/CakeArt.
     process: [
       {
         title: 'Baked fresh',
         text: 'Ribbon cake, butter cake or chocolate cake, freshly baked for the order.',
-        photo: 'chocolate-celebration-1',
+        art: 'butter-cake',
       },
       {
         title: 'Filled and covered',
         text: 'Sandwiched with butter or chocolate icing, then covered in butter icing or smooth fondant.',
-        photo: 'sugar-pearl-birthday-1',
+        art: 'ribbon-cake',
       },
       {
         title: 'Decorated by hand',
         text: 'Teddies, rainbows, handbags and flowers are shaped by hand, then finished with sugar pearls, drips or fresh flowers.',
-        photo: 'teddy-fondant-3',
+        art: 'cupcakes',
       },
     ],
   },
 
   custom: {
-    // Examples of what customers have had made their way. Each links to its product.
+    // Past orders customers had made their way. `gallery` opens the Gallery
+    // filtered to that cake type; `shop` links to a shop page instead.
     examples: [
       {
         title: 'Names and numbers',
         text: 'A gold name plaque, a “21” or a “50”: written, printed or shaped for the person.',
-        photo: 'teddy-fondant-1',
-        product: 'pastel-rainbow-teddy-cake',
+        gallery: 'ribbon-cake',
       },
       {
         title: 'A theme they love',
         text: 'A make-up bag, palette and lipstick, all in edible fondant, for a 19th birthday.',
-        photo: 'fondant-butter-cake-1',
-        product: 'make-up-bag-fondant-cake',
+        gallery: 'butter-cake',
       },
       {
         title: 'Their colours',
         text: 'Rainbow arches, pastel butterflies or a single colour, matched to the party.',
-        photo: 'rainbow-fondant-1',
-        product: 'rainbow-fondant-birthday-cake',
+        gallery: 'ribbon-cake',
       },
       {
         title: 'Printed pictures',
-        text: 'A printed picture band around the tier for a gaming-themed 13th birthday.',
-        photo: 'photo-print-cake-3',
-        product: 'two-tier-photo-print-cake',
+        text: 'Butter cake topped with butter icing and decorated with printed images, like a gaming theme for a 13th birthday.',
+        shop: 'butter-cake',
       },
       {
         title: 'Cupcakes to match',
         text: 'A drip cake with fresh flowers and a ring of matching cupcakes.',
-        photo: 'chocolate-drip-cupcakes-1',
-        product: 'chocolate-drip-cake-with-cupcakes',
+        gallery: 'cupcakes',
       },
     ],
     // Only answers the business has published. Unknowns point to WhatsApp.
     faqs: [
       {
         q: 'How do I order?',
-        a: 'Send us a message on WhatsApp, call 072 484 0509 or 070 153 9807, or send a DM on Instagram. The form on this page writes the WhatsApp message for you.',
+        a: 'Send us a message on WhatsApp, call 072 484 0506, or send a DM on Instagram. The form on this page writes the WhatsApp message for you.',
       },
       {
         q: 'What cakes do you make?',

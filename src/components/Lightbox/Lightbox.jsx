@@ -6,6 +6,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { getProduct } from '@/data/products';
 import styles from './Lightbox.module.css';
 
 /**
@@ -24,6 +25,7 @@ export default function Lightbox({ items, index, onClose, onChange }) {
   const dialogRef = useRef(null);
   const openerRef = useRef(null);
   const item = open ? items[index] : null;
+  const orderType = item?.types?.length ? getProduct(item.types[0]) : null;
 
   const go = useCallback(
     (step) => {
@@ -142,9 +144,9 @@ export default function Lightbox({ items, index, onClose, onChange }) {
           <div className={styles.caption}>
             <p className={styles.title}>{item.title}</p>
             <p className={styles.alt}>{item.alt}</p>
-            {item.product && (
-              <Link href={`/shop/${item.product}`} className={styles.productLink} onClick={onClose}>
-                View this cake
+            {orderType && (
+              <Link href={`/shop/${orderType.slug}`} className={styles.productLink} onClick={onClose}>
+                Order {orderType.name.toLowerCase()}
                 <ArrowRight size={16} aria-hidden="true" />
               </Link>
             )}

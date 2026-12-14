@@ -1,51 +1,23 @@
 ﻿/**
- * Shop categories. Only categories with real, photographed products
- * from the Keiki Corner Instagram/Facebook pages are listed.
- * `cover` is a photo id from src/data/photos.js.
+ * Groups for the shop page. Every cake type in src/data/products.js
+ * belongs to one group.
  */
 
 const categories = [
   {
-    id: 'birthday',
-    name: 'Birthday Cakes',
-    short: 'Birthday',
-    blurb: 'Butter-iced, fondant-covered and photo-printed cakes for first birthdays, sweet seventeens and twenty-firsts.',
-    cover: 'teddy-fondant-1',
+    id: 'cakes',
+    name: 'Cakes',
+    blurb: 'Chocolate, butter and ribbon cake, freshly baked and decorated to your theme.',
   },
   {
-    id: 'fondant',
-    name: 'Fondant & Topper Cakes',
-    short: 'Fondant',
-    blurb: 'Smooth fondant finishes with handmade edible toppers: teddies, rainbows and bows.',
-    cover: 'rainbow-fondant-1',
+    id: 'wedding',
+    name: 'Wedding',
+    blurb: 'Wedding cakes and wedding cake structures, planned with you for the day.',
   },
   {
-    id: 'chocolate',
-    name: 'Chocolate Cakes',
-    short: 'Chocolate',
-    blurb: 'Chocolate cake with chocolate icing, finished with butter icing or a chocolate drip.',
-    cover: 'chocolate-drip-cupcakes-1',
-  },
-  {
-    id: 'anniversary',
-    name: 'Anniversary Cakes',
-    short: 'Anniversary',
-    blurb: 'Butter-iced cakes decorated with edible handmade flowers, for milestone years.',
-    cover: 'anniversary-flowers-2',
-  },
-  {
-    id: 'cupcakes',
-    name: 'Cupcakes',
-    short: 'Cupcakes',
-    blurb: 'Cupcakes topped with butter icing and edible roses, on their own or alongside a cake.',
-    cover: 'rose-cupcakes-3',
-  },
-  {
-    id: 'treats',
-    name: 'Brownies & Treat Boxes',
-    short: 'Treat boxes',
-    blurb: 'Chocolate brownie boxes made for gifting.',
-    cover: 'brownie-box-1',
+    id: 'small',
+    name: 'Small cakes and treats',
+    blurb: 'Bento cakes, cupcakes and brownie boxes.',
   },
 ];
 

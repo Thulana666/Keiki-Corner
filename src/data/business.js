@@ -32,14 +32,13 @@ const business = {
   },
 
   contact: {
-    // Both numbers appear in every Instagram caption next to "Dm/ Call/ Whatsapp to order".
-    phones: [
-      { display: '072 484 0509', tel: '+94724840509' },
-      { display: '070 153 9807', tel: '+94701539807' },
-    ],
+    // The official business and WhatsApp number, confirmed by the owner
+    // (December 2026). It is the only number shown on the site; the older
+    // numbers on Instagram are not used.
+    phones: [{ display: '072 484 0506', tel: '+94724840506' }],
     // International format, digits only, for wa.me links.
-    whatsappNumber: '94724840509',
-    whatsappDisplay: '072 484 0509',
+    whatsappNumber: '94724840506',
+    whatsappDisplay: '072 484 0506',
     email: 'dulhari.weerasinghe@gmail.com',
   },
 
@@ -89,13 +88,10 @@ const business = {
   // These cake types are offered as flavour choices in the order forms.
   cakeTypes: ['Chocolate cake', 'Butter cake', 'Ribbon cake'],
 
-  // Made to order but not photographed on the site yet. From the Instagram
+  // Made to order but without a shop page of their own. From the Instagram
   // bio and the owner (December 2026), who adds: "and any kind of cakes".
   alsoMadeToOrder: [
-    'Wedding cakes',
-    'Wedding cake structures',
     'Wedding cake pieces',
-    'Bento cakes',
     'Eggless cakes',
     'Red velvet cakes',
     'Cheesecakes',
@@ -106,7 +102,7 @@ const business = {
 
   // Announcement bar messages. Only verified information; no invented offers.
   announcements: [
-    'Order by WhatsApp or call 072 484 0509 / 070 153 9807',
+    'Order by WhatsApp or call 072 484 0506',
     'Open 9.00 a.m. – 6.00 p.m. · Pickup from Waragoda, Kelaniya',
     'Every cake is made to order: your size, your flavour, your design.',
   ],

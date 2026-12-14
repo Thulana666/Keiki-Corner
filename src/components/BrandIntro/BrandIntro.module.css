@@ -33,29 +33,41 @@
 
 .tall {
   position: relative;
+  display: grid;
+  place-items: end center;
   aspect-ratio: 3 / 4;
-  margin: 0;
   margin-left: 12%;
+  padding: 0 6% 10%;
   overflow: hidden;
-  border-radius: var(--radius-sm);
+  border-radius: 999px 999px var(--radius-sm) var(--radius-sm);
+  background:
+    radial-gradient(70% 40% at 50% 45%, var(--cream-50), transparent 75%),
+    var(--beige-300);
   box-shadow: var(--shadow-md);
+}
+
+.art {
+  width: 100%;
+  height: auto;
 }
 
 .small {
   position: absolute;
   right: 0;
   bottom: 0;
+  display: grid;
+  place-items: center;
   width: 46%;
   aspect-ratio: 1;
-  margin: 0;
-  overflow: hidden;
   border: 7px solid var(--bg-alt);
   border-radius: 50%;
+  background: #f9e7e3;
   box-shadow: var(--shadow-md);
 }
 
-.img {
-  object-fit: cover;
+.smallArt {
+  width: 84%;
+  height: auto;
 }
 
 .copy {

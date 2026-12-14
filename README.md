@@ -2,7 +2,7 @@
 
 Website for **Keiki Corner**, a home bakery in Kelaniya, Sri Lanka: *Cake delights with taste of heaven*, since 1996.
 
-Customers browse real Keiki Corner cakes and order through WhatsApp. There is no online payment: every order form writes a WhatsApp message in the bakery's format, and the bakery confirms availability and price in the chat.
+Customers pick a cake type and order through WhatsApp. There is no online payment: every order form writes a WhatsApp message in the bakery's format, and the bakery confirms availability and price in the chat.
 
 Built with Next.js 16 (App Router), React 19, JavaScript, CSS Modules, Framer Motion and Lucide icons.
 
@@ -27,11 +27,11 @@ NEXT_PUBLIC_SITE_URL=https://your-domain.lk
 
 | Path | What it is |
 |---|---|
-| `/` | Home: hero, introduction, featured cakes, categories, signature cakes, why Keiki Corner, gallery, Instagram, order steps |
-| `/shop` | All cakes with search, category filter and sort. Filters live in the URL, e.g. `/shop?category=chocolate&sort=newest` |
-| `/shop/[slug]` | One cake: photos, description, details, WhatsApp order form, related cakes |
-| `/custom-cakes` | Examples of customised cakes, a custom-cake request form, FAQ |
-| `/gallery` | Every photo, filterable, with a full-screen viewer |
+| `/` | Home: hero, introduction, the cake types, why Keiki Corner, a link to past orders, order steps |
+| `/shop` | The eight cake types in three groups: cakes, wedding, small cakes and treats |
+| `/shop/[slug]` | One cake type: drawing, description, details, a link to its past orders in the gallery, WhatsApp order form |
+| `/custom-cakes` | What customers have had made their way, a custom-cake request form, FAQ |
+| `/gallery` | Photos of past orders, filterable by cake type (e.g. `/gallery?type=ribbon-cake`), with a full-screen viewer |
 | `/our-story` | Verified facts about the bakery and how a cake is made |
 | `/contact` | WhatsApp, phones, email, Instagram, Facebook, area, and a message form |
 
@@ -44,9 +44,9 @@ Everything the business might want to edit is in `src/data/`. Each file has comm
 | File | Holds |
 |---|---|
 | `business.js` | Name, tagline, year, phone numbers, WhatsApp number, email, social links, address and map, opening hours, pickup and delivery, cake flavours offered in the order forms, advance-notice days, announcement bar messages |
-| `products.js` | The cakes. `price`, `availableSizes` and `availableFlavours` are `null` until confirmed, and the site shows "Price on request" and free-text fields |
-| `categories.js` | Shop categories and their cover photos |
-| `gallery.js` | Extra gallery photos and the home-page gallery selection |
+| `products.js` | The cake types in the shop. `price`, `availableSizes` and `availableFlavours` are `null` until confirmed, and the site shows "Price on request" and free-text fields |
+| `categories.js` | The groups the shop page is split into |
+| `gallery.js` | The past orders shown in the gallery, each with its cake types and Instagram post |
 | `testimonials.js` | Customer reviews. Empty, so the section is hidden. Add only real reviews with the customer's permission |
 | `site-copy.js` | Headlines and text: hero, introduction, reasons, order steps, Our Story, custom-cake examples and FAQ |
 | `navigation.js` | Menu links |
@@ -61,18 +61,21 @@ The official logo is kept unchanged in `docs/brand/keiki-corner-logo-original.we
 node scripts/brand-assets.mjs
 ```
 
-The script only trims the empty margin and makes the plain background around the logo transparent, so it sits on the site's cream. It never redraws, recolours or stretches the artwork. It also rebuilds the browser icons (`src/app/icon.png`, `src/app/apple-icon.png`) and the social-share image (`public/images/og-keiki-corner.jpg`).
+The script only trims the empty margin and makes the plain background around the logo transparent, so it sits on the site's cream. It never redraws, recolours or stretches the artwork. It also rebuilds the browser icons (`src/app/icon.png`, `src/app/apple-icon.png`) and the social-share image (`public/images/og-keiki-corner.jpg`, the logo on cream).
 
 To use a different logo file, run `node scripts/brand-assets.mjs path/to/logo.png`, then set `logo.width` and `logo.height` in `src/data/business.js` to the size it prints. The logo is made for light backgrounds; in the dark footer it sits on a cream card.
 
-## Adding or updating photos
+## Pictures: drawings everywhere, photos only in the gallery
 
-Photos are converted to WebP with blur placeholders by a script:
+Real photos of past orders appear **only on the Gallery page**. Every other picture on the site is a drawing in the brand colours, from `src/components/CakeArt/CakeArt.jsx` (one per cake type: `<CakeArt type="ribbon-cake" />`). Each shop item names its drawing in `art`.
 
-1. Put the original photos in a folder, named the way the script expects (see the `ALT` map at the top of `scripts/prepare-images.mjs`), and add an alt-text line for each new photo.
-2. Run `node scripts/prepare-images.mjs <folder>`.
-3. It writes `public/images/cakes/*.webp` and regenerates `src/data/photos.js`. If you change the photo used in the share image, run `node scripts/brand-assets.mjs` too.
-4. Use the photo ids in `products.js` with `photo('your-photo-id')`.
+The gallery photos came from the Keiki Corner Instagram. They carried a "Keiki Corner" script watermark and the old logo badge, which were removed before use; photos that could not be cleaned well were left out (see `docs/RESEARCH.md`). New photos should be clean originals, without a watermark or the old logo.
+
+To add a gallery photo:
+
+1. Put the photo in a folder with a descriptive filename, and add an alt-text line for it to the `ALT` map at the top of `scripts/prepare-images.mjs`.
+2. Run `node scripts/prepare-images.mjs <folder>`. It writes `public/images/gallery/*.webp` and regenerates `src/data/photos.js`.
+3. List the photo in `src/data/gallery.js` under its order, with the cake types it shows.
 
 Use only Keiki Corner's own photos.
 
@@ -89,7 +92,7 @@ src/
   data/           all business content
   lib/            WhatsApp message builders, formatting, SEO helpers
   styles/         design tokens and global styles
-public/images/    logo, cake photos, social-share image
-scripts/          photo preparation
+public/images/    logo, gallery photos, social-share image
+scripts/          logo, icon and gallery photo preparation
 docs/             research notes
 ```

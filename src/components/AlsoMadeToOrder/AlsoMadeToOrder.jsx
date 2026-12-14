@@ -11,10 +11,10 @@ const enquiry = [
 ].join('\n');
 
 /**
- * Items from the Instagram bio that have no photos yet, so they are listed
- * as text instead of being shown as shop products.
+ * Other things the business makes to order, from its Instagram bio, that
+ * do not have their own shop page.
  */
-export default function AlsoMadeToOrder({ title = 'Not in the photos, also made to order' }) {
+export default function AlsoMadeToOrder({ title = 'Also made to order' }) {
   return (
     <section className={styles.block} aria-labelledby="also-title">
       <div className={styles.head}>

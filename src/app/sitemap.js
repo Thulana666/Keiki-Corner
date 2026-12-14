@@ -19,10 +19,8 @@ export default function sitemap() {
     })),
     ...products.map((p) => ({
       url: absoluteUrl(`/shop/${p.slug}`),
-      lastModified: p.postedOn,
-      changeFrequency: 'yearly',
+      changeFrequency: 'monthly',
       priority: 0.7,
-      images: p.images.map((img) => absoluteUrl(img.src)),
     })),
   ];
 }

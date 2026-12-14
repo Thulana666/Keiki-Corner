@@ -5,6 +5,7 @@ import { WhatsAppIcon } from '@/components/icons/BrandIcons';
 import { buildOrderMessage, whatsappLink } from '@/lib/whatsapp';
 import {
   CollectionField,
+  FLAVOUR_NOT_SURE,
   FLAVOUR_OTHER,
   cakeFlavourOptions,
   Field,
@@ -59,7 +60,7 @@ export default function OrderForm({ product }) {
       : product.kind === 'cake'
         ? cakeFlavourOptions()
         : null;
-  // Start on the cake type shown in the photo (e.g. "Ribbon cake") when it is one of the choices.
+  // Start on this page's cake type (e.g. "Ribbon cake") when it is one of the choices.
   const shownCake = product.details?.find((d) => d.label === 'Cake')?.value;
   const defaultFlavour = flavours?.includes(shownCake) ? shownCake : (flavours?.[0] ?? '');
 
@@ -91,7 +92,12 @@ export default function OrderForm({ product }) {
       buildOrderMessage({
         product: product.name,
         ...values,
-        flavour: values.flavour === FLAVOUR_OTHER ? 'Something else (see instructions)' : values.flavour,
+        flavour:
+          values.flavour === FLAVOUR_NOT_SURE
+            ? ''
+            : values.flavour === FLAVOUR_OTHER
+              ? 'Something else (see instructions)'
+              : values.flavour,
         pageUrl,
       }),
     [product.name, values, pageUrl],

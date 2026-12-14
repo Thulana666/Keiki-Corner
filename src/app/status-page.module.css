@@ -27,15 +27,19 @@
 
 .frame {
   position: relative;
+  display: grid;
+  place-items: end center;
   aspect-ratio: 4 / 5;
   width: min(100%, 22rem);
+  padding: 0 6% 12%;
   border-radius: var(--arch);
   overflow: hidden;
   background: var(--ivory-200);
 }
 
-.img {
-  object-fit: cover;
+.art {
+  width: 100%;
+  height: auto;
 }
 
 @media (min-width: 800px) {

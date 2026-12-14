@@ -7,7 +7,7 @@ const DEFAULT_IMAGE = {
   url: '/images/og-keiki-corner.jpg',
   width: 1200,
   height: 630,
-  alt: 'A Keiki Corner anniversary cake beside the Keiki Corner logo',
+  alt: 'The Keiki Corner logo: Cake delights with taste of heaven, since 1996',
 };
 
 /** Page metadata with canonical URL, Open Graph and Twitter cards. */
@@ -86,13 +86,12 @@ export function bakeryJsonLd() {
 
 /** Schema.org Product. Offers are only included when a price is verified. */
 export function productJsonLd(product) {
-  const category = getCategory(product.category);
+  const category = getCategory(product.group);
   return {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: product.name,
     description: product.description,
-    image: product.images.map((i) => absoluteUrl(i.src)),
     sku: product.id,
     category: category?.name,
     brand: { '@type': 'Brand', name: business.name },

@@ -15,52 +15,64 @@
 }
 
 /* ---------- Examples ---------- */
-.examplesHead {
+.examplesGrid {
   display: grid;
-  gap: var(--space-3);
-  margin-bottom: clamp(2.5rem, 2rem + 2vw, 4rem);
+  gap: var(--space-7);
+  align-items: start;
 }
 
-.examplesHead h2 {
-  max-width: 16ch;
+.examplesArt {
+  display: grid;
+  place-items: end center;
+  aspect-ratio: 4 / 5;
+  width: min(100%, 26rem);
+  padding: 0 8% 12%;
+  border-radius: var(--arch);
+  background:
+    radial-gradient(70% 45% at 50% 40%, var(--cream-50), transparent 75%),
+    var(--beige-300);
+}
+
+.art {
+  width: 100%;
+  height: auto;
 }
 
 .examplesLead {
+  margin-top: var(--space-3);
   color: var(--text-muted);
 }
 
 .examples {
-  display: grid;
-  gap: var(--space-7) var(--space-5);
-  grid-template-columns: 1fr;
+  margin-top: var(--space-6);
+  border-top: 1px solid var(--rule);
 }
 
-.exampleLink {
+.example {
   display: grid;
-  gap: var(--space-2);
+  grid-template-columns: 3.5rem 1fr;
+  gap: 1rem;
+  padding-block: var(--space-5);
+  border-bottom: 1px solid var(--rule);
 }
 
-.exampleFrame {
-  position: relative;
-  aspect-ratio: 1;
-  border-radius: var(--radius-sm);
-  background: var(--ivory-200);
-  margin-bottom: var(--space-3);
+.exampleNo {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  line-height: 0.9;
+  color: var(--berry-400);
 }
 
 .exampleTitle {
   font-size: var(--fs-h4);
-  transition: color var(--dur-fast);
-}
-
-.exampleLink:hover .exampleTitle {
-  color: var(--berry-600);
+  color: var(--choc-600);
 }
 
 .exampleText {
+  margin-block: 0.3rem 0.6rem;
   color: var(--text-muted);
   font-size: 0.95rem;
-  max-width: 28rem;
+  max-width: 32rem;
 }
 
 /* ---------- Request ---------- */
@@ -198,29 +210,15 @@
   margin-top: var(--space-6);
 }
 
-@media (min-width: 600px) {
-  .examples {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 @media (min-width: 900px) {
-  .examplesHead {
-    grid-template-columns: 1fr auto;
-    align-items: end;
+  .examplesGrid {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(3rem, 1rem + 5vw, 7rem);
   }
 
-  /* One large example beside four smaller ones */
-  .examples {
-    grid-template-columns: 1.3fr 1fr 1fr;
-  }
-
-  .example:first-child {
-    grid-row: span 2;
-  }
-
-  .example:first-child .exampleFrame {
-    aspect-ratio: 4 / 5;
+  .examplesArt {
+    position: sticky;
+    top: calc(var(--nav-height) + 2rem);
   }
 
   .requestGrid {

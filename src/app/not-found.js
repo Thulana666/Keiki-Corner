@@ -1,7 +1,6 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { photo } from '@/data/photos';
+import CakeArt from '@/components/CakeArt/CakeArt';
 import styles from './status-page.module.css';
 
 export const metadata = {
@@ -10,7 +9,6 @@ export const metadata = {
 };
 
 export default function NotFound() {
-  const img = photo('rose-cupcakes-5');
   return (
     <section className={`section ${styles.page}`}>
       <div className={`container ${styles.grid}`}>
@@ -28,8 +26,8 @@ export default function NotFound() {
             </Link>
           </div>
         </div>
-        <div className={styles.frame}>
-          <Image src={img.src} alt={img.alt} fill sizes="(min-width: 800px) 30vw, 70vw" className={styles.img} />
+        <div className={styles.frame} aria-hidden="true">
+          <CakeArt type="butter-cake" className={styles.art} />
         </div>
       </div>
     </section>

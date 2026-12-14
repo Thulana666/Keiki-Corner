@@ -1,309 +1,190 @@
 /**
- * Keiki Corner product catalogue.
+ * Keiki Corner shop: the cake types the business makes, as confirmed by the
+ * owner (December 2026). Each type has its own page and order form.
  *
- * Every product is a cake the business has posted on Instagram or Facebook.
- * - `captionTitle` and `description` follow the business's own caption.
- * - `name` is a short descriptive name built from the caption and photo,
- *   because most posts are simply titled "Birthday Cake". Rename freely.
+ * - Descriptions use the wording of the business's own Instagram captions.
+ *   Types with no caption yet (wedding cakes, structures, bento cakes) only
+ *   say that they are made to order.
+ * - Pictures are drawings (`art`, see src/components/CakeArt). Real photos of
+ *   past orders are on the Gallery page only, linked by `slug`.
  * - Unverified fields are `null`: the UI hides them or says "on request".
  *
  * Field guide
+ *   group            id from src/data/categories.js
+ *   kind             'cake' | 'cupcakes' | 'treat-box' (wording of the order form)
  *   price            number (LKR) or null  → null shows "Price on request"
  *   availableSizes   array of strings or null → null shows a free-text size box
- *   availableFlavours array of strings or null → a choice is shown only if 2+
+ *   availableFlavours array of strings or null → cakes otherwise offer the bakery's cake types
  *   customisable     true / false / null (unknown)
  *   availability     'made-to-order' | 'available' | 'unavailable'
- *   kind             'cake' | 'cupcakes' | 'treat-box' (wording of the order form)
  */
-import { photo } from './photos';
 
 const products = [
   {
-    id: 'kc-001',
-    slug: 'golden-flower-anniversary-cake',
-    name: 'Golden Flower Anniversary Cake',
-    captionTitle: 'Anniversary Cake',
-    category: 'anniversary',
-    categories: ['anniversary'],
+    id: 'kc-chocolate',
+    slug: 'chocolate-cake',
+    name: 'Chocolate cake',
+    group: 'cakes',
     kind: 'cake',
-    shortDescription: 'Butter-iced ribbon cake with a cascade of handmade edible flowers.',
+    art: 'chocolate-cake',
+    shortDescription: 'Chocolate cake filled with chocolate icing, finished in butter icing or a chocolate drip.',
     description:
-      'Freshly baked ribbon cake sandwiched with butter icing and covered with butter icing, then decorated with edible handmade flowers. This one was made for a 50th anniversary, finished in gold.',
-    details: [
-      { label: 'Cake', value: 'Ribbon cake' },
-      { label: 'Filling', value: 'Butter icing' },
-      { label: 'Covering', value: 'Butter icing' },
-      { label: 'Decoration', value: 'Edible handmade flowers' },
-    ],
-    images: [photo('anniversary-flowers-2'), photo('anniversary-flowers-1')],
-    price: null,
-    availableSizes: null,
-    availableFlavours: null,
-    customisable: true,
-    featured: true,
-    signature: true,
-    availability: 'made-to-order',
-    postedOn: '2024-07-17',
-    source: 'https://www.instagram.com/keiki_corner/p/C9jGmFFSv6o/',
-  },
-  {
-    id: 'kc-002',
-    slug: 'chocolate-drip-cake-with-cupcakes',
-    name: 'Chocolate Drip Cake with Cupcakes',
-    captionTitle: 'Customized birthday cake with cup cakes',
-    category: 'chocolate',
-    categories: ['chocolate', 'birthday', 'cupcakes'],
-    kind: 'cake',
-    shortDescription: 'Chocolate cake with a drip finish and fresh flowers, served with matching cupcakes.',
-    description:
-      'Customised birthday cake with cupcakes. Chocolate cake topped with dripping and decorated with fresh flowers. This set was made for a sweet seventeen.',
-    details: [
-      { label: 'Cake', value: 'Chocolate cake' },
-      { label: 'Finish', value: 'Drip' },
-      { label: 'Decoration', value: 'Fresh flowers' },
-      { label: 'Served with', value: 'Cupcakes' },
-    ],
-    images: [photo('chocolate-drip-cupcakes-1'), photo('chocolate-drip-cupcakes-2')],
-    price: null,
-    availableSizes: null,
-    availableFlavours: null,
-    customisable: true,
-    featured: true,
-    signature: true,
-    availability: 'made-to-order',
-    postedOn: '2024-02-10',
-    source: 'https://www.instagram.com/keiki_corner/p/C3MSTpvS_vK/',
-  },
-  {
-    id: 'kc-003',
-    slug: 'pastel-rainbow-teddy-cake',
-    name: 'Pastel Rainbow Teddy Cake',
-    captionTitle: 'Birthday Cake',
-    category: 'fondant',
-    categories: ['fondant', 'birthday'],
-    kind: 'cake',
-    shortDescription: 'Fondant-covered ribbon cake with a handmade teddy, pastel rainbow and butterflies.',
-    description:
-      'Freshly baked ribbon cake sandwiched with butter icing, covered with fondant icing and decorated with handmade edible toppers: a pink teddy with a bow, a pastel rainbow, butterflies, flowers and a name plaque.',
-    details: [
-      { label: 'Cake', value: 'Ribbon cake' },
-      { label: 'Filling', value: 'Butter icing' },
-      { label: 'Covering', value: 'Fondant icing' },
-      { label: 'Decoration', value: 'Handmade edible toppers' },
-    ],
-    images: [photo('teddy-fondant-1'), photo('teddy-fondant-3'), photo('teddy-fondant-4'), photo('teddy-fondant-2')],
-    price: null,
-    availableSizes: null,
-    availableFlavours: null,
-    customisable: true,
-    featured: true,
-    signature: true,
-    availability: 'made-to-order',
-    postedOn: '2022-10-26',
-    source: 'https://www.instagram.com/keiki_corner/p/CkLENxNoAb5/',
-  },
-  {
-    id: 'kc-004',
-    slug: 'pink-sugar-pearl-birthday-cake',
-    name: 'Pink Sugar Pearl Birthday Cake',
-    captionTitle: 'Birthday Cake',
-    category: 'birthday',
-    categories: ['birthday'],
-    kind: 'cake',
-    shortDescription: 'Butter-iced ribbon cake with a cascade of pink edible sugar balls.',
-    description:
-      'Freshly baked ribbon cake sandwiched with butter icing and covered with butter icing, decorated with edible sugar balls. Shown here for a 21st birthday.',
-    details: [
-      { label: 'Cake', value: 'Ribbon cake' },
-      { label: 'Filling', value: 'Butter icing' },
-      { label: 'Covering', value: 'Butter icing' },
-      { label: 'Decoration', value: 'Edible sugar balls' },
-    ],
-    images: [photo('sugar-pearl-birthday-1')],
-    price: null,
-    availableSizes: null,
-    availableFlavours: null,
-    customisable: true,
-    featured: true,
-    signature: false,
-    availability: 'made-to-order',
-    postedOn: '2024-08-03',
-    source: 'https://www.instagram.com/keiki_corner/p/C-O8GC3SKh2/',
-  },
-  {
-    id: 'kc-005',
-    slug: 'chocolate-celebration-cake',
-    name: 'Chocolate Celebration Cake',
-    captionTitle: 'Birthday Cake',
-    category: 'chocolate',
-    categories: ['chocolate', 'birthday'],
-    kind: 'cake',
-    shortDescription: 'Chocolate cake layered with chocolate icing and covered in butter icing.',
-    description:
-      'Freshly baked chocolate cake sandwiched with chocolate icing and covered with butter icing. This one was themed for a dance-fitness lover, with a silhouette topper and stars.',
+      'Freshly baked chocolate cake, sandwiched with chocolate icing and covered with butter icing. It can also be topped with a chocolate drip and decorated with fresh flowers. The size, design and decoration are made to your order.',
     details: [
       { label: 'Cake', value: 'Chocolate cake' },
       { label: 'Filling', value: 'Chocolate icing' },
       { label: 'Covering', value: 'Butter icing' },
+      { label: 'Finishes we have made', value: 'Chocolate drip, fresh flowers, toppers' },
     ],
-    images: [photo('chocolate-celebration-1'), photo('chocolate-celebration-2')],
     price: null,
     availableSizes: null,
     availableFlavours: null,
     customisable: true,
-    featured: false,
-    signature: false,
     availability: 'made-to-order',
-    postedOn: '2024-07-10',
-    source: 'https://www.instagram.com/keiki_corner/p/C9QEbccyKgr/',
   },
   {
-    id: 'kc-006',
-    slug: 'make-up-bag-fondant-cake',
-    name: 'Make-up Bag Fondant Cake',
-    captionTitle: 'Birthday Cake',
-    category: 'fondant',
-    categories: ['fondant', 'birthday'],
+    id: 'kc-butter',
+    slug: 'butter-cake',
+    name: 'Butter cake',
+    group: 'cakes',
     kind: 'cake',
-    shortDescription: 'Quilted pink fondant cake with a handmade handbag, palette and lipstick.',
+    art: 'butter-cake',
+    shortDescription: 'Butter cake filled with butter icing, covered in fondant or butter icing.',
     description:
-      'Freshly baked butter cake sandwiched with butter icing, covered with fondant icing and decorated with handmade edible toppers. The quilted pink finish carries a fondant handbag, eyeshadow palette, lipstick and brushes.',
+      'Freshly baked butter cake, sandwiched with butter icing and covered with fondant icing or butter icing. We have decorated it with handmade edible toppers and with printed images. The size, design and decoration are made to your order.',
     details: [
       { label: 'Cake', value: 'Butter cake' },
       { label: 'Filling', value: 'Butter icing' },
-      { label: 'Covering', value: 'Fondant icing' },
-      { label: 'Decoration', value: 'Handmade edible toppers' },
+      { label: 'Covering', value: 'Fondant or butter icing' },
+      { label: 'Decorations we have made', value: 'Handmade edible toppers, printed images' },
     ],
-    images: [photo('fondant-butter-cake-1'), photo('fondant-butter-cake-3'), photo('fondant-butter-cake-2')],
     price: null,
     availableSizes: null,
     availableFlavours: null,
     customisable: true,
-    featured: true,
-    signature: false,
     availability: 'made-to-order',
-    postedOn: '2023-07-13',
-    source: 'https://www.instagram.com/keiki_corner/p/CuqSM0yS4DM/',
   },
   {
-    id: 'kc-007',
-    slug: 'rainbow-fondant-birthday-cake',
-    name: 'Rainbow Fondant Birthday Cake',
-    captionTitle: 'Birthday Cake',
-    category: 'fondant',
-    categories: ['fondant', 'birthday'],
+    id: 'kc-ribbon',
+    slug: 'ribbon-cake',
+    name: 'Ribbon cake',
+    group: 'cakes',
     kind: 'cake',
-    shortDescription: 'Ribbon cake in green fondant with a rainbow arch and handmade character topper.',
+    art: 'ribbon-cake',
+    shortDescription: 'Ribbon cake filled with butter icing, covered in butter icing or fondant.',
     description:
-      'Freshly baked ribbon cake sandwiched with butter icing, covered with fondant icing and decorated with handmade edible toppers: a rainbow arch, a character figure, flowers and the birthday child’s name. Made for a second birthday.',
+      'Freshly baked ribbon cake, sandwiched with butter icing and covered with butter icing or fondant icing. We have decorated it with edible handmade flowers, sugar balls and handmade fondant toppers. The size, design and decoration are made to your order.',
     details: [
       { label: 'Cake', value: 'Ribbon cake' },
       { label: 'Filling', value: 'Butter icing' },
-      { label: 'Covering', value: 'Fondant icing' },
-      { label: 'Decoration', value: 'Handmade edible toppers' },
+      { label: 'Covering', value: 'Butter or fondant icing' },
+      { label: 'Decorations we have made', value: 'Handmade flowers, sugar balls, fondant toppers' },
     ],
-    images: [photo('rainbow-fondant-1'), photo('rainbow-fondant-2'), photo('rainbow-fondant-3'), photo('rainbow-fondant-4')],
     price: null,
     availableSizes: null,
     availableFlavours: null,
     customisable: true,
-    featured: false,
-    signature: false,
     availability: 'made-to-order',
-    postedOn: '2023-05-13',
-    source: 'https://www.instagram.com/keiki_corner/p/CsMUFHMIuU2/',
   },
   {
-    id: 'kc-008',
-    slug: 'two-tier-photo-print-cake',
-    name: 'Two-Tier Photo Print Cake',
-    captionTitle: 'Birthday cake',
-    category: 'birthday',
-    categories: ['birthday'],
+    id: 'kc-wedding',
+    slug: 'wedding-cake',
+    name: 'Wedding cake',
+    group: 'wedding',
     kind: 'cake',
-    shortDescription: 'Two tiers of butter cake in piped butter icing, wrapped with a printed image.',
+    art: 'wedding-cake',
+    shortDescription: 'Wedding cakes, made to order for your day.',
     description:
-      'Freshly baked butter cake topped with butter icing and decorated with printed images. This two-tier cake was made for a 13th birthday, with piped grass and a game-themed print.',
-    details: [
-      { label: 'Cake', value: 'Butter cake' },
-      { label: 'Covering', value: 'Butter icing' },
-      { label: 'Decoration', value: 'Printed images' },
-    ],
-    images: [photo('photo-print-cake-1'), photo('photo-print-cake-3'), photo('photo-print-cake-2')],
+      'Wedding cakes are made to order. Send us your wedding date, how many guests you are expecting and your design idea on WhatsApp, and we will talk through the size, flavour and price with you.',
+    details: [],
     price: null,
     availableSizes: null,
     availableFlavours: null,
     customisable: true,
-    featured: false,
-    signature: false,
     availability: 'made-to-order',
-    postedOn: '2022-08-28',
-    source: 'https://www.instagram.com/keiki_corner/p/Chz1FJ3vMCH/',
   },
   {
-    id: 'kc-009',
-    slug: 'rose-cupcakes',
-    name: 'Rose Cupcakes',
-    captionTitle: 'Cup Cakes',
-    category: 'cupcakes',
-    categories: ['cupcakes'],
-    kind: 'cupcakes',
-    shortDescription: 'Cupcakes topped with butter icing and an edible red rose.',
+    id: 'kc-wedding-structure',
+    slug: 'wedding-cake-structure',
+    name: 'Wedding cake structure',
+    group: 'wedding',
+    kind: 'cake',
+    art: 'wedding-cake-structure',
+    shortDescription: 'Wedding cake structures, made to order to match your wedding.',
     description:
-      'Cupcakes topped with butter icing and decorated with edible roses. Shown here packed one by one in clear domes.',
+      'Wedding cake structures are made to order. Tell us your wedding date, colours and design idea on WhatsApp and we will plan it with you. We also make wedding cake pieces.',
+    details: [],
+    price: null,
+    availableSizes: null,
+    availableFlavours: null,
+    customisable: true,
+    availability: 'made-to-order',
+  },
+  {
+    id: 'kc-bento',
+    slug: 'bento-cake',
+    name: 'Bento cake',
+    group: 'small',
+    kind: 'cake',
+    art: 'bento-cake',
+    shortDescription: 'Small bento cakes, made to order with your design and message.',
+    description:
+      'Bento cakes are made to order. Send us the design, colours and any message you would like on it, and we will confirm the flavour and price on WhatsApp.',
+    details: [],
+    price: null,
+    availableSizes: null,
+    availableFlavours: null,
+    customisable: true,
+    availability: 'made-to-order',
+  },
+  {
+    id: 'kc-cupcakes',
+    slug: 'cupcakes',
+    name: 'Cupcakes',
+    group: 'small',
+    kind: 'cupcakes',
+    art: 'cupcakes',
+    shortDescription: 'Cupcakes topped with butter icing and edible roses.',
+    description:
+      'Cupcakes topped with butter icing and decorated with edible roses. We have packed them one by one in clear domes, and made them to match a cake.',
     details: [
       { label: 'Topping', value: 'Butter icing' },
       { label: 'Decoration', value: 'Edible roses' },
     ],
-    images: [photo('rose-cupcakes-3'), photo('rose-cupcakes-4'), photo('rose-cupcakes-2'), photo('rose-cupcakes-5'), photo('rose-cupcakes-1')],
     price: null,
     availableSizes: null,
     availableFlavours: null,
     customisable: true,
-    featured: true,
-    signature: false,
     availability: 'made-to-order',
-    postedOn: '2022-08-28',
-    source: 'https://www.instagram.com/keiki_corner/p/Chz4ZB_veEP/',
   },
   {
-    id: 'kc-010',
-    slug: 'brownies-treat-box',
-    name: 'Brownies Treat Box',
-    captionTitle: 'Brownies Treat Box',
-    category: 'treats',
-    categories: ['treats', 'chocolate'],
+    id: 'kc-brownies',
+    slug: 'brownies',
+    name: 'Brownies',
+    group: 'small',
     kind: 'treat-box',
-    shortDescription: 'A gift box of chocolate brownies, made for sharing.',
+    art: 'brownies',
+    shortDescription: 'Chocolate brownies, packed in a gift box.',
     description:
-      'Surprise your loved ones with a special treat: a box of chocolate brownies from Keiki Corner, made to enjoy together. The boxes shown are topped with nuts, chocolate and strawberries and tied with ribbon for gifting.',
+      'Surprise your loved ones with a special treat: a box of chocolate brownies from Keiki Corner, made to enjoy together. Boxes we have made were topped with nuts, chocolate and strawberries and tied with a ribbon for gifting.',
     details: [
       { label: 'Contents', value: 'Chocolate brownies' },
       { label: 'Packed in', value: 'Gift box' },
     ],
-    images: [photo('brownie-box-1'), photo('brownie-box-3'), photo('brownie-box-2'), photo('brownie-box-5'), photo('brownie-box-6')],
     price: null,
     availableSizes: null,
     availableFlavours: null,
     customisable: null,
-    featured: true,
-    signature: false,
     availability: 'made-to-order',
-    postedOn: '2022-08-28',
-    source: 'https://www.instagram.com/keiki_corner/p/Chz1pGxviKf/',
   },
 ];
 
 export const getProduct = (slug) => products.find((p) => p.slug === slug) || null;
-export const featuredProducts = () => products.filter((p) => p.featured);
-export const signatureProducts = () => products.filter((p) => p.signature);
-export const productsInCategory = (id) => products.filter((p) => p.categories.includes(id));
+export const productsInGroup = (id) => products.filter((p) => p.group === id);
+/** Other types from the same group first, then the rest. */
 export const relatedProducts = (product, count = 3) =>
-  products
+  [...products.filter((p) => p.group === product.group), ...products.filter((p) => p.group !== product.group)]
     .filter((p) => p.slug !== product.slug)
-    .map((p) => ({ p, score: p.categories.filter((c) => product.categories.includes(c)).length }))
-    .sort((a, b) => b.score - a.score)
-    .slice(0, count)
-    .map(({ p }) => p);
+    .slice(0, count);
 
 export default products;

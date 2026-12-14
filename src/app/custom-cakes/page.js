@@ -1,13 +1,12 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowDown, ArrowRight } from 'lucide-react';
 import PageHeader from '@/components/PageHeader/PageHeader';
 import CustomOrderForm from '@/components/OrderForm/CustomOrderForm';
+import CakeArt from '@/components/CakeArt/CakeArt';
 import AlsoMadeToOrder from '@/components/AlsoMadeToOrder/AlsoMadeToOrder';
 import JsonLd from '@/components/JsonLd/JsonLd';
 import { WhatsAppIcon, InstagramIcon } from '@/components/icons/BrandIcons';
 import business from '@/data/business';
-import { photo } from '@/data/photos';
 import copy from '@/data/site-copy';
 import { whatsappLink, generalEnquiry } from '@/lib/whatsapp';
 import { pageMetadata, breadcrumbJsonLd } from '@/lib/seo';
@@ -57,36 +56,34 @@ export default function CustomCakesPage() {
 
       <section className="section" aria-labelledby="examples-title">
         <div className="container">
-          <div className={styles.examplesHead}>
-            <h2 id="examples-title" className="h2">
-              What customers have had made their way
-            </h2>
-            <p className={styles.examplesLead}>All of these are Keiki Corner cakes from our Instagram.</p>
-          </div>
-          <ul role="list" className={styles.examples}>
-            {examples.map((ex, i) => {
-              const img = photo(ex.photo);
-              return (
-                <li key={ex.title} className={`${styles.example} reveal`} style={{ '--reveal-delay': `${(i % 3) * 90}ms` }}>
-                  <Link href={`/shop/${ex.product}`} className={styles.exampleLink}>
-                    <div className={`${styles.exampleFrame} zoom-frame`}>
-                      <Image
-                        src={img.src}
-                        alt={img.alt}
-                        fill
-                        sizes={i === 0 ? '(min-width: 900px) 40vw, 92vw' : '(min-width: 900px) 28vw, (min-width: 600px) 45vw, 92vw'}
-                        placeholder="blur"
-                        blurDataURL={img.blurDataURL}
-                        className={styles.cover}
-                      />
+          <div className={styles.examplesGrid}>
+            <div className={styles.examplesArt} aria-hidden="true">
+              <CakeArt type="ribbon-cake" className={styles.art} />
+            </div>
+            <div>
+              <h2 id="examples-title" className="h2">
+                What customers have had made their way
+              </h2>
+              <p className={styles.examplesLead}>All of these are past orders. Their photos are in our gallery.</p>
+              <ol role="list" className={styles.examples}>
+                {examples.map((ex, i) => (
+                  <li key={ex.title} className={`${styles.example} reveal`} style={{ '--reveal-delay': `${i * 70}ms` }}>
+                    <span className={styles.exampleNo} aria-hidden="true">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <div>
+                      <h3 className={styles.exampleTitle}>{ex.title}</h3>
+                      <p className={styles.exampleText}>{ex.text}</p>
+                      <Link href={ex.gallery ? `/gallery?type=${ex.gallery}` : `/shop/${ex.shop}`} className="link">
+                        {ex.gallery ? 'See photos in the gallery' : 'See it in the shop'}
+                        <ArrowRight aria-hidden="true" />
+                      </Link>
                     </div>
-                    <h3 className={styles.exampleTitle}>{ex.title}</h3>
-                    <p className={styles.exampleText}>{ex.text}</p>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
         </div>
       </section>
 

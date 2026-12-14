@@ -1,4 +1,4 @@
-﻿.hero {
+.hero {
   position: relative;
   padding-top: clamp(1.5rem, 1rem + 3vw, 3.5rem);
   padding-bottom: clamp(4rem, 3rem + 5vw, 7.5rem);
@@ -124,17 +124,23 @@
 
 .arch {
   position: relative;
+  display: grid;
+  align-items: end;
+  justify-items: center;
   aspect-ratio: 4 / 5;
+  padding: 0 4% 8%;
   border-radius: var(--arch);
   overflow: hidden;
-  background: var(--beige-300);
+  background:
+    radial-gradient(70% 45% at 50% 38%, var(--cream-50), transparent 75%),
+    var(--beige-300);
   box-shadow: var(--shadow-lg);
   animation: unveil 1300ms var(--ease-out) 150ms both;
 }
 
-.archImg {
-  object-fit: cover;
-  object-position: 50% 60%;
+.archArt {
+  width: 100%;
+  height: auto;
   animation: settle 1800ms var(--ease-out) 150ms both;
 }
 
@@ -200,20 +206,22 @@
   left: -1%;
   bottom: 0;
   width: 34%;
-  aspect-ratio: 4 / 5;
-  margin: 0;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
   border: 7px solid var(--cream-100);
-  border-radius: var(--radius-sm);
-  overflow: hidden;
+  border-radius: 50%;
+  background: #f9e7e3;
   box-shadow: var(--shadow-md);
   z-index: 2;
   /* opacity only: the transform belongs to the scroll parallax */
   animation: fadeOnly 900ms var(--ease-out) 900ms both;
 }
 
-.sideImg {
-  object-fit: cover;
-  object-position: 30% 60%;
+.sideArt {
+  width: 88%;
+  height: auto;
+  margin-top: -6%;
 }
 
 @media (min-width: 1000px) {
@@ -296,7 +304,7 @@
 
 @keyframes settle {
   from {
-    transform: scale(1.12);
+    transform: translateY(6%) scale(0.96);
   }
   to {
     transform: scale(1);

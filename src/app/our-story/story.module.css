@@ -22,8 +22,10 @@
   color: var(--choc-600);
 }
 
-.cover {
-  object-fit: cover;
+.portraitArt,
+.stepArt {
+  width: 100%;
+  height: auto;
 }
 
 /* ---------- In our own words ---------- */
@@ -40,10 +42,15 @@
 
 .portraitFrame {
   position: relative;
+  display: grid;
+  place-items: end center;
   aspect-ratio: 4 / 5;
+  padding: 0 8% 12%;
   border-radius: var(--arch);
   overflow: hidden;
-  background: var(--ivory-200);
+  background:
+    radial-gradient(70% 45% at 50% 40%, var(--cream-50), transparent 75%),
+    var(--beige-300);
 }
 
 .stamp {
@@ -116,11 +123,14 @@
 
 .stepFrame {
   position: relative;
-  aspect-ratio: 4 / 5;
+  display: grid;
+  place-items: end center;
+  aspect-ratio: 1;
+  padding: 0 10% 8%;
   border-radius: var(--arch);
   overflow: hidden;
   margin-bottom: var(--space-4);
-  background: var(--beige-300);
+  background: var(--cream-50);
 }
 
 .stepNo {
@@ -178,6 +188,7 @@
 
 .catCount {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.4rem;
   font-size: var(--fs-small);

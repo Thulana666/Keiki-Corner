@@ -96,17 +96,22 @@
 
 .visual {
   position: relative;
+  display: grid;
+  place-items: end center;
   aspect-ratio: 4 / 5;
+  padding: 0 8% 12%;
   border-radius: var(--arch);
   overflow: hidden;
-  box-shadow: var(--shadow-lg);
+  background: var(--cream-100);
+  box-shadow: var(--shadow-md);
   max-width: 480px;
   width: 100%;
   justify-self: center;
 }
 
-.img {
-  object-fit: cover;
+.art {
+  width: 100%;
+  height: auto;
 }
 
 @media (min-width: 1000px) {
