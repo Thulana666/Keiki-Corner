@@ -597,6 +597,21 @@ a:focus-visible > .zoom-frame img {
   backdrop-filter: url(#kc-lens) blur(var(--glass-blur)) saturate(175%);
 }
 
+/* Sinhala and Tamil text (seasonal greetings): the site's fonts have no
+   Sinhala or Tamil letters, so name good system ones. Letter spacing and
+   slanting would break how the letters join. */
+:lang(si) {
+  font-family: 'Noto Sans Sinhala', 'Iskoola Pota', 'Nirmala UI', 'Sinhala Sangam MN', sans-serif;
+  font-style: normal;
+  letter-spacing: 0;
+}
+
+:lang(ta) {
+  font-family: 'Noto Sans Tamil', 'Latha', 'Nirmala UI', 'Tamil Sangam MN', sans-serif;
+  font-style: normal;
+  letter-spacing: 0;
+}
+
 /* Smoked glass for dark backgrounds (the photo viewer) */
 .liquid-glass-dark {
   --glass-tint: rgba(36, 18, 10, 0.38);

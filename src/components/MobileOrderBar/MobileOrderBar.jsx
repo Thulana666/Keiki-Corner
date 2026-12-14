@@ -21,7 +21,7 @@ export default function MobileOrderBar({ name, price, targetId = 'order' }) {
   }, [targetId]);
 
   return (
-    <div className={styles.bar} data-hidden={hidden} aria-hidden={hidden || undefined}>
+    <div className={styles.bar} data-order-bar data-hidden={hidden} aria-hidden={hidden || undefined}>
       <div className={styles.text}>
         <span className={styles.name}>{name}</span>
         <span className={styles.price}>{price}</span>

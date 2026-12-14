@@ -8,6 +8,7 @@ import WhatsAppButton from '@/components/WhatsAppButton/WhatsAppButton';
 import RevealObserver from '@/components/Reveal/RevealObserver';
 import GlassLight from '@/components/motion/GlassLight';
 import GlassDefs from '@/components/motion/GlassDefs';
+import SeasonalEffects from '@/components/Seasonal/SeasonalEffects';
 import JsonLd from '@/components/JsonLd/JsonLd';
 import business from '@/data/business';
 import { bakeryJsonLd, pageMetadata } from '@/lib/seo';
@@ -79,6 +80,7 @@ export default function RootLayout({ children }) {
         <main id="main">{children}</main>
         <Footer />
         <WhatsAppButton />
+        <SeasonalEffects />
         <RevealObserver />
         <GlassLight />
         <GlassDefs />
